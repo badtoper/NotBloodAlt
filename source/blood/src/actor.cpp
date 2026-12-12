@@ -6512,7 +6512,7 @@ void actProcessSprites(void)
             {
                 const int nOwner = actSpriteOwnerToSpriteId(pSprite);
                 const char bIsPlayer = spriRangeIsFine(nOwner) && IsPlayerSprite(&sprite[nOwner]);
-                for (int nMoveTimes = (bIsPlayer ? gGameOptions.nPlayerHitscanProjectiles-4 : gGameOptions.nEnemyHitscanProjectiles-4); nMoveTimes >= 0; nMoveTimes--)
+                for (int nMoveTimes = (bIsPlayer ? gGameOptions.nPlayerHitscanProjectiles*5-20 : gGameOptions.nEnemyHitscanProjectiles*5-20); nMoveTimes >= 0; nMoveTimes--) /// 200 % et 700 %
                 {
                     MoveMissileBullet(pSprite); // moving the bullet really far in a single tick can sometimes hit the wrong things, so do it multiple times for 200%/300% speed
                 }
