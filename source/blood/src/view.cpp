@@ -4946,6 +4946,14 @@ void viewDrawScreen(void)
             }
             if (VanillaMode())
                 cZ += fix16_to_int(q16horiz*10);
+            else
+            {
+                const int nDist = -ClipRange(fix16_to_int(q16horiz), -200, 200)>>1;
+                cX += mulscale30(nDist, Cos(fix16_to_int(cA)));
+                cY += mulscale30(nDist, Sin(fix16_to_int(cA)));
+                FindSector(cX, cY, cZ, &nSectnum);
+            }
+            
             cameradist = -1;
             cameraclock = (int)totalclock;
         }
