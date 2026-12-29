@@ -5204,7 +5204,7 @@ RORHACKOTHER:
         {
             cZ = vfc+(8<<4);
         }
-        q16horiz = ClipRange(q16horiz, F16(-200), F16(200));
+        q16horiz = ClipRange(q16horiz, F16(-300), F16(300));
         int nRORLimit = 32; // limit ROR rendering to 32 times
         ClearGotSectorSectorFX();
 RORHACK:
