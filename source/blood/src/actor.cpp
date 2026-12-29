@@ -7574,7 +7574,7 @@ void actFireVector(spritetype *pShooter, int a2, int a3, int a4, int a5, int a6,
                 if (bLagCompensation)
                     playerPredictPositionRestore(pPlayer);
                 int zAimOffset = pPlayer->zWeapon-pPlayer->pSprite->z;
-                zAimOffset -= fix16_clamp(pPlayer->q16look, F16(-347), F16(289))>>13;
+                zAimOffset -= fix16_clamp(pPlayer->q16look, F16(kLookAngleDown), F16(kLookAngleUp))>>13;
                 actFireMissile(pShooter, a2, zAimOffset, a4, a5, a6, nType);
                 return;
             }
