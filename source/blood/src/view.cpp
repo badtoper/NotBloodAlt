@@ -496,10 +496,10 @@ void fakeProcessInput(PLAYER *pPlayer, GINPUT *pInput)
     else
         predict.at24 = 0;
 #endif
-    CONSTEXPR int upAngle = 289;
-    CONSTEXPR int downAngle = -347;
-    CONSTEXPR double lookStepUp = 4.0*upAngle/60.0;
-    CONSTEXPR double lookStepDown = -4.0*downAngle/60.0;
+        CONSTEXPR int upAngle = kLookAngleUp;
+        CONSTEXPR int downAngle = kLookAngleDown;
+        CONSTEXPR double lookStepUp = 4.0*289/60.0;
+        CONSTEXPR double lookStepDown = 4.0*347/60.0;
     if (predict.at6e && !pInput->buttonFlags.lookUp && !pInput->buttonFlags.lookDown)
     {
         if (predict.at20 < 0)
