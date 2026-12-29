@@ -4944,11 +4944,11 @@ void viewDrawScreen(void)
             {
                 q16horiz += q16slopehoriz;
             }
-            if (VanillaMode())
+            if (VanillaMode())    /// modifié pour ne plus changer la hauteur en fonction de l'angle de vue
                 cZ += fix16_to_int(q16horiz*10);
             else
             {
-                const int nDist = -ClipRange(fix16_to_int(q16horiz), -200, 200)>>1;
+                const int nDist = -ClipRange(fix16_to_int(q16horiz), -200, 200)>>2;
                 cX += mulscale30(nDist, Cos(fix16_to_int(cA)));
                 cY += mulscale30(nDist, Sin(fix16_to_int(cA)));
                 FindSector(cX, cY, cZ, &nSectnum);
