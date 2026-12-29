@@ -708,10 +708,10 @@ void ctrlGetInput(void)
     gInput.q16mlook = fix16_clamp(fix16_sadd(gInput.q16mlook, input.q16mlook), F16(-127)>>2, F16(127)>>2);
     if (gMe && gMe->pXSprite->health != 0 && !gPaused && ((osd->flags & OSD_DRAW) != OSD_DRAW))
     {
-        CONSTEXPR int upAngle = 289;
-        CONSTEXPR int downAngle = -347;
-        CONSTEXPR double lookStepUp = 4.0*upAngle/60.0;
-        CONSTEXPR double lookStepDown = -4.0*downAngle/60.0;
+        CONSTEXPR int upAngle = kLookAngleUp;
+        CONSTEXPR int downAngle = kLookAngleDown;
+        CONSTEXPR double lookStepUp = 4.0*289/60.0;
+        CONSTEXPR double lookStepDown = 4.0*347/60.0;
         gViewAngle = (gViewAngle + input.q16turn + fix16_from_float(scaleAdjustmentToInterval(gViewAngleAdjust))) & 0x7ffffff;
         if (gViewLookRecenter)
         {
