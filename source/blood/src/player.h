@@ -33,8 +33,8 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "fix16.h"
 #include "levels.h"
 #include "qav.h"
-#define kLookAngleUp 375
-#define kLookAngleDown (-375)
+#define kLookAngleUp 378
+#define kLookAngleDown (-378)
 
 // life modes of the player
 enum
