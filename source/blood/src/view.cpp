@@ -4948,7 +4948,7 @@ void viewDrawScreen(void)
                 cZ += fix16_to_int(q16horiz*10);
             else
             {
-                const int nDist = -ClipRange(fix16_to_int(q16horiz), -200, 200)>>2;
+                const int nDist = -ClipRange(fix16_to_int(q16horiz), -200, 200)>>3;
                 cX += mulscale30(nDist, Cos(fix16_to_int(cA)));
                 cY += mulscale30(nDist, Sin(fix16_to_int(cA)));
                 FindSector(cX, cY, cZ, &nSectnum);
@@ -5213,7 +5213,7 @@ RORHACKOTHER:
         {
             cZ = vfc+(8<<4);
         }
-        q16horiz = ClipRange(q16horiz, F16(-240), F16(240));
+        q16horiz = ClipRange(q16horiz, F16(-225), F16(225));
         int nRORLimit = 32; // limit ROR rendering to 32 times
         ClearGotSectorSectorFX();
 RORHACK:
