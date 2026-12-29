@@ -2343,10 +2343,10 @@ void ProcessInput(PLAYER *pPlayer)
     }
     else
     {
-        CONSTEXPR int upAngle = 289;
-        CONSTEXPR int downAngle = -347;
-        CONSTEXPR double lookStepUp = 4.0*upAngle/60.0;
-        CONSTEXPR double lookStepDown = -4.0*downAngle/60.0;
+        CONSTEXPR int upAngle = kLookAngleUp;
+        CONSTEXPR int downAngle = kLookAngleDown;
+        CONSTEXPR double lookStepUp = 4.0*289/60.0;
+        CONSTEXPR double lookStepDown = 4.0*347/60.0;
         if (pInput->keyFlags.lookCenter && !pInput->buttonFlags.lookUp && !pInput->buttonFlags.lookDown)
         {
             if (pPlayer->q16look < 0)
@@ -2603,8 +2603,8 @@ spritetype *playerFireMissile(PLAYER *pPlayer, int a2, int a3, int a4, int a5, i
     int zAimOffset = pPlayer->zWeapon-pPlayer->pSprite->z;
     if (WeaponsNotBlood() && !VanillaMode()) // adjust z height offset for pitch angle
     {
-        CONSTEXPR int upAngle = 289;
-        CONSTEXPR int downAngle = -347;
+        CONSTEXPR int upAngle = kLookAngleUp;
+        CONSTEXPR int downAngle = kLookAngleDown;
         zAimOffset -= fix16_clamp(pPlayer->q16look, F16(downAngle), F16(upAngle))>>13;
     }
     return actFireMissile(pPlayer->pSprite, a2, zAimOffset, a3, a4, a5, a6);
