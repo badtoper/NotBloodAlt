@@ -4944,7 +4944,8 @@ void viewDrawScreen(void)
             {
                 q16horiz += q16slopehoriz;
             }
-            cZ += fix16_to_int(q16horiz*10);
+            if (VanillaMode())
+                cZ += fix16_to_int(q16horiz*10);
             cameradist = -1;
             cameraclock = (int)totalclock;
         }
@@ -5204,7 +5205,7 @@ RORHACKOTHER:
         {
             cZ = vfc+(8<<4);
         }
-        q16horiz = ClipRange(q16horiz, F16(-300), F16(300));
+        q16horiz = ClipRange(q16horiz, F16(-240), F16(240));
         int nRORLimit = 32; // limit ROR rendering to 32 times
         ClearGotSectorSectorFX();
 RORHACK:
