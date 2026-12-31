@@ -330,7 +330,7 @@ void LevelWarpAndRecord(int nEpisode, int nLevel)
     gGameOptions.bEnemyShuffle = false;
     gGameOptions.bPitchforkOnly = false;
     gGameOptions.bPermaDeath = 0;
-    gGameOptions.bDamage2X = 0;
+    gGameOptions.nDamageMul = 0;
     gGameOptions.uSpriteBannedFlags = BANNED_NONE;
     playerSetSkill(gGameOptions.nDifficulty); // set skill to same value as current difficulty
     StartLevel(&gGameOptions);
