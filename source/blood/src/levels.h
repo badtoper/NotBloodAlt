@@ -36,6 +36,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #pragma pack(push, 1)
 
+static const int kDamagePercents[8] = { 100, 120, 135, 150, 165, 180, 200, 250 };
 struct GAMEOPTIONS {
     char nGameType;
     char nDifficulty;
@@ -86,7 +87,7 @@ struct GAMEOPTIONS {
     bool bEnemyShuffle;
     bool bPitchforkOnly;
     char bPermaDeath : 1;
-    char bDamage2X : 1;
+    unsigned char nDamageMul : 3;
     bool bFriendlyFire;
     char nKeySettings;
     char bItemWeaponSettings;
