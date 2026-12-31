@@ -1,3 +1,17 @@
+> [!NOTE]
+> **Personal, unofficial fork of [NotBlood](https://github.com/clipmove/NotBlood) by clipmove.**
+> All credit for NotBlood goes to clipmove and the authors of the projects it is based on.
+> This fork only contains a few changes for my own use. Please don't report its bugs to the original project.
+>
+> Changes:
+> - Wider vertical look range
+> - Camera moves forward/back instead of up/down when looking
+> - Selectable damage multiplier (100% to 250%)
+> - Faster hitscan projectiles option
+> - Windows 64-bit build only
+
+---
+
 <p align="center">
   <b>As of 2026 NotBlood is no longer being maintained and will be archived</b>
   <br>
