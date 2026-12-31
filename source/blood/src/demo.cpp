@@ -253,7 +253,7 @@ void ReadGameOptionsLegacy(GAMEOPTIONS &gameOptions, GAMEOPTIONSLEGACY &gameOpti
     gameOptions.bEnemyShuffle = false;
     gameOptions.bPitchforkOnly = false;
     gameOptions.bPermaDeath = 0;
-    gameOptions.bDamage2X = 0;
+    gameOptions.nDamageMul = 0;
     gameOptions.bFriendlyFire = true;
     gameOptions.nKeySettings = 0;
     gameOptions.bItemWeaponSettings = 0;
