@@ -731,7 +731,7 @@ bool LoadSavedInCurrentSession(int nSlot)
         return false;
     if (gSaveGameOptions[nSlot].bPermaDeath != gGameOptions.bPermaDeath)
         return false;
-    if (gSaveGameOptions[nSlot].bDamage2X != gGameOptions.bDamage2X)
+    if (gSaveGameOptions[nSlot].nDamageMul != gGameOptions.nDamageMul)
         return false;
     if (gSaveGameOptions[nSlot].uSpriteBannedFlags != gGameOptions.uSpriteBannedFlags)
         return false;
@@ -762,7 +762,7 @@ void LoadUpdateSaveGame(int nSlot, int nSkill)
         nDifficulty = 5;
     else if (gSaveGameOptions[nSlot].bPermaDeath)
         nDifficulty = 5;
-    else if (gSaveGameOptions[nSlot].bDamage2X)
+    else if (gSaveGameOptions[nSlot].nDamageMul)
         nDifficulty = 5;
     else if (gSaveGameOptions[nSlot].uSpriteBannedFlags)
         nDifficulty = 5;
