@@ -771,7 +771,7 @@ void StartLevel(GAMEOPTIONS *pOpt)
         pOpt->bEnemyShuffle = false;
         pOpt->bPitchforkOnly = false;
         pOpt->bPermaDeath = 0;
-        pOpt->bDamage2X = 0;
+        pOpt->nDamageMul = 0;
         pOpt->uSpriteBannedFlags = gPacketStartGame.uSpriteBannedFlags;
         ///////
     }
