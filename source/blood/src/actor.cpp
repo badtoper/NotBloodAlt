@@ -3592,7 +3592,7 @@ int actDamageSprite(int nSource, spritetype *pSprite, DAMAGE_TYPE damageType, in
             const int kDamageBeforeScaling = damage;
             const char bWasAlive = (pXSprite->health > 0);
 
-            damage = damage * kDamagePercents[gGameOptions.nDamageMul] / 100; /// mod multiplicateurs dégats
+            damage = damage * (100 + gGameOptions.nDamageMul * 10) / 100; /// mod multiplicateurs dégats
 
             if (!nDamageFactor) return 0;
             else if (nDamageFactor != 256)
