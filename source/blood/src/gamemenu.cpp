@@ -758,10 +758,16 @@ CGameMenuItemZBool::CGameMenuItemZBool(const char *a1, int a2, int a3, int a4, i
 
 void CGameMenuItemZBool::Draw(void)
 {
-    int shade = bEnable ? 32 : 48;
+        int shade = bEnable ? 32 : 48;
     int pal = bEnable ? 0 : 5;
     if (pMenu->IsFocusItem(this))
-        shade = 32-((int)totalclock&63);
+        shade = 32-((int)totalclock&63);   // sélection normale
+    else if (MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(
+                &gGameMenuMgr.m_mousepos,
+                m_nX<<16, m_nY<<16,
+                m_nWidth<<16, height<<16
+            )))
+        shade = 16;                       // survol léger
     if (m_pzText)
         gMenuTextMgr.DrawText(m_pzText, m_nFont, m_nX, m_nY, shade, pal, false);
     const char *value = at20 ? at21 : at25;
@@ -1439,13 +1445,23 @@ void CGameMenuItemSlider::Draw(void)
     int height;
     nValue = pValue ? *pValue : nValue;
     gMenuTextMgr.GetFontInfo(m_nFont, NULL, NULL, &height);
+
     int shade = bEnable ? 32 : 48;
     int shade2 = bEnable ? 0 : 16;
     int pal = bEnable ? 0 : 5;
+
     if (pMenu->IsFocusItem(this))
-        shade = 32-((int)totalclock&63);
+        shade = 32-((int)totalclock&63);           // sélection normale
+    else if (MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(
+                &gGameMenuMgr.m_mousepos,
+                m_nX<<16, m_nY<<16,
+                m_nWidth<<16, height<<16
+            )))
+        shade = 16;                                 // survol léger
+
     if (m_pzText)
         gMenuTextMgr.DrawText(m_pzText, m_nFont, m_nX, m_nY, shade, pal, false);
+
     int sliderX = m_nX+m_nWidth-1-tilesiz[nSliderTile].x/2;
     rotatesprite(sliderX<<16, (m_nY+height/2)<<16, 65536, 0, nSliderTile, shade2, pal, 10, 0, 0, xdim-1, ydim-1);
     int nRange = nRangeHigh - nRangeLow;
@@ -1671,11 +1687,17 @@ void CGameMenuItemSliderFloat::Draw(void)
 
     fValue = pValue ? *pValue : fValue;
     gMenuTextMgr.GetFontInfo(m_nFont, NULL, NULL, &height);
-    int shade = bEnable ? 32 : 48;
+        int shade = bEnable ? 32 : 48;
     int shade2 = bEnable ? 0 : 16;
     int pal = bEnable ? 0 : 5;
     if (pMenu->IsFocusItem(this))
-        shade = 32-((int)totalclock&63);
+        shade = 32-((int)totalclock&63);   // sélection normale
+    else if (MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(
+                &gGameMenuMgr.m_mousepos,
+                m_nX<<16, m_nY<<16,
+                m_nWidth<<16, height<<16
+            )))
+        shade = shade2 = 16;               // survol léger
     if (m_pzText)
         gMenuTextMgr.DrawText(m_pzText, m_nFont, m_nX, m_nY, shade, pal, false);
     int sliderX = m_nX+m_nWidth-1-tilesiz[nSliderTile].x/2;
