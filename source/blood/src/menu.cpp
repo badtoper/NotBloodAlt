@@ -789,7 +789,7 @@ const char *pzWeaponHBobbingStrings[] = {
 
 const char *pzWeaponInterpolateStrings[] = {
     "DESACTIVE",
-    "BALANCEMENT UNIQUEMENT",
+    "BALANCEMENT",
     "TOUTES ANIMATIONS"
 };
 
@@ -1228,7 +1228,7 @@ const char *zRadialMenuAxes[] =
     "Regarder haut / bas",
 };
 
-CGameMenuItemTitle itemOptionsControlTitle("REGLAGES COMMANDES", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlTitle("COMMANDES", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsControlKeyboard("REGLAGES DU CLAVIER", 1, 0, 50, 320, 1, &menuOptionsControlKeyboard, -1, NULL, 0);
 CGameMenuItemChain itemOptionsControlMouse("REGLAGES DE LA SOURIS", 1, 0, 70, 320, 1, &menuOptionsControlMouse, -1, SetupMouseMenu, 0);
 CGameMenuItemChain itemOptionsControlRadial("REGLAGES DU MENU RADIAL", 1, 0, 90, 320, 1, &menuOptionsControlRadial, -1, NULL, 0);
