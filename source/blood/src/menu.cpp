@@ -790,7 +790,7 @@ const char *pzWeaponHBobbingStrings[] = {
 const char *pzWeaponInterpolateStrings[] = {
     "DESACTIVE",
     "BALANCEMENT UNIQUEMENT",
-    "TOUTES LES ANIMATIONS"
+    "TOUTES ANIMATIONS"
 };
 
 const char *pzSecretStyleStrings[] = {
@@ -944,7 +944,7 @@ CGameMenuItemZCycle itemOptionsDisplayViewWeaponSwaying("OSCILLATION ARME :", 3,
 CGameMenuItemZCycle itemOptionsDisplayViewWeaponInterpolation("LISSAGE ARMES :", 3, 66, 110, 180, 0, SetWeaponInterpolate, pzWeaponInterpolateStrings, ARRAY_SSIZE(pzWeaponInterpolateStrings), 0);
 CGameMenuItemZBool itemOptionsDisplayViewBoolInterpolation("INTERPOLATION VUE :", 3, 66, 120, 180, gViewInterpolateMethod, SetViewInterpolate, "MODERNE", "D'ORIGINE");
 CGameMenuItemZBool itemOptionsDisplayViewBoolLevelCompleteTime("TEMPS A L'INTERMISSION :", 3, 66, 130, 180, gShowCompleteTime, SetLevelCompleteTime, "AFFICHER", "MASQUER");
-CGameMenuItemZCycle itemOptionsDisplayViewSecretMessageStyle("STYLE DES MESSAGES SECRETS :", 3, 66, 140, 180, 0, SetSecretStyle, pzSecretStyleStrings, ARRAY_SSIZE(pzSecretStyleStrings), 0);
+CGameMenuItemZCycle itemOptionsDisplayViewSecretMessageStyle("STYLE MESSAGES SECRETS :", 3, 66, 140, 180, 0, SetSecretStyle, pzSecretStyleStrings, ARRAY_SSIZE(pzSecretStyleStrings), 0);
 CGameMenuItemZCycle itemOptionsDisplayViewMirrorMode("MODE MIROIR :", 3, 66, 150, 180, 0, SetMirrorMode, pzMirrorModeStrings, ARRAY_SSIZE(pzMirrorModeStrings), 0);
 CGameMenuItemZBool itemOptionsDisplayViewWeatherEffect("EFFETS METEO :", 3, 66, 160, 180, gWeatherEffect, SetWeatherEffect, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayViewBoolSlowRoomFlicker("CLIGNOTEMENT LUMIERES :", 3, 66, 170, 180, gSlowRoomFlicker, SetSlowRoomFlicker, NULL, NULL);
@@ -1087,7 +1087,7 @@ CGameMenuItemSlider itemOptionsSoundSoundVolume("VOLUME SONS :", 3, 66, 80, 180,
 CGameMenuItemSlider itemOptionsSoundMusicVolume("VOLUME MUSIQUE :", 3, 66, 90, 180, &MusicVolume, 0, 255, 17, UpdateMusicVolume, -1, -1, kMenuSliderPercent);
 CGameMenuItemZCycle itemOptionsSoundSampleRate("FREQUENCE AUDIO :", 3, 66, 100, 180, 0, UpdateSoundRate, pzSoundRateStrings, ARRAY_SIZE(pzSoundRateStrings), 0);
 CGameMenuItemSlider itemOptionsSoundNumVoices("VOIX :", 3, 66, 110, 180, NumVoices, 16, 255, 16, UpdateNumVoices, -1, -1, kMenuSliderValue);
-CGameMenuItemSlider itemOptionsSoundSpeakerAngle("ANGLE DES HAUT-PARLEURS :", 3, 66, 120, 180, &gSoundEarAng, 15, 90, 5, UpdateSpeakerAngle, -1, -1, kMenuSliderValue);
+CGameMenuItemSlider itemOptionsSoundSpeakerAngle("ANGLE HAUT-PARLEURS :", 3, 66, 120, 180, &gSoundEarAng, 15, 90, 5, UpdateSpeakerAngle, -1, -1, kMenuSliderValue);
 CGameMenuItemZCycle itemOptionsSoundCalebTalk("VOIX DE CALEB :", 3, 66, 130, 180, 0, UpdateCalebTalk, pzCalebTalkStrings, ARRAY_SIZE(pzCalebTalkStrings), 0);
 CGameMenuItemZBool itemOptionsSoundCDToggle("AUDIO RED BOOK :", 3, 66, 140, 180, false, UpdateCDToggle, NULL, NULL);
 CGameMenuItemZCycle itemOptionsSoundMusicDevice("PILOTE MIDI :", 3, 66, 150, 180, 0, UpdateMusicDevice, pzMusicDeviceStrings, ARRAY_SIZE(pzMusicDeviceStrings), 0);
@@ -1162,7 +1162,7 @@ CGameMenuItemZBool itemOptionsMultiTimeLimitAlarm("ALARME DE FIN DE TEMPS :", 3,
 CGameMenuItemZBool itemOptionsPlayerColorMsg("MESSAGES EN COULEUR :", 3, 66, 130, 180, true, UpdatePlayerColorMessages, NULL, NULL);
 CGameMenuItemZBool itemOptionsPlayerObituaryMsg("MESSAGES DE MORT :", 3, 66, 138, 180, true, UpdatePlayerKillObituaryMessages, NULL, NULL);
 CGameMenuItemZBool itemOptionsPlayerKillMsg("AFFICHER LES ELIMINATIONS :", 3, 66, 146, 180, true, UpdatePlayerKillMessage, NULL, NULL);
-CGameMenuItemZCycle itemOptionsPlayerMultiKill("MULTI-ELIMINATIONS :", 3, 66, 154, 180, 0, UpdatePlayerMultiKill, pzPlayerMultiKillStrings, ARRAY_SIZE(pzPlayerMultiKillStrings), 0);
+CGameMenuItemZCycle itemOptionsPlayerMultiKill("ELIMINATIONS :", 3, 66, 154, 180, 0, UpdatePlayerMultiKill, pzPlayerMultiKillStrings, ARRAY_SIZE(pzPlayerMultiKillStrings), 0);
 
 #define JOYSTICKITEMSPERPAGE 16 // this must be an even value, as double tap inputs rely on odd index position
 #define MAXJOYSTICKBUTTONPAGES (max(1, (MAXJOYBUTTONSANDHATS*2 / JOYSTICKITEMSPERPAGE))) // we double all buttons/hats so each input can be bind for double tap
