@@ -46,6 +46,7 @@ static void ShotSeqCallback(int, int);
 static void ThrowSeqCallback(int, int);
 static void sub_68170(int, int);
 static void sub_68230(int, int);
+static void WaitThrowSeqCallback(int, int);
 static void thinkSearch(spritetype *, XSPRITE *);
 static void thinkGoto(spritetype *, XSPRITE *);
 static void thinkChase(spritetype *, XSPRITE *);
@@ -56,6 +57,7 @@ static int nShotClient = seqRegisterClient(ShotSeqCallback);
 static int nThrowClient = seqRegisterClient(ThrowSeqCallback);
 static int n68170Client = seqRegisterClient(sub_68170);
 static int n68230Client = seqRegisterClient(sub_68230);
+static int nWaitThrowClient = seqRegisterClient(WaitThrowSeqCallback);
 
 AISTATE cultistIdle = { kAiStateIdle, 0, -1, 0, NULL, NULL, aiThinkTarget, NULL };
 AISTATE cultistProneIdle = { kAiStateIdle, 17, -1, 0, NULL, NULL, aiThinkTarget, NULL };
@@ -65,6 +67,11 @@ AISTATE cultistChase = { kAiStateChase, 9, -1, 0, NULL, aiMoveForward, thinkChas
 AISTATE fanaticChase = { kAiStateChase, 0, -1, 0, NULL, aiMoveTurn, thinkChase, NULL };
 AISTATE cultistDodge = { kAiStateMove, 9, -1, 90, NULL, aiMoveDodge, NULL, &cultistChase };
 AISTATE cultistGoto = { kAiStateMove, 9, -1, 600, NULL, aiMoveForward, thinkGoto, &cultistIdle };
+// guet avant de poursuivre : debout ou couché, avec ou sans lancer de dynamite
+AISTATE cultistWait = { kAiStateIdle, 0, -1, 360, NULL, NULL, aiThinkTarget, &cultistGoto };
+AISTATE cultistWaitProne = { kAiStateIdle, 17, -1, 360, NULL, NULL, aiThinkTarget, &cultistGoto };
+AISTATE cultistWaitThrow = { kAiStateChase, 7, nWaitThrowClient, 120, NULL, NULL, NULL, &cultistWait };
+AISTATE cultistWaitThrowProne = { kAiStateChase, 7, nWaitThrowClient, 120, NULL, NULL, NULL, &cultistWaitProne };
 AISTATE cultistProneChase = { kAiStateChase, 14, -1, 0, NULL, aiMoveForward, thinkChase, NULL };
 AISTATE cultistProneDodge = { kAiStateMove, 14, -1, 90, NULL, aiMoveDodge, NULL, &cultistProneChase };
 AISTATE cultistTThrow = { kAiStateChase, 7, nThrowClient, 120, NULL, NULL, NULL, &cultistTFire };
@@ -375,6 +382,25 @@ static char TargetNearExplosion(spritetype *pSprite)
             return 1;
     }
     return 0;
+}
+
+// lance la dynamite vers la dernière position connue du joueur
+static void WaitThrowSeqCallback(int, int nXSprite)
+{
+    XSPRITE *pXSprite = &xsprite[nXSprite];
+    spritetype *pSprite = &sprite[pXSprite->reference];
+    if (!sectRangeIsFine(pSprite->sectnum))
+        return;
+    int dx = pXSprite->targetX - pSprite->x;
+    int dy = pXSprite->targetY - pSprite->y;
+    int nDist = approxDist(dx, dy);
+    if (nDist < 0x800 || nDist > 0x2800) // trop près (il se ferait sauter) ou trop loin
+        return;
+    pSprite->ang = getangle(dx, dy);
+    int nMissile = gGameOptions.nDifficulty > 2 ? kThingArmedTNTBundle : kThingArmedTNTStick;
+    sfxPlay3DSound(pSprite, 455, -1, 0);
+    spritetype *pMissile = actFireThing(pSprite, 0, 0, -14500, nMissile, ((nDist / 540) << 23) / 120);
+    evPost(pMissile->index, 3, 120 * (1 + Random(2)), kCmdOn, pSprite->index);
 }
 
 static void thinkSearch(spritetype *pSprite, XSPRITE *pXSprite)
@@ -802,7 +828,19 @@ static void thinkChase(spritetype *pSprite, XSPRITE *pXSprite)
     switch (pXSprite->medium)
     {
     case kMediumNormal:
-        aiNewState(pSprite, pXSprite, &cultistGoto);
+        if (!VanillaMode() && Chance(0xa000)) // environ 60 % s'arrêtent pour guetter
+        {
+            const bool bProne = Chance(0xc000); // 75 % se couchent
+            if (Chance(0x6000)) // environ 40 % de ceux-là lancent d'abord
+                aiNewState(pSprite, pXSprite, bProne ? &cultistWaitThrowProne : &cultistWaitThrow);
+            else
+            {
+                aiNewState(pSprite, pXSprite, bProne ? &cultistWaitProne : &cultistWait);
+                pXSprite->stateTimer = 120 * (2 + Random(4)); // 2 à 5 secondes
+            }
+        }
+        else
+            aiNewState(pSprite, pXSprite, &cultistGoto);
         break;
     case kMediumWater:
     case kMediumGoo:
