@@ -180,57 +180,57 @@ int restoreGameDifficulty[kMaxLoadSaveSlot] =
 };
 
 const char *zNetStartGame = "LANCER LA PARTIE";
-const char *zNetStartGameError = "CARTE PERSONNALISÉE INTROUVABLE !!";
+const char *zNetStartGameError = "CARTE INTROUVABLE !";
 
 const char *zNetGameTypes[] =
 {
-    "Coopération",
+    "Cooperation",
     "Bloodbath",
-    "Équipes",
+    "Equipes",
 };
 
 const char *zMonsterStrings[] =
 {
     "Aucun",
     "Qu'ils viennent !",
-    "Réapparition (15 s)",
-    "Réapparition (30 s)",
-    "Réapparition (60 s)",
-    "Réapparition (90 s)",
-    "Réapparition (120 s)",
+    "Reapparition (15 s)",
+    "Reapparition (30 s)",
+    "Reapparition (60 s)",
+    "Reapparition (90 s)",
+    "Reapparition (120 s)",
 };
 
 const char *zWeaponStrings[] =
 {
-    "Ne réapparaissent pas",
+    "Ne reapparaissent pas",
     "Restent en permanence",
-    "Réapparaissent",
-    "Réapparaissent avec marqueurs",
+    "Reapparaissent",
+    "Reapparition + marqueurs",
 };
 
 const char *zItemStrings[] =
 {
-    "Ne réapparaissent pas",
-    "Réapparaissent",
-    "Réapparaissent avec marqueurs",
+    "Ne reapparaissent pas",
+    "Reapparaissent",
+    "Reapparition + marqueurs",
 };
 
 const char *zKeyStrings[] =
 {
-    "PERDU À LA MORT",
-    "CONSERVÉ À LA RÉAPPARITION",
-    "PARTAGÉ",
+    "PERDU A LA MORT",
+    "CONSERVE A LA REAPPARITION",
+    "PARTAGE",
 };
 
 const char *zKeepItemWeaponStrings[] =
 {
-    "PERDU À LA MORT",
-    "CONSERVÉ À LA MORT"
+    "PERDU A LA MORT",
+    "CONSERVE A LA MORT"
 };
 
 const char *zSpawnProtectStrings[] =
 {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "1 S",
     "2 S",
     "3 S",
@@ -247,37 +247,37 @@ const char *zShowWeaponTeams[] =
 {
     "TOUJOURS AFFICHER",
     "MASQUER SOUS LA CAPE",
-    "AFFICHER LES ÉQUIPES",
+    "AFFICHER LES EQUIPES",
     "TOUJOURS MASQUER"
 };
 
 const char *zSpawnWeaponStrings[] =
 {
     "Fourche",
-    "Pistolet à fusées",
-    "Fusil à canons sciés",
+    "Pistolet a fusees",
+    "Fusil a canons scies",
     "Thompson",
     "Lance-napalm",
     "Dynamite",
-    "Bombe aérosol",
+    "Bombe aerosol",
     "Canon Tesla",
-    "Voleur d'âmes",
-    "Poupée vaudou",
-    "TNT de proximité",
-    "TNT télécommandée",
-    "Arme aléatoire",
+    "Voleur d'ames",
+    "Poupee vaudou",
+    "TNT de proximite",
+    "TNT telecommandee",
+    "Arme aleatoire",
     "Toutes les armes"
 };
 
 const char *zRespawnStrings[] =
 {
-    "Aléatoire",
-    "Aléatoire intelligent",
+    "Aleatoire",
+    "Aleatoire intelligent",
     "Le plus loin des ennemis",
 };
 
 const char *pzMirrorModeStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "HORIZONTAL",
     "VERTICAL",
     "HORIZONTAL + VERTICAL"
@@ -287,19 +287,19 @@ const char *zDiffStrings[] =
 {
     "TOUJOURS DEBOUT",
     "UN PEU TENDRE",
-    "À POINT",
+    "A POINT",
     "BIEN CUIT",
-    "BIEN GRILLÉ",
+    "BIEN GRILLE",
 };
 
 const char *pzBeastVisionReplacementStrings[] = {
-    "PAR DÉFAUT",
+    "PAR DEFAUT",
     "RAYONS X",
-    "ADRÉNALINE",
+    "ADRENALINE",
 };
 
 const char *pzDamageInvulBehaviorStrings[] = {
-    "Désactivé",
+    "Desactive",
     "La plus courte",
     "Courte",
     "Moyenne",
@@ -335,35 +335,35 @@ const char *pzAmmoScaleStrings[] = {
 };
 
 const char *pzHitscanProjectilesStrings[] = {
-    "Désactivé",
+    "Desactive",
     "Lent",
     "Moyenne",
     "Rapide",
-    "Très rapide",
-    "Démesuré",
+    "Tres rapide",
+    "Demesure",
 };
 
 const char *pzGoreBehaviorStrings[] = {
     "Original",
-    "Étendu",
+    "Etendu",
     "Excessif",
 };
 
 const char *pzGoreCollisionStrings[] = {
-    "Par défaut",
-    "Têtes de zombies uniquement",
+    "Par defaut",
+    "Tetes de zombies uniquement",
     "Aucune collision",
 };
 
 const char *pzRandomizerModeStrings[] = {
-    "Désactivé",
+    "Desactive",
     "Ennemis",
     "Objets",
     "Ennemis + objets",
 };
 
 const char *pzEnemySpeeds[] = {
-    "Par défaut",
+    "Par defaut",
     "1.5x",
     "2.0x",
     "2.5x",
@@ -371,7 +371,7 @@ const char *pzEnemySpeeds[] = {
 };
 
 const char *pzPlayerSpeeds[] = {
-    "Par défaut",
+    "Par defaut",
     "1.25x",
     "1.50x",
     "1.75x",
@@ -379,7 +379,7 @@ const char *pzPlayerSpeeds[] = {
 };
 
 const char *pzPlayerWater[] = {
-    "Par défaut",
+    "Par defaut",
     "1.50x",
     "2.00x",
     "2.50x",
@@ -424,7 +424,7 @@ CGameMenu menuNetworkGameMonsters;
 CGameMenu menuNetworkGameMutators;
 
 CGameMenuItemQAV itemBloodQAV("", 3, 160, 100, "BDRIP", true);
-CGameMenuItemQAV itemCreditsQAV("", 3, 160, 100, "CRÉDITS", false, true);
+CGameMenuItemQAV itemCreditsQAV("", 3, 160, 100, "CREDITS", false, true);
 CGameMenuItemQAV itemHelp3QAV("", 3, 160, 100, "HELP3", false, false);
 CGameMenuItemQAV itemHelp3BQAV("", 3, 160, 100, "HELP3B", false, false);
 CGameMenuItemQAV itemHelp4QAV("", 3, 160, 100, "HELP4", false, true);
@@ -436,7 +436,7 @@ CGameMenuItemChain itemMain2("MULTIJOUEUR", 1, 0, 65, 320, 1, &menuNetwork, -1, 
 CGameMenuItemChain itemMain3("OPTIONS", 1, 0, 85, 320, 1, &menuOptions, -1, NULL, 0);
 CGameMenuItemChain itemMain4("CHARGER", 1, 0, 105, 320, 1, &menuLoadGame, -1, NULL, 0);
 CGameMenuItemChain itemMain5("AIDE", 1, 0, 125, 320, 1, &menuHelp, -1, NULL, 0);
-CGameMenuItemChain itemMain6("CRÉDITS", 1, 0, 145, 320, 1, &menuCredits, -1, NULL, 0);
+CGameMenuItemChain itemMain6("CREDITS", 1, 0, 145, 320, 1, &menuCredits, -1, NULL, 0);
 CGameMenuItemChain itemMain7("QUITTER", 1, 0, 165, 320, 1, &menuQuit, -1, NULL, 0);
 
 CGameMenuItemTitle itemMainSaveTitle(gGameTitle, 1, 160, 20, 2038);
@@ -445,45 +445,45 @@ CGameMenuItemChain itemMainSave2("OPTIONS", 1, 0, 60, 320, 1, &menuOptions, -1, 
 CGameMenuItemChain itemMainSave3("SAUVEGARDER", 1, 0, 75, 320, 1, &menuSaveGame, -1, SaveGameProcess, 0);
 CGameMenuItemChain itemMainSave4("CHARGER", 1, 0, 90, 320, 1, &menuLoadGame, -1, NULL, 0);
 CGameMenuItemChain itemMainSave5("AIDE", 1, 0, 105, 320, 1, &menuHelp, -1, NULL, 0);
-CGameMenuItemChain itemMainSave6("CRÉDITS", 1, 0, 120, 320, 1, &menuCredits, -1, NULL, 0);
+CGameMenuItemChain itemMainSave6("CREDITS", 1, 0, 120, 320, 1, &menuCredits, -1, NULL, 0);
 CGameMenuItemChain itemMainSave7("TERMINER LA PARTIE", 1, 0, 135, 320, 1, &menuRestart, -1, NULL, 0);
 CGameMenuItemChain itemMainSave8("QUITTER", 1, 0, 150, 320, 1, &menuQuit, -1, NULL, 0);
 
-CGameMenuItemTitle itemFirstLaunchInfo1("C'EST VOTRE PREMIER LANCEMENT DE NOTBLOOD", 1, 160, 45, -1);
-CGameMenuItemTitle itemFirstLaunchInfo2("CHOISISSEZ VOTRE EXPÉRIENCE DE JEU", 1, 160, 65, -1);
+CGameMenuItemTitle itemFirstLaunchInfo1("PREMIER LANCEMENT NOTBLOOD", 1, 160, 45, -1);
+CGameMenuItemTitle itemFirstLaunchInfo2("CHOISISSEZ VOTRE MODE DE JEU", 1, 160, 65, -1);
 CGameMenuItemChain itemFirstLaunchVanilla("BLOOD (DOS)", 1, 0, 90, 320, 1, NULL, -1, SetFirstLaunchOptions, 0);
 CGameMenuItemChain itemFirstLaunchNBlood("NBLOOD", 1, 0, 110, 320, 1, NULL, -1, SetFirstLaunchOptions, 0);
 CGameMenuItemChain itemFirstLaunchNotBlood("NOTBLOOD", 1, 0, 130, 320, 1, NULL, -1, SetFirstLaunchOptions, 0);
 
-CGameMenuItemTitle itemEpisodesTitle("ÉPISODES", 1, 160, 20, 2038);
+CGameMenuItemTitle itemEpisodesTitle("EPISODES", 1, 160, 20, 2038);
 CGameMenuItemChain7F2F0 itemEpisodes[kMaxEpisodes-1];
 
 CGameMenu menuUserMap;
-CGameMenuItemChain itemUserMap("< CARTE PERSONNALISÉE >", 1, 0, 60, 320, 1, &menuUserMap, 0, NULL, 0, 8);
-CGameMenuItemTitle itemUserMapTitle("CARTE PERSONNALISÉE", 1, 160, 20, 2038);
+CGameMenuItemChain itemUserMap("< CARTE PERSONNALISEE >", 1, 0, 60, 320, 1, &menuUserMap, 0, NULL, 0, 8);
+CGameMenuItemTitle itemUserMapTitle("CARTE PERSONNALISEE", 1, 160, 20, 2038);
 CGameMenuFileSelect itemUserMapList("", 3, 0, 0, 0, "./", "*.map", gGameOptions.szUserMap, ShowDifficulties, 0);
 
-CGameMenuItemTitle itemDifficultyTitle("DIFFICULTÉ", 1, 160, 20, 2038);
+CGameMenuItemTitle itemDifficultyTitle("DIFFICULTE", 1, 160, 20, 2038);
 CGameMenuItemChain itemDifficulty1("TOUJOURS DEBOUT", 1, 0, 55, 320, 1, NULL, -1, SetDifficultyAndStart, 0);
 CGameMenuItemChain itemDifficulty2("UN PEU TENDRE", 1, 0, 75, 320, 1, NULL, -1, SetDifficultyAndStart, 1);
-CGameMenuItemChain itemDifficulty3("À POINT", 1, 0, 95, 320, 1, NULL, -1, SetDifficultyAndStart, 2);
+CGameMenuItemChain itemDifficulty3("A POINT", 1, 0, 95, 320, 1, NULL, -1, SetDifficultyAndStart, 2);
 CGameMenuItemChain itemDifficulty4("BIEN CUIT", 1, 0, 115, 320, 1, NULL, -1, SetDifficultyAndStart, 3);
-CGameMenuItemChain itemDifficulty5("BIEN GRILLÉ", 1, 0, 135, 320, 1, 0, -1, SetDifficultyAndStart, 4);
-CGameMenuItemChain itemDifficulty6("< PERSONNALISÉ >", 1, 0, 155, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
+CGameMenuItemChain itemDifficulty5("BIEN GRILLE", 1, 0, 135, 320, 1, 0, -1, SetDifficultyAndStart, 4);
+CGameMenuItemChain itemDifficulty6("< PERSONNALISE >", 1, 0, 155, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
 
-CGameMenuItemTitle itemCustomDifficultyTitle("PERSONNALISÉ", 1, 160, 20, 2038);
+CGameMenuItemTitle itemCustomDifficultyTitle("PERSONNALISE", 1, 160, 20, 2038);
 CGameMenuItemSlider itemCustomDifficultyStartLevel("NIVEAU :", 3, 66, 35, 180, 0, 0, kMaxLevels-1, 1, NULL, -1, -1, kMenuSliderValue, 1);
 CGameMenuItemZCycle itemCustomDifficultyMonsterSettings("MONSTRES :", 3, 66, 45, 180, 0, SetMonsters, zMonsterStrings, ARRAY_SSIZE(zMonsterStrings), 1);
 CGameMenuItemSlider itemCustomDifficultyEnemyQuantity("NOMBRE D'ENNEMIS :", 3, 66, 55, 180, 2, 0, 4, 1, NULL, -1, -1);
-CGameMenuItemSlider itemCustomDifficultyEnemyHealth("SANTÉ DES ENNEMIS :", 3, 66, 65, 180, 2, 0, 4, 1, NULL, -1, -1);
-CGameMenuItemSlider itemCustomDifficultyEnemyDifficulty("DIFFICULTÉ DES ENNEMIS :", 3, 66, 75, 180, 2, 0, 4, 1, NULL, -1, -1);
-CGameMenuItemSlider itemCustomDifficultyPlayerDamage("DÉGÂTS SUBIS :", 3, 66, 85, 180, 2, 0, 4, 1, NULL, -1, -1);
+CGameMenuItemSlider itemCustomDifficultyEnemyHealth("SANTE DES ENNEMIS :", 3, 66, 65, 180, 2, 0, 4, 1, NULL, -1, -1);
+CGameMenuItemSlider itemCustomDifficultyEnemyDifficulty("DIFFICULTE DES ENNEMIS :", 3, 66, 75, 180, 2, 0, 4, 1, NULL, -1, -1);
+CGameMenuItemSlider itemCustomDifficultyPlayerDamage("DEGATS SUBIS :", 3, 66, 85, 180, 2, 0, 4, 1, NULL, -1, -1);
 CGameMenuItemZCycle itemCustomDifficultyEnemySpeed("VITESSE DES ENNEMIS :", 3, 66, 95, 180, 0, 0, pzEnemySpeeds, ARRAY_SSIZE(pzEnemySpeeds), 0);
-CGameMenuItemZBool itemCustomDifficultyEnemyShuffle("POSITIONS ALÉATOIRES DES ENNEMIS :", 3, 66, 105, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemCustomDifficultyEnemyShuffle("APPARITION ALEATOIRE ENNEMIS", 3, 66, 105, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemCustomDifficultyPitchfork("COMMENCER AVEC LA FOURCHE :", 3, 66, 115, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemCustomDifficultyPermaDeath("MORT PERMANENTE :", 3, 66, 125, 180, false, NULL, NULL, NULL);
 static const char *pzDamageMultipliers[] = { "50%", "60%", "70%", "80%", "90%", "100%", "110%","120%", "130%", "140%", "150%", "160%", "170%", "180%","190%", "200%", "210%", "220%", "230%", "240%", "250%" };
-CGameMenuItemZCycle itemCustomDifficultyDamageMul("MULTIPLICATEUR GLOBAL DE DÉGÂTS :", 3, 66, 125, 180, 0, 0, pzDamageMultipliers, ARRAY_SSIZE(pzDamageMultipliers), 5);
+CGameMenuItemZCycle itemCustomDifficultyDamageMul("DEGATS GLOBAUX :", 3, 66, 125, 180, 0, 0, pzDamageMultipliers, ARRAY_SSIZE(pzDamageMultipliers), 5);
 CGameMenuItemChain itemCustomDifficultyBannedMonsters("CHOISIR LES MONSTRES", 3, 66, 137, 180, 1, &menuBannedMonsters, -1, NULL, 0);
 CGameMenuItemChain itemCustomDifficultyBannedItems("CHOISIR LES OBJETS", 3, 66, 148, 180, 1, &menuBannedItems, -1, NULL, 0);
 CGameMenuItemChain itemCustomDifficultyStart("LANCER LA PARTIE", 1, 0, 161, 320, 1, NULL, -1, SetCustomDifficultyAndStart, 0);
@@ -493,46 +493,46 @@ CGameMenuItemZBool itemBannedMonstersBats("CHAUVES-SOURIS :", 3, 75, 40, 161, fa
 CGameMenuItemZBool itemBannedMonstersRats("RATS :", 3, 75, 48, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersFish("POISSONS :", 3, 75, 56, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersHands("MAINS :", 3, 75, 64, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedMonstersGhosts("FANTÔMES :", 3, 75, 72, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedMonstersSpiders("ARAIGNÉES :", 3, 75, 80, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedMonstersGhosts("FANTOMES :", 3, 75, 72, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedMonstersSpiders("ARAIGNEES :", 3, 75, 80, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersTinyCaleb("PETITS CALEB :", 3, 75, 88, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersHellHounds("CHIENS DE L'ENFER :", 3, 75, 96, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedMonstersRatsAttack("PORTÉE D'ATTAQUE DES RATS :", 3, 75, 112, 161, false, NULL, "PLUS COURTE", "PAR DÉFAUT");
-CGameMenuItemZBool itemBannedMonstersMotherSpiderHealth("SANTÉ DE L'ARAIGNÉE-MÈRE :", 3, 75, 120, 161, false, NULL, "MOITIÉ", "PAR DÉFAUT");
-CGameMenuItemZBool itemBannedMonstersTchernobogHealth("SANTÉ DE TCHERNOBOG :", 3, 75, 128, 161, false, NULL, "COMPLÈTE", "PAR DÉFAUT");
+CGameMenuItemZBool itemBannedMonstersRatsAttack("PORTEE D'ATTAQUE DES RATS :", 3, 75, 112, 161, false, NULL, "PLUS COURTE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersMotherSpiderHealth("SANTE DE L'ARAIGNEE-MERE :", 3, 75, 120, 161, false, NULL, "MOITIE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersTchernobogHealth("SANTE DE TCHERNOBOG :", 3, 75, 128, 161, false, NULL, "COMPLETE", "PAR DEFAUT");
 
 CGameMenuItemTitle itemBannedItemsTitle("CHOISIR LES OBJETS", 1, 160, 20, 2038);
-CGameMenuItemZBool itemBannedItemsFlare("PISTOLET À FUSÉES :", 3, 75, 32, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsShotgun("FUSIL À CANONS SCIÉS :", 3, 75, 40, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsFlare("PISTOLET A FUSEES :", 3, 75, 32, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsShotgun("FUSIL A CANONS SCIES :", 3, 75, 40, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsTommyGun("THOMPSON :", 3, 75, 48, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsNapalm("LANCE-NAPALM :", 3, 75, 56, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsTNT("DYNAMITE :", 3, 75, 64, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsSpray("BOMBE AÉROSOL :", 3, 75, 72, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsSpray("BOMBE AEROSOL :", 3, 75, 72, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsTesla("CANON TESLA :", 3, 75, 80, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsLifeLeech("VOLEUR D'ÂMES :", 3, 75, 88, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsVoodoo("POUPÉE VAUDOU :", 3, 75, 96, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsProxy("TNT DE PROXIMITÉ :", 3, 75, 104, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsRemote("TNT TÉLÉCOMMANDÉE :", 3, 75, 112, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsMedKit("SAC DE MÉDECIN :", 3, 75, 120, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsLifeLeech("VOLEUR D'AMES :", 3, 75, 88, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsVoodoo("POUPEE VAUDOU :", 3, 75, 96, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsProxy("TNT DE PROXIMITE :", 3, 75, 104, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsRemote("TNT TELECOMMANDEE :", 3, 75, 112, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsMedKit("SAC DE MEDECIN :", 3, 75, 120, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsLifeEssence("ESSENCE VITALE / TROUSSE :", 3, 75, 128, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsLifeSeed("GRAINE DE VIE :", 3, 75, 136, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsSuperArmor("SUPER ARMURE :", 3, 75, 144, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsCrystalBall("BOULE DE CRISTAL :", 3, 75, 152, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsJumpBoots("BOTTES DE SAUT :", 3, 75, 160, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsCloak("CAPE D'INVISIBILITÉ :", 3, 75, 168, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsDeathMask("MASQUE D'INVULNÉRABILITÉ :", 3, 75, 176, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsCloak("CAPE D'INVISIBILITE :", 3, 75, 168, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsDeathMask("MASQUE D'INVULNERABILITE :", 3, 75, 176, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedItemsAkimbo("DEUX ARMES :", 3, 75, 184, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedItemsReflect("TIRS RÉFLÉCHIS :", 3, 75, 192, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemBannedItemsReflect("TIRS REFLECHIS :", 3, 75, 192, 161, false, NULL, "RETIRER", "GARDER");
 
 CGameMenuItemTitle itemMessagesTitle("MESSAGES", 1, 160, 20, 2038);
 CGameMenuItemZBool boolMessages("MESSAGES :", 3, 66, 70, 180, 0, SetMessages, NULL, NULL);
 CGameMenuItemSlider sliderMsgCount("NOMBRE DE MESSAGES :", 3, 66, 80, 180, gMessageCount, 1, 16, 1, NULL, -1, -1);
-CGameMenuItemSlider sliderMsgTime("DURÉE DES MESSAGES :", 3, 66, 90, 180, gMessageTime, 1, 8, 1, NULL, -1, -1);
+CGameMenuItemSlider sliderMsgTime("DUREE DES MESSAGES :", 3, 66, 90, 180, gMessageTime, 1, 8, 1, NULL, -1, -1);
 CGameMenuItemZBool boolMsgFont("GRANDE POLICE :", 3, 66, 100, 180, 0, 0, NULL, NULL);
-CGameMenuItemZBool boolMsgIncoming("REÇUS :", 3, 66, 110, 180, 0, 0, NULL, NULL);
-CGameMenuItemZBool boolMsgSelf("OBJETS RAMASSÉS :", 3, 66, 120, 180, 0, 0, NULL, NULL);
-CGameMenuItemZBool boolMsgOther("OBJETS RAMASSÉS PAR AUTRUI :", 3, 66, 130, 180, 0, 0, NULL, NULL);
-CGameMenuItemZBool boolMsgRespawn("RÉAPPARITION :", 3, 66, 140, 180, 0, 0, NULL, NULL);
+CGameMenuItemZBool boolMsgIncoming("RECUS :", 3, 66, 110, 180, 0, 0, NULL, NULL);
+CGameMenuItemZBool boolMsgSelf("OBJETS RAMASSES :", 3, 66, 120, 180, 0, 0, NULL, NULL);
+CGameMenuItemZBool boolMsgOther("OBJETS RAMASSES PAR AUTRUI :", 3, 66, 130, 180, 0, 0, NULL, NULL);
+CGameMenuItemZBool boolMsgRespawn("REAPPARITION :", 3, 66, 140, 180, 0, 0, NULL, NULL);
 
 CGameMenuItemTitle itemSaveTitle("Sauvegarder", 1, 160, 20, 2038);
 CGameMenuItemZEditBitmap itemSaveGame0(NULL, 3, 20, 60, 320, strRestoreGameStrings[kLoadSaveSlot0], 16, 1, SaveGame, kLoadSaveSlot0);
@@ -573,7 +573,7 @@ char zUserItemName[BMAX_PATH] = "";
 CGameMenuItemTitle itemNetStartUserItemTitle("CONFIGURATION DES OBJETS", 1, 160, 20, 2038);
 CGameMenuFileSelect menuMultiUserItem("", 3, 0, 0, 0, "./", "*.itm", zUserItemName, NetLoadItemsConfig);
 
-CGameMenuItemTitle itemNetStartUserMapTitle("CARTE PERSONNALISÉE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemNetStartUserMapTitle("CARTE PERSONNALISEE", 1, 160, 20, 2038);
 CGameMenuFileSelect menuMultiUserMap("", 3, 0, 0, 0, "./", "*.map", zUserMapName, NetLoadTestMap);
 
 void SetNetGameMode(CGameMenuItemZCycle *pItem);
@@ -582,94 +582,94 @@ void SetNetMonsterMenu(CGameMenuItemZCycle *pItem);
 
 CGameMenuItemTitle itemNetStartTitle("MULTIJOUEUR", 1, 160, 20, 2038);
 CGameMenuItemChain itemNetStart1("PARTIE :", 3, 66, 35, 180, 0, &menuNetworkGameMode, -1, NULL, 0);
-CGameMenuItemZCycle itemNetStart2("ÉPISODE :", 3, 66, 45, 180, 0, SetupNetLevels, NULL, 0, 0);
+CGameMenuItemZCycle itemNetStart2("EPISODE :", 3, 66, 45, 180, 0, SetupNetLevels, NULL, 0, 0);
 CGameMenuItemZCycle itemNetStart3("NIVEAU :", 3, 66, 55, 180, 0, NetClearUserMap, NULL, 0, 0);
-CGameMenuItemZCycle itemNetStart4("DIFFICULTÉ :", 3, 66, 65, 180, 0, SetNetMonsterMenu, zDiffStrings, ARRAY_SSIZE(zDiffStrings), 0);
-CGameMenuItemChain itemNetStart5("RÉGLAGES DES MONSTRES :", 3, 66, 75, 180, 0, &menuNetworkGameMonsters, -1, NULL, 0);
+CGameMenuItemZCycle itemNetStart4("DIFFICULTE :", 3, 66, 65, 180, 0, SetNetMonsterMenu, zDiffStrings, ARRAY_SSIZE(zDiffStrings), 0);
+CGameMenuItemChain itemNetStart5("REGLAGES DES MONSTRES :", 3, 66, 75, 180, 0, &menuNetworkGameMonsters, -1, NULL, 0);
 CGameMenuItemZCycle itemNetStart6("ARMES :", 3, 66, 85, 180, 0, 0, zWeaponStrings, 4, 0);
 CGameMenuItemZCycle itemNetStart7("OBJETS :", 3, 66, 95, 180, 0, 0, zItemStrings, 3, 0);
-CGameMenuItemZBool itemNetStartBoolChaseView("VUE À LA TROISIÈME PERSONNE :", 3, 66, 105, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemNetStartBoolChaseView("VUE 3E PERSONNE :", 3, 66, 105, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemNetStartBoolHolstering("RANGEMENT DES ARMES :", 3, 66, 113, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemNetStartBoolSecondWind("SECONDE CHANCE :", 3, 66, 121, 180, true, 0, NULL, NULL);
 CGameMenuItemZBool itemNetStartBoolSpectatorMode("MODE SPECTATEUR :", 3, 66, 129, 180, false, 0, NULL, NULL);
 CGameMenuItemZBool itemNetStartBoolLagCompensation("COMPENSATION DE LATENCE :", 3, 66, 137, 180, true, 0, NULL, NULL);
 CGameMenuItemChain itemNetStart8("CHOISIR LES OBJETS", 3, 0, 146, 256, 1, &menuBannedItems, -1, NULL, 0);
 CGameMenuItemChain itemNetStart8Load("CHARGER LES OBJETS", 3, 0, 146, 384, 1, &menuMultiUserItems, 0, NULL, 0);
-CGameMenuItemChain itemNetStart9("RÉGLER LES MODIFICATEURS", 3, 0, 155, 320, 1, &menuNetworkGameMutators, -1, NULL, 0);
-CGameMenuItemChain itemNetStart10("CARTE PERSONNALISÉE", 3, 0, 164, 320, 1, &menuMultiUserMaps, 0, NULL, 0);
+CGameMenuItemChain itemNetStart9("REGLER LES MODIFICATEURS", 3, 0, 155, 320, 1, &menuNetworkGameMutators, -1, NULL, 0);
+CGameMenuItemChain itemNetStart10("CARTE PERSONNALISEE", 3, 0, 164, 320, 1, &menuMultiUserMaps, 0, NULL, 0);
 CGameMenuItemChain itemNetStart11(zNetStartGame, 1, 0, 175, 320, 1, 0, -1, StartNetGame, 0);
 
-CGameMenuItemTitle itemNetGameTitle("RÉGLAGES DE LA PARTIE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemNetGameTitle("REGLAGES DE LA PARTIE", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemNetGameMode("PARTIE :", 3, 66, 35, 180, 0, SetNetGameMode, zNetGameTypes, ARRAY_SSIZE(zNetGameTypes), 0);
 CGameMenuItemSlider itemNetGameSliderScoreLimit("LIMITE DE SCORE :", 3, 66, 44, 180, 0, 0, 255, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemSlider itemNetGameSliderLivesLimit("VIES :", 3, 66, 44, 180, 0, 0, 255, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemSlider itemNetGameSliderTimeLimit("LIMITE DE TEMPS :", 3, 66, 54, 180, 0, 0, 60, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemZBool itemNetGameBoolExit("SORTIE DU NIVEAU :", 3, 66, 65, 180, true, NULL, NULL, NULL);
-CGameMenuItemZBool itemNetGameBoolTeleFrag("TÉLÉFRAGS :", 3, 66, 73, 180, true, NULL, NULL, NULL);
-CGameMenuItemZBool itemNetGameBoolSkillOverride("HANDICAP DU JOUEUR :", 3, 66, 81, 180, true, NULL, "AUTORISÉ", "DÉSACTIVÉ");
-CGameMenuItemZBool itemNetGameBoolModelOverride("MODÈLE DU JOUEUR :", 3, 66, 89, 180, true, NULL, "SECTAIRES / CALEB", "CALEB UNIQUEMENT");
-CGameMenuItemZBool itemNetGameBoolPlayerColors("COULEURS DES JOUEURS :", 3, 66, 97, 180, true, 0, "ÉTENDUES", "ORIGINALES");
+CGameMenuItemZBool itemNetGameBoolTeleFrag("TELEFRAGS :", 3, 66, 73, 180, true, NULL, NULL, NULL);
+CGameMenuItemZBool itemNetGameBoolSkillOverride("HANDICAP DU JOUEUR :", 3, 66, 81, 180, true, NULL, "AUTORISE", "DESACTIVE");
+CGameMenuItemZBool itemNetGameBoolModelOverride("MODELE DU JOUEUR :", 3, 66, 89, 180, true, NULL, "SECTAIRES / CALEB", "CALEB UNIQUEMENT");
+CGameMenuItemZBool itemNetGameBoolPlayerColors("COULEURS DES JOUEURS :", 3, 66, 97, 180, true, 0, "ETENDUES", "ORIGINALES");
 CGameMenuItemZBool itemNetGameBoolFriendlyFire("TIRS FRATRICIDES :", 3, 66, 105, 180, true, 0, NULL, NULL);
-CGameMenuItemZCycle itemNetGameCycleKey("RÈGLES DES CLÉS :", 3, 66, 113, 180, 0, 0, zKeyStrings, ARRAY_SSIZE(zKeyStrings), 0);
-CGameMenuItemZCycle itemNetGameCycleItemWeapon("RÈGLES DES OBJETS / ARMES :", 3, 66, 121, 180, 0, SetNetGameMode, zKeepItemWeaponStrings, ARRAY_SSIZE(zKeepItemWeaponStrings), 0);
-CGameMenuItemZBool itemNetGameBoolTeamColors("COULEURS DES ÉQUIPES :", 3, 66, 97, 180, true, 0, NULL, NULL);
-CGameMenuItemZBool itemNetGameBoolAutoTeams("ÉQUIPES AUTOMATIQUES :", 3, 66, 113, 180, true, 0, NULL, NULL);
-CGameMenuItemZBool itemNetGameBoolTeamFlags("DRAPEAUX DES ÉQUIPES :", 3, 66, 121, 180, true, 0, NULL, NULL);
+CGameMenuItemZCycle itemNetGameCycleKey("REGLES DES CLES :", 3, 66, 113, 180, 0, 0, zKeyStrings, ARRAY_SSIZE(zKeyStrings), 0);
+CGameMenuItemZCycle itemNetGameCycleItemWeapon("REGLES DES OBJETS / ARMES :", 3, 66, 121, 180, 0, SetNetGameMode, zKeepItemWeaponStrings, ARRAY_SSIZE(zKeepItemWeaponStrings), 0);
+CGameMenuItemZBool itemNetGameBoolTeamColors("COULEURS DES EQUIPES :", 3, 66, 97, 180, true, 0, NULL, NULL);
+CGameMenuItemZBool itemNetGameBoolAutoTeams("EQUIPES AUTOMATIQUES :", 3, 66, 113, 180, true, 0, NULL, NULL);
+CGameMenuItemZBool itemNetGameBoolTeamFlags("DRAPEAUX DES EQUIPES :", 3, 66, 121, 180, true, 0, NULL, NULL);
 CGameMenuItemZBool itemNetGameBoolJuggernaut("MODE JUGGERNAUT :", 3, 66, 121, 180, false, 0, NULL, NULL);
-CGameMenuItemZCycle itemNetGameCycleSpawnLocation("ZONE DE RÉAPPARITION :", 3, 66, 129, 180, 0, 0, zRespawnStrings, ARRAY_SSIZE(zRespawnStrings), 0);
+CGameMenuItemZCycle itemNetGameCycleSpawnLocation("ZONE DE REAPPARITION :", 3, 66, 129, 180, 0, 0, zRespawnStrings, ARRAY_SSIZE(zRespawnStrings), 0);
 CGameMenuItemZCycle itemNetGameCycleShowWeaponsOverride("ARMES DES ENNEMIS :", 3, 66, 137, 180, 0, SetNetShowWeapon, zShowWeapon, ARRAY_SSIZE(zShowWeapon), 0);
 CGameMenuItemZCycle itemNetGameCycleShowWeaponsOverrideTeams("ARMES DES ENNEMIS :", 3, 66, 137, 180, 0, SetNetShowWeapon, zShowWeaponTeams, ARRAY_SSIZE(zShowWeaponTeams), 0);
-CGameMenuItemZCycle itemNetGameCycleSpawnProtection("PROTECTION À LA RÉAPPARITION :", 3, 66, 145, 180, 0, 0, zSpawnProtectStrings, ARRAY_SSIZE(zSpawnProtectStrings), 0);
-CGameMenuItemZCycle itemNetGameCycleSpawnWeapon("ARME AU DÉPART :", 3, 66, 153, 180, 0, SetNetGameMode, zSpawnWeaponStrings, ARRAY_SSIZE(zSpawnWeaponStrings), 0);
+CGameMenuItemZCycle itemNetGameCycleSpawnProtection("PROTECTION REAPPARITION :", 3, 66, 145, 180, 0, 0, zSpawnProtectStrings, ARRAY_SSIZE(zSpawnProtectStrings), 0);
+CGameMenuItemZCycle itemNetGameCycleSpawnWeapon("ARME AU DEPART :", 3, 66, 153, 180, 0, SetNetGameMode, zSpawnWeaponStrings, ARRAY_SSIZE(zSpawnWeaponStrings), 0);
 CGameMenuItemZCycle itemNetGameCycleMirrorModeOverride("MODE MIROIR :", 3, 66, 161, 180, 0, NULL, pzMirrorModeStrings, ARRAY_SSIZE(pzMirrorModeStrings), 0);
 
 CGameMenuItemTitle itemNetMonsterTitle("MONSTRES", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemNetMonsterSettings("MONSTRES :", 3, 66, 40, 180, 0, SetNetMonsterMenu, zMonsterStrings, ARRAY_SSIZE(zMonsterStrings), 0);
 CGameMenuItemSlider itemNetMonsterQuantity("NOMBRE DE MONSTRES :", 3, 66, 50, 180, 2, 0, 4, 1, NULL, -1, -1);
-CGameMenuItemSlider itemNetMonsterHealth("SANTÉ DES MONSTRES :", 3, 66, 60, 180, 2, 0, 4, 1, NULL, -1, -1);
+CGameMenuItemSlider itemNetMonsterHealth("SANTE DES MONSTRES :", 3, 66, 60, 180, 2, 0, 4, 1, NULL, -1, -1);
 CGameMenuItemZCycle itemNetMonsterSpeed("VITESSE DES MONSTRES :", 3, 66, 70, 180, 0, 0, pzEnemySpeeds, ARRAY_SSIZE(pzEnemySpeeds), 0);
 CGameMenuItemZBool itemNetMonsterBats("CHAUVES-SOURIS :", 3, 75, 90, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterRats("RATS :", 3, 75, 98, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterFish("POISSONS :", 3, 75, 106, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterHands("MAINS :", 3, 75, 114, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemNetMonsterGhosts("FANTÔMES :", 3, 75, 122, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemNetMonsterSpiders("ARAIGNÉES :", 3, 75, 130, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemNetMonsterGhosts("FANTOMES :", 3, 75, 122, 161, false, NULL, "RETIRER", "GARDER");
+CGameMenuItemZBool itemNetMonsterSpiders("ARAIGNEES :", 3, 75, 130, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterTinyCaleb("PETITS CALEB :", 3, 75, 138, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterHellHounds("CHIENS DE L'ENFER :", 3, 75, 146, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemNetMonsterRatsAttack("PORTÉE D'ATTAQUE DES RATS :", 3, 75, 162, 161, false, NULL, "PLUS COURTE", "PAR DÉFAUT");
-CGameMenuItemZBool itemNetMonsterMotherSpiderHealth("SANTÉ DE L'ARAIGNÉE-MÈRE :", 3, 75, 170, 161, false, NULL, "MOITIÉ", "PAR DÉFAUT");
-CGameMenuItemZBool itemNetMonsterTchernobogHealth("SANTÉ DE TCHERNOBOG :", 3, 75, 178, 161, false, NULL, "COMPLÈTE", "PAR DÉFAUT");
+CGameMenuItemZBool itemNetMonsterRatsAttack("PORTEE D'ATTAQUE DES RATS :", 3, 75, 162, 161, false, NULL, "PLUS COURTE", "PAR DEFAUT");
+CGameMenuItemZBool itemNetMonsterMotherSpiderHealth("SANTE DE L'ARAIGNEE-MERE :", 3, 75, 170, 161, false, NULL, "MOITIE", "PAR DEFAUT");
+CGameMenuItemZBool itemNetMonsterTchernobogHealth("SANTE DE TCHERNOBOG :", 3, 75, 178, 161, false, NULL, "COMPLETE", "PAR DEFAUT");
 
 ///////////////
-CGameMenuItemZBool itemNetMutatorBoolQuadDamagePowerup("REMPLACER DEUX ARMES PAR DÉGÂTS ×4 :", 3, 66, 32, 180, false, NULL, NULL, NULL);
-CGameMenuItemZBool itemNetMutatorBoolBeastVision("REMPLACER LA VISION BESTIALE :", 3, 66, 32, 180, false, NULL, "RAYONS X", "D'ORIGINE");
-CGameMenuItemZCycle itemNetMutatorDamageInvul("DURÉE DE L'INVULNÉRABILITÉ :", 3, 66, 42, 180, 0, NULL, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
-CGameMenuItemZCycle itemNetMutatorProjectileBehavior("COMPORTEMENT DES PROJECTILES :", 3, 66, 52, 180, 0, NULL, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
-CGameMenuItemZBool itemNetMutatorNapalmFalloff("GRAVITÉ DU NAPALM :", 3, 66, 62, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemNetMutatorBoolQuadDamagePowerup("AKIMBO = DEGATS x4 :", 3, 66, 32, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemNetMutatorBoolBeastVision("REMPLACER VISION BESTIALE :", 3, 66, 32, 180, false, NULL, "RAYONS X", "D'ORIGINE");
+CGameMenuItemZCycle itemNetMutatorDamageInvul("DUREE DE L'INVULNERABILITE :", 3, 66, 42, 180, 0, NULL, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
+CGameMenuItemZCycle itemNetMutatorProjectileBehavior("COMPORTEMENT PROJECTILES :", 3, 66, 52, 180, 0, NULL, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
+CGameMenuItemZBool itemNetMutatorNapalmFalloff("GRAVITE DU NAPALM :", 3, 66, 62, 180, false, NULL, NULL, NULL);
 CGameMenuItemZCycle itemNetMutatorEnemyBehavior("COMPORTEMENT DES ENNEMIS :", 3, 66, 72, 180, 0, NULL, pzEnemyBehaviorStrings, ARRAY_SSIZE(pzEnemyBehaviorStrings), 0);
-CGameMenuItemZBool itemNetMutatorBoolEnemyRandomTNT("TNT ALÉATOIRE DES SECTAIRES :", 3, 66, 82, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemNetMutatorBoolEnemyRandomTNT("TNT ALEATOIRE SECTAIRES :", 3, 66, 82, 180, false, NULL, NULL, NULL);
 CGameMenuItemZCycle itemNetMutatorWeaponsVer("COMPORTEMENT DES ARMES :", 3, 66, 92, 180, 0, NULL, pzWeaponsVersionStrings, ARRAY_SSIZE(pzWeaponsVersionStrings), 0);
-CGameMenuItemZBool itemNetMutatorBoolWeaponImpulseLimit("LIMITE DE L'IMPULSION DES ARMES :", 3, 66, 112, 180, false, NULL, "LIMITÉE", "D'ORIGINE");
-CGameMenuItemZCycle itemNetMutatorAmmoScale("QUANTITÉ DE MUNITIONS RAMASSÉES :", 3, 66, 102, 180, 0, NULL, pzAmmoScaleStrings, ARRAY_SSIZE(pzAmmoScaleStrings), 0);
+CGameMenuItemZBool itemNetMutatorBoolWeaponImpulseLimit("LIMITE IMPULSION ARMES :", 3, 66, 112, 180, false, NULL, "LIMITEE", "D'ORIGINE");
+CGameMenuItemZCycle itemNetMutatorAmmoScale("MUNITIONS RAMASSEES :", 3, 66, 102, 180, 0, NULL, pzAmmoScaleStrings, ARRAY_SSIZE(pzAmmoScaleStrings), 0);
 CGameMenuItemZBool itemNetMutatorSectorBehavior("COMPORTEMENT DES SECTEURS :", 3, 66, 112, 180, false, NULL, "NOTBLOOD", "D'ORIGINE");
-CGameMenuItemZCycle itemNetMutatorEnemyHitscanProjectiles("PROJECTILES DES ENNEMIS À VISÉE INSTANTANÉE :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
-CGameMenuItemZCycle itemNetMutatorPlayerHitscanProjectiles("PROJECTILES DU JOUEUR À VISÉE INSTANTANÉE :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemNetMutatorEnemyHitscanProjectiles("TIR ENNEMI EN PROJECTILE :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemNetMutatorPlayerHitscanProjectiles("TIR JOUEUR EN PROJECTILE :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
 CGameMenuItemZCycle itemNetMutatorGoreBehavior("EFFETS SANGLANTS :", 3, 66, 132, 180, 0, NULL, pzGoreBehaviorStrings, ARRAY_SSIZE(pzGoreBehaviorStrings), 0);
 CGameMenuItemZCycle itemNetMutatorGoreCollision("COLLISIONS DES MORCEAUX :", 3, 66, 132, 180, 0, NULL, pzGoreCollisionStrings, ARRAY_SSIZE(pzGoreCollisionStrings), 0);
 CGameMenuItemZCycle itemNetMutatorPlayerSpeed("VITESSE DU JOUEUR :", 3, 66, 142, 180, 0, NULL, pzPlayerSpeeds, ARRAY_SSIZE(pzPlayerSpeeds), 0);
-CGameMenuItemZCycle itemNetMutatorPlayerWater("RÉSERVE D'OXYGÈNE DU JOUEUR :", 3, 66, 142, 180, 0, NULL, pzPlayerWater, ARRAY_SSIZE(pzPlayerWater), 0);
-CGameMenuItemZCycle itemNetMutatorRandomizerMode("MODE ALÉATOIRE :", 3, 66, 152, 180, 0, NULL, pzRandomizerModeStrings, ARRAY_SSIZE(pzRandomizerModeStrings), 0);
-CGameMenuItemZEdit itemNetMutatorRandomizerSeed("GERME ALÉATOIRE :", 3, 66, 162, 180, szRandomizerSeedMenu, sizeof(szRandomizerSeedMenu), 0, SetRandomizerSeed, 0);
+CGameMenuItemZCycle itemNetMutatorPlayerWater("OXYGENE JOUEUR :", 3, 66, 142, 180, 0, NULL, pzPlayerWater, ARRAY_SSIZE(pzPlayerWater), 0);
+CGameMenuItemZCycle itemNetMutatorRandomizerMode("MODE ALEATOIRE :", 3, 66, 152, 180, 0, NULL, pzRandomizerModeStrings, ARRAY_SSIZE(pzRandomizerModeStrings), 0);
+CGameMenuItemZEdit itemNetMutatorRandomizerSeed("GERME ALEATOIRE :", 3, 66, 162, 180, szRandomizerSeedMenu, sizeof(szRandomizerSeedMenu), 0, SetRandomizerSeed, 0);
 ///////////////////
 
 CGameMenuItemText itemLoadingText("CHARGEMENT...", 1, 160, 100, 1);
 
 CGameMenuItemTitle itemQuitTitle("QUITTER", 1, 160, 20, 2038);
-CGameMenuItemText itemQuitText1("Voulez-vous vraiment quitter ?", 0, 160, 100, 1);
+CGameMenuItemText itemQuitText1("Quitter la partie ?", 0, 160, 100, 1);
 CGameMenuItemYesNoQuit itemQuitYesNo("[O/N]", 0, 20, 110, 280, 1, 0);
 
 CGameMenuItemTitle itemRestartTitle("RECOMMENCER LA PARTIE", 1, 160, 20, 2038);
-CGameMenuItemText itemRestartText1("Voulez-vous vraiment recommencer la partie ?", 0, 160, 100, 1);
+CGameMenuItemText itemRestartText1("Recommencer la partie ?", 0, 160, 100, 1);
 CGameMenuItemYesNoQuit itemRestartYesNo("[O/N]", 0, 20, 110, 280, 1, 1);
 
 CGameMenuItemPicCycle itemCreditsPicCycle(0, 0, NULL, NULL, 0, 0);
@@ -712,17 +712,17 @@ void SetupOptionsSound(CGameMenuItemChain *pItem);
 void SetupPollJoystick(CGameMenuItemChain *pItem);
 
 CGameMenuItemTitle itemOptionsTitle("OPTIONS", 1, 160, 20, 2038);
-CGameMenuItemChain itemOptionsChainGame("RÉGLAGES DU JEU", 1, 0, 50, 320, 1, &menuOptionsGame, -1, NULL, 0);
-CGameMenuItemChain itemOptionsChainDisplay("RÉGLAGES DE L'AFFICHAGE", 1, 0, 70, 320, 1, &menuOptionsDisplay, -1, NULL, 0);
-CGameMenuItemChain itemOptionsChainSound("RÉGLAGES DU SON", 1, 0, 90, 320, 1, &menuOptionsSound, -1, SetupOptionsSound, 0);
-CGameMenuItemChain itemOptionsChainPlayer("RÉGLAGES DU JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
-CGameMenuItemChain itemOptionsChainControl("RÉGLAGES DES COMMANDES", 1, 0, 130, 320, 1, &menuOptionsControl, -1, SetupPollJoystick, 0);
+CGameMenuItemChain itemOptionsChainGame("REGLAGES DU JEU", 1, 0, 50, 320, 1, &menuOptionsGame, -1, NULL, 0);
+CGameMenuItemChain itemOptionsChainDisplay("REGLAGES DE L'AFFICHAGE", 1, 0, 70, 320, 1, &menuOptionsDisplay, -1, NULL, 0);
+CGameMenuItemChain itemOptionsChainSound("REGLAGES DU SON", 1, 0, 90, 320, 1, &menuOptionsSound, -1, SetupOptionsSound, 0);
+CGameMenuItemChain itemOptionsChainPlayer("REGLAGES DU JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
+CGameMenuItemChain itemOptionsChainControl("REGLAGES DES COMMANDES", 1, 0, 130, 320, 1, &menuOptionsControl, -1, SetupPollJoystick, 0);
 CGameMenuItemChain itemOptionsChainMutators("MODIFICATEURS", 1, 0, 150, 320, 1, &menuOptionsGameMutators, -1, NULL, 0);
 
 const char *pzAutoAimStrings[] = {
     "JAMAIS",
     "TOUJOURS",
-    "VISÉE INSTANTANÉE UNIQUEMENT",
+    "VISEE INSTANTANEE UNIQUEMENT",
     "RATS / ANGUILLES UNIQUEMENT",
     "FOURCHE UNIQUEMENT"
 };
@@ -735,26 +735,26 @@ const char *pzWeaponSwitchStrings[] = {
 };
 
 const char *pzAutosaveModeStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "NOUVEAU NIVEAU",
-    "CLÉS + NOUVEAU NIVEAU",
+    "CLES + NOUVEAU NIVEAU",
 };
 
 const char *pzVanillaModeStrings[] = {
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
-    "SOURIS DOS + ACTIVÉ",
+    "DESACTIVE",
+    "ACTIVE",
+    "SOURIS DOS + ACTIVE",
 };
 
 const char *pzCrosshairStrings[] = {
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
-    "ACTIVÉ (VISÉE AUTO)"
+    "DESACTIVE",
+    "ACTIVE",
+    "ACTIVE (VISEE AUTO)"
 };
 
 const char *pzStatsPowerupRatioStrings[] = {
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
+    "DESACTIVE",
+    "ACTIVE",
     "ON (4:3)",
     "ON (16:10)",
     "ON (16:9)",
@@ -762,7 +762,7 @@ const char *pzStatsPowerupRatioStrings[] = {
 };
 
 const char *pzWeaponSelectStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "BAS",
     "HAUT"
 };
@@ -776,19 +776,19 @@ const char *pzHudRatioStrings[] = {
 };
 
 const char *pzPowerupOxygenMeter[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "BONUS",
-    "JAUGE À L'ÉCRAN",
+    "JAUGE A L'ECRAN",
 };
 
 const char *pzWeaponHBobbingStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "D'ORIGINE",
     "V1.0X",
 };
 
 const char *pzWeaponInterpolateStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "BALANCEMENT UNIQUEMENT",
     "TOUTES LES ANIMATIONS"
 };
@@ -817,60 +817,60 @@ void SetRestoreLastSave(CGameMenuItemZBool *pItem);
 void SetVanillaMode(CGameMenuItemZCycle *pItem);
 
 ///////////////
-CGameMenuItemZBool itemMutatorBoolQuadDamagePowerup("REMPLACER DEUX ARMES PAR DÉGÂTS ×4 :", 3, 66, 32, 180, false, SetQuadDamagePowerup, NULL, NULL);
-CGameMenuItemZCycle itemMutatorCycleBeastVisionReplacement("REMPLACER LA VISION BESTIALE :", 3, 66, 32, 180, 0, SetBeastVisionReplacement, pzBeastVisionReplacementStrings, ARRAY_SSIZE(pzBeastVisionReplacementStrings), 0);
-CGameMenuItemZCycle itemMutatorDamageInvul("DURÉE DE L'INVULNÉRABILITÉ :", 3, 66, 42, 180, 0, SetDamageInvul, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
-CGameMenuItemZCycle itemMutatorProjectileBehavior("COMPORTEMENT DES PROJECTILES :", 3, 66, 52, 180, 0, SetProjectileBehavior, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
-CGameMenuItemZBool itemMutatorNapalmFalloff("GRAVITÉ DU NAPALM :", 3, 66, 62, 180, false, SetNapalmFalloff, NULL, NULL);
+CGameMenuItemZBool itemMutatorBoolQuadDamagePowerup("AKIMBO = DEGATS x4 :", 3, 66, 32, 180, false, SetQuadDamagePowerup, NULL, NULL);
+CGameMenuItemZCycle itemMutatorCycleBeastVisionReplacement("REMPLACER VISION BESTIALE :", 3, 66, 32, 180, 0, SetBeastVisionReplacement, pzBeastVisionReplacementStrings, ARRAY_SSIZE(pzBeastVisionReplacementStrings), 0);
+CGameMenuItemZCycle itemMutatorDamageInvul("DUREE DE L'INVULNERABILITE :", 3, 66, 42, 180, 0, SetDamageInvul, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
+CGameMenuItemZCycle itemMutatorProjectileBehavior("COMPORTEMENT PROJECTILES :", 3, 66, 52, 180, 0, SetProjectileBehavior, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
+CGameMenuItemZBool itemMutatorNapalmFalloff("GRAVITE DU NAPALM :", 3, 66, 62, 180, false, SetNapalmFalloff, NULL, NULL);
 CGameMenuItemZCycle itemMutatorEnemyBehavior("COMPORTEMENT DES ENNEMIS :", 3, 66, 72, 180, 0, SetEnemyBehavior, pzEnemyBehaviorStrings, ARRAY_SSIZE(pzEnemyBehaviorStrings), 0);
-CGameMenuItemZBool itemMutatorBoolEnemyRandomTNT("TNT ALÉATOIRE DES SECTAIRES :", 3, 66, 82, 180, false, SetEnemyRandomTNT, NULL, NULL);
+CGameMenuItemZBool itemMutatorBoolEnemyRandomTNT("TNT ALEATOIRE SECTAIRES :", 3, 66, 82, 180, false, SetEnemyRandomTNT, NULL, NULL);
 CGameMenuItemZCycle itemMutatorWeaponsVer("COMPORTEMENT DES ARMES :", 3, 66, 92, 180, 0, SetWeaponsVer, pzWeaponsVersionStrings, ARRAY_SSIZE(pzWeaponsVersionStrings), 0);
-CGameMenuItemZBool itemMutatorBoolImpulseLimit("LIMITE DE L'IMPULSION DES ARMES :", 3, 66, 112, 180, false, SetWeaponImpulseLimit, "LIMITÉE", "D'ORIGINE");
-CGameMenuItemZCycle itemMutatorAmmoScale("QUANTITÉ DE MUNITIONS RAMASSÉES :", 3, 66, 102, 180, 0, SetAmmoScale, pzAmmoScaleStrings, ARRAY_SSIZE(pzAmmoScaleStrings), 0);
+CGameMenuItemZBool itemMutatorBoolImpulseLimit("LIMITE IMPULSION ARMES :", 3, 66, 112, 180, false, SetWeaponImpulseLimit, "LIMITEE", "D'ORIGINE");
+CGameMenuItemZCycle itemMutatorAmmoScale("MUNITIONS RAMASSEES :", 3, 66, 102, 180, 0, SetAmmoScale, pzAmmoScaleStrings, ARRAY_SSIZE(pzAmmoScaleStrings), 0);
 CGameMenuItemZBool itemMutatorSectorBehavior("COMPORTEMENT DES SECTEURS :", 3, 66, 112, 180, false, SetSectorBehavior, "NOTBLOOD", "D'ORIGINE");
-CGameMenuItemZCycle itemMutatorEnemyHitscanProjectiles("PROJECTILES DES ENNEMIS À VISÉE INSTANTANÉE :", 3, 66, 122, 180, 0, SetEnemyHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
-CGameMenuItemZCycle itemMutatorPlayerHitscanProjectiles("PROJECTILES DU JOUEUR À VISÉE INSTANTANÉE :", 3, 66, 122, 180, 0, SetPlayerHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemMutatorEnemyHitscanProjectiles("TIR ENNEMI EN PROJECTILE :", 3, 66, 122, 180, 0, SetEnemyHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemMutatorPlayerHitscanProjectiles("TIR JOUEUR EN PROJECTILE :", 3, 66, 122, 180, 0, SetPlayerHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
 CGameMenuItemZCycle itemMutatorGoreBehavior("EFFETS SANGLANTS :", 3, 66, 132, 180, 0, SetGoreBehavior, pzGoreBehaviorStrings, ARRAY_SSIZE(pzGoreBehaviorStrings), 0);
 CGameMenuItemZCycle itemMutatorGoreCollision("COLLISIONS DES MORCEAUX :", 3, 66, 132, 180, 0, SetGoreCollision, pzGoreCollisionStrings, ARRAY_SSIZE(pzGoreCollisionStrings), 0);
 CGameMenuItemZCycle itemMutatorPlayerSpeed("VITESSE DU JOUEUR :", 3, 66, 142, 180, 0, SetPlayerSpeed, pzPlayerSpeeds, ARRAY_SSIZE(pzPlayerSpeeds), 0);
-CGameMenuItemZCycle itemMutatorPlayerWater("RÉSERVE D'OXYGÈNE DU JOUEUR :", 3, 66, 142, 180, 0, SetPlayerWater, pzPlayerWater, ARRAY_SSIZE(pzPlayerWater), 0);
-CGameMenuItemZCycle itemMutatorRandomizerMode("MODE ALÉATOIRE :", 3, 66, 152, 180, 0, SetRandomizerMode, pzRandomizerModeStrings, ARRAY_SSIZE(pzRandomizerModeStrings), 0);
-CGameMenuItemZEdit itemMutatorRandomizerSeed("GERME ALÉATOIRE :", 3, 66, 162, 180, szRandomizerSeedMenu, sizeof(szRandomizerSeedMenu), 0, SetRandomizerSeed, 0);
+CGameMenuItemZCycle itemMutatorPlayerWater("OXYGENE JOUEUR :", 3, 66, 142, 180, 0, SetPlayerWater, pzPlayerWater, ARRAY_SSIZE(pzPlayerWater), 0);
+CGameMenuItemZCycle itemMutatorRandomizerMode("MODE ALEATOIRE :", 3, 66, 152, 180, 0, SetRandomizerMode, pzRandomizerModeStrings, ARRAY_SSIZE(pzRandomizerModeStrings), 0);
+CGameMenuItemZEdit itemMutatorRandomizerSeed("GERME ALEATOIRE :", 3, 66, 162, 180, szRandomizerSeedMenu, sizeof(szRandomizerSeedMenu), 0, SetRandomizerSeed, 0);
 ///////////////////
 
-CGameMenuItemTitle itemOptionsGameTitle("RÉGLAGES DU JEU", 1, 160, 20, 2038);
-CGameMenuItemZCycle itemOptionsGameCycleAutoAim("VISÉE AUTOMATIQUE :", 3, 66, 60, 180, 0, SetAutoAim, pzAutoAimStrings, ARRAY_SSIZE(pzAutoAimStrings), 0);
-CGameMenuItemSlider itemOptionsGameSliderAutoAimRange("PORTÉE DE LA VISÉE AUTO :", 3, 66, 70, 180, &gAutoAimRange, 0, 9, 1, SetAutoAimRange, -1, -1, kMenuSliderPercent, 1, 2);
+CGameMenuItemTitle itemOptionsGameTitle("REGLAGES DU JEU", 1, 160, 20, 2038);
+CGameMenuItemZCycle itemOptionsGameCycleAutoAim("VISEE AUTOMATIQUE :", 3, 66, 60, 180, 0, SetAutoAim, pzAutoAimStrings, ARRAY_SSIZE(pzAutoAimStrings), 0);
+CGameMenuItemSlider itemOptionsGameSliderAutoAimRange("PORTEE DE LA VISEE AUTO :", 3, 66, 70, 180, &gAutoAimRange, 0, 9, 1, SetAutoAimRange, -1, -1, kMenuSliderPercent, 1, 2);
 CGameMenuItemZBool itemOptionsGameBoolAutoRun("COURSE AUTOMATIQUE :", 3, 66, 80, 180, 0, SetAutoRun, NULL, NULL);
-CGameMenuItemZCycle itemOptionsGameWeaponSwitch("ÉQUIPER LES ARMES RAMASSÉES :", 3, 66, 90, 180, 0, SetWeaponSwitch, pzWeaponSwitchStrings, ARRAY_SSIZE(pzWeaponSwitchStrings), 0);
+CGameMenuItemZCycle itemOptionsGameWeaponSwitch("ARMES RAMASSEES :", 3, 66, 90, 180, 0, SetWeaponSwitch, pzWeaponSwitchStrings, ARRAY_SSIZE(pzWeaponSwitchStrings), 0);
 CGameMenuItemZBool itemOptionsGameWeaponFastSwitch("CHANGEMENT RAPIDE D'ARME :", 3, 66, 100, 180, 0, SetWeaponFastSwitch, NULL, NULL);
-CGameMenuItemZCycle itemOptionsGameAutosaveMode("DÉCLENCHEMENT DES SAUVEGARDES AUTO :", 3, 66, 120, 180, 0, SetAutosaveMode, pzAutosaveModeStrings, ARRAY_SSIZE(pzAutosaveModeStrings), 0);
-CGameMenuItemZBool itemOptionsGameLockSaving("BLOQUER LES SAUVEGARDES MANUELLES :", 3, 66, 130, 180, 0, SetLockSaving, "SAUVEGARDES AUTO UNIQUEMENT", "JAMAIS");
-CGameMenuItemZBool itemOptionsGameRestoreLastSave("PROPOSER LA DERNIÈRE SAUVEGARDE À LA MORT :", 3, 66, 140, 180, 0, SetRestoreLastSave, NULL, NULL);
+CGameMenuItemZCycle itemOptionsGameAutosaveMode("SAUVEGARDE AUTO :", 3, 66, 120, 180, 0, SetAutosaveMode, pzAutosaveModeStrings, ARRAY_SSIZE(pzAutosaveModeStrings), 0);
+CGameMenuItemZBool itemOptionsGameLockSaving("SAUVEGARDE MANUELLE :", 3, 66, 130, 180, 0, SetLockSaving, "SAUVEGARDES AUTO UNIQUEMENT", "JAMAIS");
+CGameMenuItemZBool itemOptionsGameRestoreLastSave("REPRISE APRES LA MORT :", 3, 66, 140, 180, 0, SetRestoreLastSave, NULL, NULL);
 CGameMenuItemZCycle itemOptionsGameBoolVanillaMode("MODE ORIGINAL :", 3, 66, 150, 180, 0, SetVanillaMode, pzVanillaModeStrings, ARRAY_SSIZE(pzVanillaModeStrings), 0);
 
-CGameMenuItemTitle itemOptionsDisplayTitle("RÉGLAGES DE L'AFFICHAGE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsDisplayTitle("REGLAGES DE L'AFFICHAGE", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsDisplayColor("CORRECTION DES COULEURS", 3, 66, 40, 180, 0, &menuOptionsDisplayColor, -1, NULL, 0);
-CGameMenuItemChain itemOptionsDisplayMode("MODE VIDÉO", 3, 66, 50, 180, 0, &menuOptionsDisplayMode, -1, SetupVideoModeMenu, 0);
-CGameMenuItemChain itemOptionsDisplayView("RÉGLAGES DE LA VUE", 3, 66, 60, 180, 0, &menuOptionsDisplayView, -1, NULL, 0);
-CGameMenuItemSlider itemOptionsDisplaySliderDetail("DÉTAIL :", 3, 66, 80, 180, &gDetail, 0, 4, 1, SetDetail, -1, -1);
+CGameMenuItemChain itemOptionsDisplayMode("MODE VIDEO", 3, 66, 50, 180, 0, &menuOptionsDisplayMode, -1, SetupVideoModeMenu, 0);
+CGameMenuItemChain itemOptionsDisplayView("REGLAGES DE LA VUE", 3, 66, 60, 180, 0, &menuOptionsDisplayView, -1, NULL, 0);
+CGameMenuItemSlider itemOptionsDisplaySliderDetail("DETAIL :", 3, 66, 80, 180, &gDetail, 0, 4, 1, SetDetail, -1, -1);
 CGameMenuItemZBool itemOptionsDisplayBoolVoxels("VOXELS :", 3, 66, 90, 180, 0, SetVoxels, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayCrosshair("VISEUR :", 3, 66, 100, 180, 0, SetCrosshair, pzCrosshairStrings, ARRAY_SSIZE(pzCrosshairStrings), 0);
 CGameMenuItemZCycle itemOptionsDisplayLevelStats("STATS DU NIVEAU :", 3, 66, 110, 180, 0, SetLevelStats, pzStatsPowerupRatioStrings, ARRAY_SSIZE(pzStatsPowerupRatioStrings), 0);
-CGameMenuItemZBool itemOptionsDisplayLevelStatsOnAutomap("STATS UNIQUEMENT SUR LA CARTE :", 3, 66, 120, 180, gLevelStatsOnlyOnMap, SetLevelStatsOnAutomap, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayLevelStatsOnAutomap("STATS SUR LA CARTE :", 3, 66, 120, 180, gLevelStatsOnlyOnMap, SetLevelStatsOnAutomap, NULL, NULL);
 CGameMenuItemChain itemOptionsDisplayPowerup("AFFICHAGE DES BONUS", 3, 66, 130, 180, 0, &menuOptionsDisplayPowerup, -1, SetupVideoModeMenu, 0);
 CGameMenuItemZBool itemOptionsDisplayBoolShowMapTitle("TITRE DE LA CARTE :", 3, 66, 140, 180, gShowMapTitle, SetShowMapTitle, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayBoolMessages("MESSAGES :", 3, 66, 150, 180, gMessageState, SetMessages, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayBoolWidescreen("ÉCRAN LARGE :", 3, 66, 160, 180, r_usenewaspect, SetWidescreen, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayWeaponSelect("AFFICHER LE SÉLECTEUR D'ARMES :", 3, 66, 170, 180, 0, SetWeaponSelectMode, pzWeaponSelectStrings, ARRAY_SSIZE(pzWeaponSelectStrings), 0);
+CGameMenuItemZBool itemOptionsDisplayBoolWidescreen("ECRAN LARGE :", 3, 66, 160, 180, r_usenewaspect, SetWidescreen, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayWeaponSelect("SELECTEUR D'ARMES :", 3, 66, 170, 180, 0, SetWeaponSelectMode, pzWeaponSelectStrings, ARRAY_SSIZE(pzWeaponSelectStrings), 0);
 CGameMenuItemSlider itemOptionsDisplayFOV("CHAMP DE VISION :", 3, 66, 180, 180, &gFov, 75, 140, 1, SetFOV, -1, -1, kMenuSliderValue);
 
 CGameMenuItemTitle itemOptionsPowerupTitle("AFFICHAGE DES BONUS", 1, 160, 20, 2038);
-CGameMenuItemZBool itemOptionsDisplayPowerupDuration("AFFICHER LA DURÉE DES BONUS :", 1, 18, 50, 280, 0, SetPowerupDuration, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayPowerupDuration("DUREE DES BONUS :", 1, 18, 50, 280, 0, SetPowerupDuration, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayPowerupPosition("POSITION DES BONUS :", 1, 18, 70, 280, 0, SetPowerupPosition, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
 CGameMenuItemZBool itemOptionsDisplayBoolPowerupStyle("STYLE DES BONUS :", 1, 18, 90, 280, gPowerupStyle, SetPowerupStyle, "NOTBLOOD", "NBLOOD");
-CGameMenuItemZBool itemOptionsDisplayBoolShowDivingSuit("AFFICHER L'USAGE DE LA COMBINAISON :", 1, 18, 110, 280, gPowerupShowDivingSuit, SetDivingSuit, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayCycleShowOxygen("AFFICHER L'OXYGÈNE RESTANT :", 1, 18, 130, 280, 0, SetOxygenSupply, pzPowerupOxygenMeter, ARRAY_SSIZE(pzPowerupOxygenMeter), 0);
+CGameMenuItemZBool itemOptionsDisplayBoolShowDivingSuit("COMBINAISON PLONGEE :", 1, 18, 110, 280, gPowerupShowDivingSuit, SetDivingSuit, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayCycleShowOxygen("AFFICHER L'OXYGENE RESTANT :", 1, 18, 130, 280, 0, SetOxygenSupply, pzPowerupOxygenMeter, ARRAY_SSIZE(pzPowerupOxygenMeter), 0);
 
 const char *pzRendererStrings[] = {
     "CLASSIQUE",
@@ -884,8 +884,8 @@ const int nRendererValues[] = {
 
 const char *pzVSyncStrings[] = {
     "ADAPTATIF",
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
+    "DESACTIVE",
+    "ACTIVE",
 #if defined USE_OPENGL && defined _WIN32 && defined RENDERTYPESDL
     "KMT"
 #endif
@@ -901,23 +901,23 @@ const int nVSyncValues[] = {
 };
 
 const char *pzInvertPaletteStrings[] = {
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
+    "DESACTIVE",
+    "ACTIVE",
     "INVERSER DEUX FOIS",
 };
 
 
 void PreDrawVideoModeMenu(CGameMenuItem *);
 
-CGameMenuItemTitle itemOptionsDisplayModeTitle("MODE VIDÉO", 1, 160, 20, 2038);
-CGameMenuItemZCycle itemOptionsDisplayModeResolution("RÉSOLUTION :", 3, 66, 60, 180, 0, NULL, NULL, 0, 0, true);
+CGameMenuItemTitle itemOptionsDisplayModeTitle("MODE VIDEO", 1, 160, 20, 2038);
+CGameMenuItemZCycle itemOptionsDisplayModeResolution("RESOLUTION :", 3, 66, 60, 180, 0, NULL, NULL, 0, 0, true);
 CGameMenuItemZCycle itemOptionsDisplayModeRenderer("MOTEUR DE RENDU :", 3, 66, 70, 180, 0, NULL, pzRendererStrings, 2, 0);
 #ifdef USE_OPENGL
-CGameMenuItemChain itemOptionsDisplayModePolymost("RÉGLAGES POLYMOST", 3, 66, 80, 180, 0, &menuOptionsDisplayPolymost, -1, SetupVideoPolymostMenu, 0);
+CGameMenuItemChain itemOptionsDisplayModePolymost("REGLAGES POLYMOST", 3, 66, 80, 180, 0, &menuOptionsDisplayPolymost, -1, SetupVideoPolymostMenu, 0);
 #endif
-CGameMenuItemZBool itemOptionsDisplayModeFullscreen("PLEIN ÉCRAN :", 3, 66, 90, 180, 0, NULL, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayModeFullscreen("PLEIN ECRAN :", 3, 66, 90, 180, 0, NULL, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayModeVSync("SYNCHRONISATION VERTICALE :", 3, 66, 100, 180, 0, NULL, pzVSyncStrings, ARRAY_SSIZE(pzVSyncStrings), 0);
-CGameMenuItemSlider itemOptionsDisplayModeFrameLimit("LIMITE D'IMAGES PAR SECONDE :", 3, 66, 110, 180, 0, 30, 500, 1, NULL, -1, -1, kMenuSliderValue);
+CGameMenuItemSlider itemOptionsDisplayModeFrameLimit("IMAGES/SECONDE MAX :", 3, 66, 110, 180, 0, 30, 500, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemChain itemOptionsDisplayModeApply("APPLIQUER", 3, 66, 125, 180, 0, NULL, 0, SetVideoMode, 0);
 
 void PreDrawDisplayColor(CGameMenuItem *);
@@ -930,10 +930,10 @@ CGameMenuItemZCycle itemOptionsDisplayColorPaletteInvert("INVERSER LA PALETTE :"
 CGameMenuItemSliderFloat itemOptionsDisplayColorGamma("GAMMA :", 3, 66, 100, 180, &g_videoGamma, MIN_GAMMA, MAX_GAMMA, 0.1f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
 CGameMenuItemSliderFloat itemOptionsDisplayColorContrast("CONTRASTE :", 3, 66, 110, 180, &g_videoContrast, MIN_CONTRAST, MAX_CONTRAST, 0.05f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
 CGameMenuItemSliderFloat itemOptionsDisplayColorSaturation("SATURATION :", 3, 66, 120, 180, &g_videoSaturation, MIN_SATURATION, MAX_SATURATION, 0.05f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
-CGameMenuItemSliderFloat itemOptionsDisplayColorVisibility("VISIBILITÉ :", 3, 66, 130, 180, &r_ambientlight, 0.125f, 4.f, 0.125f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
-CGameMenuItemChain itemOptionsDisplayColorReset("RÉINITIALISER PAR DÉFAUT", 3, 66, 150, 180, 0, NULL, 0, ResetVideoColor, 0);
+CGameMenuItemSliderFloat itemOptionsDisplayColorVisibility("VISIBILITE :", 3, 66, 130, 180, &r_ambientlight, 0.125f, 4.f, 0.125f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
+CGameMenuItemChain itemOptionsDisplayColorReset("REINITIALISER PAR DEFAUT", 3, 66, 150, 180, 0, NULL, 0, ResetVideoColor, 0);
 
-CGameMenuItemTitle itemOptionsDisplayViewTitle("RÉGLAGES DE LA VUE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsDisplayViewTitle("REGLAGES DE LA VUE", 1, 160, 20, 2038);
 CGameMenuItemSlider itemOptionsDisplayViewHudSize("TAILLE DE L'INTERFACE :", 3, 66, 40, 180, &gViewSize, 0, 9, 1, SetHudSize, -1, -1, kMenuSliderValue);
 CGameMenuItemZCycle itemOptionsDisplayViewHudRatio("ALIGNEMENT DE L'INTERFACE :", 3, 66, 50, 180, 0, SetHudRatio, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
 CGameMenuItemZBool itemOptionsDisplayViewBoolCenterHoriz("CENTRER LA LIGNE D'HORIZON :", 3, 66, 60, 180, gCenterHoriz, SetCenterHoriz, NULL, NULL);
@@ -943,16 +943,16 @@ CGameMenuItemZBool itemOptionsDisplayViewBoolViewSwaying("OSCILLATION DE LA VUE 
 CGameMenuItemZCycle itemOptionsDisplayViewWeaponSwaying("OSCILLATION DE L'ARME :", 3, 66, 100, 180, 0, SetWeaponSwaying, pzWeaponHBobbingStrings, ARRAY_SSIZE(pzWeaponHBobbingStrings), 0);
 CGameMenuItemZCycle itemOptionsDisplayViewWeaponInterpolation("LISSAGE DES ARMES :", 3, 66, 110, 180, 0, SetWeaponInterpolate, pzWeaponInterpolateStrings, ARRAY_SSIZE(pzWeaponInterpolateStrings), 0);
 CGameMenuItemZBool itemOptionsDisplayViewBoolInterpolation("INTERPOLATION DE LA VUE :", 3, 66, 120, 180, gViewInterpolateMethod, SetViewInterpolate, "MODERNE", "D'ORIGINE");
-CGameMenuItemZBool itemOptionsDisplayViewBoolLevelCompleteTime("TEMPS DU NIVEAU À L'INTERMISSION :", 3, 66, 130, 180, gShowCompleteTime, SetLevelCompleteTime, "AFFICHER", "MASQUER");
+CGameMenuItemZBool itemOptionsDisplayViewBoolLevelCompleteTime("TEMPS A L'INTERMISSION :", 3, 66, 130, 180, gShowCompleteTime, SetLevelCompleteTime, "AFFICHER", "MASQUER");
 CGameMenuItemZCycle itemOptionsDisplayViewSecretMessageStyle("STYLE DES MESSAGES SECRETS :", 3, 66, 140, 180, 0, SetSecretStyle, pzSecretStyleStrings, ARRAY_SSIZE(pzSecretStyleStrings), 0);
 CGameMenuItemZCycle itemOptionsDisplayViewMirrorMode("MODE MIROIR :", 3, 66, 150, 180, 0, SetMirrorMode, pzMirrorModeStrings, ARRAY_SSIZE(pzMirrorModeStrings), 0);
-CGameMenuItemZBool itemOptionsDisplayViewWeatherEffect("EFFETS MÉTÉO :", 3, 66, 160, 180, gWeatherEffect, SetWeatherEffect, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayViewBoolSlowRoomFlicker("RALENTIR LE CLIGNOTEMENT DES LUMIÈRES :", 3, 66, 170, 180, gSlowRoomFlicker, SetSlowRoomFlicker, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayViewWeatherEffect("EFFETS METEO :", 3, 66, 160, 180, gWeatherEffect, SetWeatherEffect, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayViewBoolSlowRoomFlicker("CLIGNOTEMENT LUMIERES :", 3, 66, 170, 180, gSlowRoomFlicker, SetSlowRoomFlicker, NULL, NULL);
 
 #ifdef USE_OPENGL
 const char *pzTextureModeStrings[] = {
     "CLASSIQUE",
-    "FILTRÉ"
+    "FILTRE"
 };
 
 int nTextureModeValues[] = {
@@ -980,15 +980,15 @@ int nAnisotropyValues[] = {
 };
 
 const char *pzTexQualityStrings[] = {
-    "COMPLÈTE",
-    "MOITIÉ",
+    "COMPLETE",
+    "MOITIE",
     "BARF"
 };
 
 const char *pzTexCacheStrings[] = {
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
-    "COMPRESSÉ"
+    "DESACTIVE",
+    "ACTIVE",
+    "COMPRESSE"
 };
 
 void UpdateTextureMode(CGameMenuItemZCycle *pItem);
@@ -1007,18 +1007,18 @@ void UpdateYShrearing(CGameMenuItemZBool *pItem);
 void UpdateRollAngle(CGameMenuItemSlider *pItem);
 #ifdef USE_OPENGL
 void PreDrawDisplayPolymost(CGameMenuItem *pItem);
-CGameMenuItemTitle itemOptionsDisplayPolymostTitle("RÉGLAGES POLYMOST", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsDisplayPolymostTitle("REGLAGES POLYMOST", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemOptionsDisplayPolymostTextureMode("MODE DES TEXTURES :", 3, 66, 40, 180, 0, UpdateTextureMode, pzTextureModeStrings, 2, 0);
 CGameMenuItemZCycle itemOptionsDisplayPolymostAnisotropy("ANISOTROPIE :", 3, 66, 50, 180, 0, UpdateAnisotropy, pzAnisotropyStrings, 6, 0);
-CGameMenuItemZBool itemOptionsDisplayPolymostTrueColorTextures("TEXTURES EN COULEURS RÉELLES :", 3, 66, 60, 180, 0, UpdateTrueColorTextures, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayPolymostTexQuality("QUALITÉ DES TEXTURES GL :", 3, 66, 70, 180, 0, UpdateTexQuality, pzTexQualityStrings, 3, 0);
-CGameMenuItemZBool itemOptionsDisplayPolymostPreloadCache("PRÉCHARGER LES TEXTURES :", 3, 66, 80, 180, 0, UpdatePreloadCache, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayPolymostTexCache("CACHE DES TEXTURES SUR DISQUE :", 3, 66, 90, 180, 0, UpdateTexCache, pzTexCacheStrings, 3, 0);
-CGameMenuItemZBool itemOptionsDisplayPolymostDetailTex("TEXTURES DE DÉTAIL :", 3, 66, 100, 180, 0, UpdateDetailTex, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayPolymostTrueColorTextures("TEXTURES RVB :", 3, 66, 60, 180, 0, UpdateTrueColorTextures, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayPolymostTexQuality("QUALITE DES TEXTURES GL :", 3, 66, 70, 180, 0, UpdateTexQuality, pzTexQualityStrings, 3, 0);
+CGameMenuItemZBool itemOptionsDisplayPolymostPreloadCache("PRECHARGER LES TEXTURES :", 3, 66, 80, 180, 0, UpdatePreloadCache, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayPolymostTexCache("CACHE TEXTURES DISQUE :", 3, 66, 90, 180, 0, UpdateTexCache, pzTexCacheStrings, 3, 0);
+CGameMenuItemZBool itemOptionsDisplayPolymostDetailTex("TEXTURES DE DETAIL :", 3, 66, 100, 180, 0, UpdateDetailTex, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayPolymostGlowTex("TEXTURES LUMINEUSES :", 3, 66, 110, 180, 0, UpdateGlowTex, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayPolymost3DModels("MODÈLES 3D :", 3, 66, 120, 180, 0, Update3DModels, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayPolymostDeliriumBlur("FLOU DE L'EFFET DE DÉLIRE :", 3, 66, 130, 180, 0, UpdateDeliriumBlur, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayPolymostUseColorIndexedTex("ÉMULATION DE PALETTE :", 3, 66, 140, 180, 0, UpdateTexColorIndex, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayPolymost3DModels("MODELES 3D :", 3, 66, 120, 180, 0, Update3DModels, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayPolymostDeliriumBlur("FLOU DE L'EFFET DE DELIRE :", 3, 66, 130, 180, 0, UpdateDeliriumBlur, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayPolymostUseColorIndexedTex("EMULATION DE PALETTE :", 3, 66, 140, 180, 0, UpdateTexColorIndex, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayPolymostShadeInterpolation("INTERPOLATION DE PALETTE :", 3, 66, 150, 180, 0, UpdateShadeInterpolation, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayPolymostYShearing("CISAILLEMENT VERTICAL :", 3, 66, 160, 180, 0, UpdateYShrearing, NULL, NULL);
 CGameMenuItemSlider itemOptionsDisplayPolymostRollAngle("ROULIS DE LA VUE :", 3, 66, 170, 180, &gRollAngle, -5, 5, 1, UpdateRollAngle, -1, -1, kMenuSliderValue);
@@ -1050,10 +1050,10 @@ int nSoundRateValues[] = {
 };
 
 const char *pzCalebTalkStrings[] = {
-    "ACTIVÉ",
+    "ACTIVE",
     "PAS DE PAROLES AU REPOS",
-    "PAS DE PAROLES SUR LES MORCEAUX",
-    "DÉSACTIVÉ",
+    "SANS VOIX SUR LES GIBS",
+    "DESACTIVE",
 };
 
 int nMusicDeviceValues[] = {
@@ -1067,9 +1067,9 @@ int nMusicDeviceValues[] = {
 const char *pzMusicDeviceStrings[] = {
     "OPL3 (SB/ADLIB)",
 #ifdef _WIN32
-    "MIDI SYSTÈME",
+    "MIDI SYSTEME",
 #endif
-    "SYNTHÉTISEUR SF2",
+    "SYNTHETISEUR SF2",
 };
 static char sf2bankfile[BMAX_PATH];
 
@@ -1078,14 +1078,14 @@ CGameMenu menuOptionsSoundSF2;
 CGameMenuItemTitle itemOptionsSoundSF2Title("CHOISIR LA BANQUE SF2", 1, 160, 20, 2038);
 CGameMenuFileSelect itemOptionsSoundSF2FS("", 3, 0, 0, 0, "./", "*.sf2", sf2bankfile);
 
-CGameMenuItemTitle itemOptionsSoundTitle("RÉGLAGES DU SON", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsSoundTitle("REGLAGES DU SON", 1, 160, 20, 2038);
 CGameMenuItemZBool itemOptionsSoundSoundToggle("SON :", 3, 66, 40, 180, false, UpdateSoundToggle, NULL, NULL);
 CGameMenuItemZBool itemOptionsSoundMusicToggle("MUSIQUE :", 3, 66, 50, 180, false, UpdateMusicToggle, NULL, NULL);
-CGameMenuItemZBool itemOptionsSoundMonoStereo("SON STÉRÉO :", 3, 66, 60, 180, false, SetMonoStereo, NULL, NULL);
+CGameMenuItemZBool itemOptionsSoundMonoStereo("SON STEREO :", 3, 66, 60, 180, false, SetMonoStereo, NULL, NULL);
 CGameMenuItemZBool itemOptionsSoundDoppler("EFFET DOPPLER :", 3, 66, 70, 180, false, SetDoppler, NULL, NULL);
 CGameMenuItemSlider itemOptionsSoundSoundVolume("VOLUME DES EFFETS :", 3, 66, 80, 180, &FXVolume, 0, 255, 17, UpdateSoundVolume, -1, -1, kMenuSliderPercent);
 CGameMenuItemSlider itemOptionsSoundMusicVolume("VOLUME DE LA MUSIQUE :", 3, 66, 90, 180, &MusicVolume, 0, 255, 17, UpdateMusicVolume, -1, -1, kMenuSliderPercent);
-CGameMenuItemZCycle itemOptionsSoundSampleRate("FRÉQUENCE D'ÉCHANTILLONNAGE :", 3, 66, 100, 180, 0, UpdateSoundRate, pzSoundRateStrings, ARRAY_SIZE(pzSoundRateStrings), 0);
+CGameMenuItemZCycle itemOptionsSoundSampleRate("FREQUENCE AUDIO :", 3, 66, 100, 180, 0, UpdateSoundRate, pzSoundRateStrings, ARRAY_SIZE(pzSoundRateStrings), 0);
 CGameMenuItemSlider itemOptionsSoundNumVoices("VOIX :", 3, 66, 110, 180, NumVoices, 16, 255, 16, UpdateNumVoices, -1, -1, kMenuSliderValue);
 CGameMenuItemSlider itemOptionsSoundSpeakerAngle("ANGLE DES HAUT-PARLEURS :", 3, 66, 120, 180, &gSoundEarAng, 15, 90, 5, UpdateSpeakerAngle, -1, -1, kMenuSliderValue);
 CGameMenuItemZCycle itemOptionsSoundCalebTalk("VOIX DE CALEB :", 3, 66, 130, 180, 0, UpdateCalebTalk, pzCalebTalkStrings, ARRAY_SIZE(pzCalebTalkStrings), 0);
@@ -1111,15 +1111,15 @@ void UpdatePlayerKillMessage(CGameMenuItemZBool *pItem);
 void UpdatePlayerMultiKill(CGameMenuItemZCycle *pItem);
 
 const char *pzPlayerMultiKillStrings[] = {
-    "DÉSACTIVÉ",
-    "ACTIVÉ",
-    "EFFETS + ACTIVÉS",
+    "DESACTIVE",
+    "ACTIVE",
+    "EFFETS + ACTIVES",
 };
 
 const char *pzPlayerSkillStrings[] = {
     "-2",
     "-1",
-    "PAR DÉFAUT",
+    "PAR DEFAUT",
     "+1",
     "+2",
 };
@@ -1143,26 +1143,26 @@ const char *pzPlayerColorPreferenceStrings[] = {
 };
 
 const char *pzShowWeaponStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "SPRITE",
     "VOXEL"
 };
 
-CGameMenuItemTitle itemOptionsPlayerTitle("RÉGLAGES DU JOUEUR", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsPlayerTitle("REGLAGES DU JOUEUR", 1, 160, 20, 2038);
 CGameMenuItemZEdit itemOptionsPlayerName("NOM DU JOUEUR :", 3, 66, 40, 180, szPlayerName, MAXPLAYERNAME, 0, UpdatePlayerName, 0);
-CGameMenuItemZCycle itemOptionsPlayerSkill("HANDICAP DE SANTÉ :", 3, 66, 48, 180, 0, UpdatePlayerSkill, pzPlayerSkillStrings, ARRAY_SIZE(pzPlayerSkillStrings), 0);
-CGameMenuItemZCycle itemOptionsPlayerTeamPreference("ÉQUIPE PRÉFÉRÉE :", 3, 66, 56, 180, 0, UpdatePlayerTeamPreference, pzPlayerTeamPreferenceStrings, ARRAY_SIZE(pzPlayerTeamPreferenceStrings), 0);
-CGameMenuItemZCycle itemOptionsPlayerColorPreference("COULEUR PRÉFÉRÉE :", 3, 66, 64, 180, 0, UpdatePlayerColorPreference, pzPlayerColorPreferenceStrings, ARRAY_SIZE(pzPlayerColorPreferenceStrings), 0);
-CGameMenuItemZBool itemOptionsPlayerModel("MODÈLE DU JOUEUR :", 3, 66, 72, 180, false, UpdatePlayerModel, "SECTAIRE", "CALEB");
-CGameMenuItemZBool itemOptionsPlayerBoolShowPlayerNames("AFFICHER LES NOMS DES JOUEURS :", 3, 66, 90, 180, gShowPlayerNames, SetShowPlayerNames, NULL, NULL);
+CGameMenuItemZCycle itemOptionsPlayerSkill("HANDICAP DE SANTE :", 3, 66, 48, 180, 0, UpdatePlayerSkill, pzPlayerSkillStrings, ARRAY_SIZE(pzPlayerSkillStrings), 0);
+CGameMenuItemZCycle itemOptionsPlayerTeamPreference("EQUIPE PREFEREE :", 3, 66, 56, 180, 0, UpdatePlayerTeamPreference, pzPlayerTeamPreferenceStrings, ARRAY_SIZE(pzPlayerTeamPreferenceStrings), 0);
+CGameMenuItemZCycle itemOptionsPlayerColorPreference("COULEUR PREFEREE :", 3, 66, 64, 180, 0, UpdatePlayerColorPreference, pzPlayerColorPreferenceStrings, ARRAY_SIZE(pzPlayerColorPreferenceStrings), 0);
+CGameMenuItemZBool itemOptionsPlayerModel("MODELE DU JOUEUR :", 3, 66, 72, 180, false, UpdatePlayerModel, "SECTAIRE", "CALEB");
+CGameMenuItemZBool itemOptionsPlayerBoolShowPlayerNames("NOMS DES JOUEURS :", 3, 66, 90, 180, gShowPlayerNames, SetShowPlayerNames, NULL, NULL);
 CGameMenuItemZCycle itemOptionsPlayerShowWeapons("AFFICHER LES ARMES :", 3, 66, 98, 180, 0, SetShowWeapons, pzShowWeaponStrings, ARRAY_SSIZE(pzShowWeaponStrings), 0);
-CGameMenuItemZBool itemOptionsPlayerTeamsScoreStyle("AFFICHAGE DU SCORE DES ÉQUIPES :", 3, 66, 106, 180, true, UpdateTeamsScoreDisplay, "NBLOOD", "D'ORIGINE");
+CGameMenuItemZBool itemOptionsPlayerTeamsScoreStyle("SCORE DES EQUIPES :", 3, 66, 106, 180, true, UpdateTeamsScoreDisplay, "NBLOOD", "D'ORIGINE");
 CGameMenuItemZBool itemOptionsPlayerChatSound("BIP DES MESSAGES :", 3, 66, 114, 180, true, UpdatePlayerChatMessageSound, NULL, NULL);
 CGameMenuItemZBool itemOptionsMultiTimeLimitAlarm("ALARME DE FIN DE TEMPS :", 3, 66, 122, 180, true, UpdatePlayerMultiTimeLimitSound, NULL, NULL);
 CGameMenuItemZBool itemOptionsPlayerColorMsg("MESSAGES EN COULEUR :", 3, 66, 130, 180, true, UpdatePlayerColorMessages, NULL, NULL);
 CGameMenuItemZBool itemOptionsPlayerObituaryMsg("MESSAGES DE MORT :", 3, 66, 138, 180, true, UpdatePlayerKillObituaryMessages, NULL, NULL);
-CGameMenuItemZBool itemOptionsPlayerKillMsg("AFFICHER LES ÉLIMINATIONS :", 3, 66, 146, 180, true, UpdatePlayerKillMessage, NULL, NULL);
-CGameMenuItemZCycle itemOptionsPlayerMultiKill("MESSAGES DE MULTI-ÉLIMINATION :", 3, 66, 154, 180, 0, UpdatePlayerMultiKill, pzPlayerMultiKillStrings, ARRAY_SIZE(pzPlayerMultiKillStrings), 0);
+CGameMenuItemZBool itemOptionsPlayerKillMsg("AFFICHER LES ELIMINATIONS :", 3, 66, 146, 180, true, UpdatePlayerKillMessage, NULL, NULL);
+CGameMenuItemZCycle itemOptionsPlayerMultiKill("MULTI-ELIMINATIONS :", 3, 66, 154, 180, 0, UpdatePlayerMultiKill, pzPlayerMultiKillStrings, ARRAY_SIZE(pzPlayerMultiKillStrings), 0);
 
 #define JOYSTICKITEMSPERPAGE 16 // this must be an even value, as double tap inputs rely on odd index position
 #define MAXJOYSTICKBUTTONPAGES (max(1, (MAXJOYBUTTONSANDHATS*2 / JOYSTICKITEMSPERPAGE))) // we double all buttons/hats so each input can be bind for double tap
@@ -1191,22 +1191,22 @@ void SetJoystickSaturate(CGameMenuItemSlider* pItem);
 void SetJoystickSnapZone(CGameMenuItemSlider* pItem);
 
 const char *pzTurnAccelerationStrings[] = {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "PENDANT LA COURSE",
-    "TOUJOURS ACTIVÉ",
+    "TOUJOURS ACTIVE",
 };
 
 const char *zRadialMenuToggle[] =
 {
-    "Maintenir pour le menu radial",
+    "Maintenir : menu radial",
     "Basculer le menu radial",
     "Changement d'arme",
-    "Désactivé",
+    "Desactive",
 };
 
 const char *pzRadileMenuSoundStrings[] =
 {
-    "DÉSACTIVÉ",
+    "DESACTIVE",
     "NET",
     "MOYEN",
     "DOUX",
@@ -1214,36 +1214,36 @@ const char *pzRadileMenuSoundStrings[] =
 
 const char *pzRadileMenuReticle[] =
 {
-    "DÉSACTIVÉ",
-    "ACTIVÉ (PETIT)",
-    "ACTIVÉ (MOYEN)",
-    "ACTIVÉ (GRAND)",
+    "DESACTIVE",
+    "ACTIVE (PETIT)",
+    "ACTIVE (MOYEN)",
+    "ACTIVE (GRAND)",
 };
 
 const char *zRadialMenuAxes[] =
 {
-    "Déplacement latéral",
-    "Déplacement",
+    "Deplacement lateral",
+    "Deplacement",
     "Rotation",
     "Regarder haut / bas",
 };
 
-CGameMenuItemTitle itemOptionsControlTitle("RÉGLAGES DES COMMANDES", 1, 160, 20, 2038);
-CGameMenuItemChain itemOptionsControlKeyboard("RÉGLAGES DU CLAVIER", 1, 0, 50, 320, 1, &menuOptionsControlKeyboard, -1, NULL, 0);
-CGameMenuItemChain itemOptionsControlMouse("RÉGLAGES DE LA SOURIS", 1, 0, 70, 320, 1, &menuOptionsControlMouse, -1, SetupMouseMenu, 0);
-CGameMenuItemChain itemOptionsControlRadial("RÉGLAGES DU MENU RADIAL", 1, 0, 90, 320, 1, &menuOptionsControlRadial, -1, NULL, 0);
-CGameMenuItemChain itemOptionsControlJoystickButtons("RÉGLAGES DES BOUTONS DE LA MANETTE", 1, 0, 130, 320, 1, &menuOptionsControlJoystickButtonAssignment[0], -1, SetupJoystickButtonsMenu, 0);
-CGameMenuItemChain itemOptionsControlJoystickAxes("RÉGLAGES DES AXES DE LA MANETTE", 1, 0, 150, 320, 1, &menuOptionsControlJoystickListAxes, -1, SetupJoystickAxesMenu, 0);
-CGameMenuItemChain itemOptionsControlJoystickMisc("AUTRES RÉGLAGES DE LA MANETTE", 1, 0, 170, 320, 1, &menuOptionsControlJoystickMisc, -1, NULL, 0);
+CGameMenuItemTitle itemOptionsControlTitle("REGLAGES DES COMMANDES", 1, 160, 20, 2038);
+CGameMenuItemChain itemOptionsControlKeyboard("REGLAGES DU CLAVIER", 1, 0, 50, 320, 1, &menuOptionsControlKeyboard, -1, NULL, 0);
+CGameMenuItemChain itemOptionsControlMouse("REGLAGES DE LA SOURIS", 1, 0, 70, 320, 1, &menuOptionsControlMouse, -1, SetupMouseMenu, 0);
+CGameMenuItemChain itemOptionsControlRadial("REGLAGES DU MENU RADIAL", 1, 0, 90, 320, 1, &menuOptionsControlRadial, -1, NULL, 0);
+CGameMenuItemChain itemOptionsControlJoystickButtons("BOUTONS MANETTE", 1, 0, 130, 320, 1, &menuOptionsControlJoystickButtonAssignment[0], -1, SetupJoystickButtonsMenu, 0);
+CGameMenuItemChain itemOptionsControlJoystickAxes("AXES MANETTE", 1, 0, 150, 320, 1, &menuOptionsControlJoystickListAxes, -1, SetupJoystickAxesMenu, 0);
+CGameMenuItemChain itemOptionsControlJoystickMisc("REGLAGES MANETTE", 1, 0, 170, 320, 1, &menuOptionsControlJoystickMisc, -1, NULL, 0);
 
-CGameMenuItemTitle itemOptionsControlKeyboardTitle("RÉGLAGES DU CLAVIER", 1, 160, 20, 2038);
-CGameMenuItemSlider itemOptionsControlKeyboardSliderTurnSpeed("Vitesse de rotation au clavier :", 1, 18, 50, 280, &gTurnSpeed, 64, 128, 4, SetTurnSpeed, -1, -1);
-CGameMenuItemZCycle itemOptionsControlKeyboardCycleTurnAcceleration("Accélération de rotation au clavier :", 1, 18, 70, 280, 0, SetTurnAcceleration, pzTurnAccelerationStrings, ARRAY_SIZE(pzTurnAccelerationStrings), 0);
+CGameMenuItemTitle itemOptionsControlKeyboardTitle("REGLAGES DU CLAVIER", 1, 160, 20, 2038);
+CGameMenuItemSlider itemOptionsControlKeyboardSliderTurnSpeed("Rotation clavier :", 1, 18, 50, 280, &gTurnSpeed, 64, 128, 4, SetTurnSpeed, -1, -1);
+CGameMenuItemZCycle itemOptionsControlKeyboardCycleTurnAcceleration("Accel. rotation clavier :", 1, 18, 70, 280, 0, SetTurnAcceleration, pzTurnAccelerationStrings, ARRAY_SIZE(pzTurnAccelerationStrings), 0);
 CGameMenuItemZBool itemOptionsControlKeyboardBoolCrouchToggle("S'accroupir (bascule) :", 1, 18, 90, 280, gCrouchToggle, SetCrouchToggle, NULL, NULL);
-CGameMenuItemZBool itemOptionsControlKeyboardBoolCrouchAuto("S'accroupir automatiquement :", 1, 18, 110, 280, gCrouchAuto, SetCrouchAuto, NULL, NULL);
+CGameMenuItemZBool itemOptionsControlKeyboardBoolCrouchAuto("Accroupissement auto :", 1, 18, 110, 280, gCrouchAuto, SetCrouchAuto, NULL, NULL);
 CGameMenuItemChain itemOptionsControlKeyboardList("Configurer les touches...", 1, 0, 130, 320, 1, &menuKeys, -1, NULL, 0);
-CGameMenuItemChain itemOptionsControlKeyboardReset("Réinitialiser les touches (défaut)...", 1, 0, 155, 320, 1, &menuKeys, -1, ResetKeys, 0);
-CGameMenuItemChain itemOptionsControlKeyboardResetClassic("Réinitialiser les touches (classique)...", 1, 0, 175, 320, 1, &menuKeys, -1, ResetKeysClassic, 0);
+CGameMenuItemChain itemOptionsControlKeyboardReset("Touches par defaut...", 1, 0, 155, 320, 1, &menuKeys, -1, ResetKeys, 0);
+CGameMenuItemChain itemOptionsControlKeyboardResetClassic("Touches classiques...", 1, 0, 175, 320, 1, &menuKeys, -1, ResetKeysClassic, 0);
 
 CGameMenuItemTitle itemKeysTitle("CONFIGURATION DES TOUCHES", 1, 160, 20, 2038);
 CGameMenuItemKeyList itemKeyList("", 3, 56, 40, 200, 16, NUMGAMEFUNCTIONS, 0);
@@ -1259,25 +1259,25 @@ void SetJoyButton(CGameMenuItemZCycle *pItem);
 
 void SetupMouseButtonMenu(CGameMenuItemChain *pItem);
 
-CGameMenuItemTitle itemOptionsControlMouseTitle("RÉGLAGES DE LA SOURIS", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlMouseTitle("REGLAGES DE LA SOURIS", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsControlMouseButton("AFFECTATION DES BOUTONS", 3, 66, 60, 180, 0, &menuOptionsControlMouseButtonAssignment, 0, SetupMouseButtonMenu, 0);
-CGameMenuItemSliderFloat itemOptionsControlMouseSensitivity("SENSIBILITÉ :", 3, 66, 70, 180, &CONTROL_MouseSensitivity, 0.f, 100.f, 1.f, SetMouseSensitivity, -1, -1, kMenuSliderValue);
-CGameMenuItemZBool itemOptionsControlMouseAimFlipped("INVERSER LA VISÉE :", 3, 66, 80, 180, false, SetMouseAimFlipped, NULL, NULL);
-CGameMenuItemZBool itemOptionsControlMouseAimMode("TYPE DE VISÉE :", 3, 66, 90, 180, false, SetMouseAimMode, "MAINTENIR", "BASCULE");
-CGameMenuItemZBool itemOptionsControlMouseVerticalAim("VISÉE VERTICALE :", 3, 66, 100, 180, false, SetMouseVerticalAim, NULL, NULL);
-CGameMenuItemSliderFloat itemOptionsControlMouseXSensitivity("SENSIBILITÉ HORIZ. :", 3, 66, 110, 180, &CONTROL_MouseAxesSensitivity[0], 0.f, 100.f, 1.f, SetMouseXSensitivity, -1, -1, kMenuSliderValue);
-CGameMenuItemSliderFloat itemOptionsControlMouseYSensitivity("SENSIBILITÉ VERT. :", 3, 66, 120, 180, &CONTROL_MouseAxesSensitivity[1], 0.f, 100.f, 1.f, SetMouseYSensitivity, -1, -1, kMenuSliderValue);
+CGameMenuItemSliderFloat itemOptionsControlMouseSensitivity("SENSIBILITE :", 3, 66, 70, 180, &CONTROL_MouseSensitivity, 0.f, 100.f, 1.f, SetMouseSensitivity, -1, -1, kMenuSliderValue);
+CGameMenuItemZBool itemOptionsControlMouseAimFlipped("INVERSER LA VISEE :", 3, 66, 80, 180, false, SetMouseAimFlipped, NULL, NULL);
+CGameMenuItemZBool itemOptionsControlMouseAimMode("TYPE DE VISEE :", 3, 66, 90, 180, false, SetMouseAimMode, "MAINTENIR", "BASCULE");
+CGameMenuItemZBool itemOptionsControlMouseVerticalAim("VISEE VERTICALE :", 3, 66, 100, 180, false, SetMouseVerticalAim, NULL, NULL);
+CGameMenuItemSliderFloat itemOptionsControlMouseXSensitivity("SENSIBILITE HORIZ. :", 3, 66, 110, 180, &CONTROL_MouseAxesSensitivity[0], 0.f, 100.f, 1.f, SetMouseXSensitivity, -1, -1, kMenuSliderValue);
+CGameMenuItemSliderFloat itemOptionsControlMouseYSensitivity("SENSIBILITE VERT. :", 3, 66, 120, 180, &CONTROL_MouseAxesSensitivity[1], 0.f, 100.f, 1.f, SetMouseYSensitivity, -1, -1, kMenuSliderValue);
 
-CGameMenuItemTitle itemOptionsControlRadialTitle("RÉGLAGES DU MENU RADIAL", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlRadialTitle("REGLAGES DU MENU RADIAL", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemOptionsControlRadialToggle("AFFICHER LE MENU RADIAL :", 3, 66, 40, 180, 0, SetRadialMenuToggle, zRadialMenuToggle, ARRAY_SIZE(zRadialMenuToggle), 0);
 CGameMenuItemSlider itemOptionsControlRadialPosition("POSITION :", 3, 66, 50, 180, &gRadialMenuPosition, 0, 320, 16, SetRadialMenuPosition, -1, -1, kMenuSliderPercent);
-CGameMenuItemZBool itemOptionsControlRadialDimBackground("ASSOMBRIR L'ARRIÈRE-PLAN :", 3, 66, 60, 180, 0, SetRadialMenuDimBackground, NULL, NULL);
+CGameMenuItemZBool itemOptionsControlRadialDimBackground("ASSOMBRIR L'ARRIERE-PLAN :", 3, 66, 60, 180, 0, SetRadialMenuDimBackground, NULL, NULL);
 CGameMenuItemZBool itemOptionsControlRadialDimHUD("MENU RADIAL TRANSPARENT :", 3, 66, 70, 180, 0, SetRadialMenuDimHUD, NULL, NULL);
 CGameMenuItemZBool itemOptionsControlRadialSlowDown("RALENTIR LE JEU :", 3, 66, 80, 180, 0, SetRadialMenuSlowDown, NULL, NULL);
-CGameMenuItemZCycle itemOptionsControlRadialSound("SON DE SÉLECTION :", 3, 66, 90, 180, 0, SetRadialMenuSound, pzRadileMenuSoundStrings, ARRAY_SIZE(pzRadileMenuSoundStrings), 0);
+CGameMenuItemZCycle itemOptionsControlRadialSound("SON DE SELECTION :", 3, 66, 90, 180, 0, SetRadialMenuSound, pzRadileMenuSoundStrings, ARRAY_SIZE(pzRadileMenuSoundStrings), 0);
 CGameMenuItemZBool itemOptionsControlRadialSoundVolume("VOLUME DES EFFETS :", 3, 66, 100, 180, 0, SetRadialMenuSoundVolume, "NORMAL", "DISCRET");
-CGameMenuItemZCycle itemOptionsControlRadialReticle("AFFICHER LE RÉTICULE :", 3, 66, 110, 180, 0, SetRadialMenuReticle, pzRadileMenuReticle, ARRAY_SIZE(pzRadileMenuReticle), 0);
-CGameMenuItemSlider itemOptionsControlRadialMouseSensitivity("SENSIBILITÉ DE LA SOURIS :", 3, 66, 120, 180, &gRadialMenuMouseSensitivity, 0, fix16_from_float(3.f), fix16_from_float(0.1f), SetRadialMenuMouseSensitivity, -1, -1, kMenuSliderQ16);
+CGameMenuItemZCycle itemOptionsControlRadialReticle("AFFICHER LE RETICULE :", 3, 66, 110, 180, 0, SetRadialMenuReticle, pzRadileMenuReticle, ARRAY_SIZE(pzRadileMenuReticle), 0);
+CGameMenuItemSlider itemOptionsControlRadialMouseSensitivity("SENSIBILITE DE LA SOURIS :", 3, 66, 120, 180, &gRadialMenuMouseSensitivity, 0, fix16_from_float(3.f), fix16_from_float(0.1f), SetRadialMenuMouseSensitivity, -1, -1, kMenuSliderQ16);
 CGameMenuItemSlider itemOptionsControlRadialThresholdX("SEUIL JOYSTICK X :", 3, 66, 130, 180, &gRadialMenuThresholdX, 0, 1024, 128, SetRadialMenuThreshold, -1, -1, kMenuSliderPercent);
 CGameMenuItemSlider itemOptionsControlRadialThresholdY("SEUIL JOYSTICK Y :", 3, 66, 140, 180, &gRadialMenuThresholdY, 0, 1024, 128, SetRadialMenuThreshold, -1, -1, kMenuSliderPercent);
 CGameMenuItemZCycle itemOptionsControlRadialYaw("AXE JOYSTICK X :", 3, 66, 150, 180, 0, SetRadialMenuYaw, zRadialMenuAxes, ARRAY_SIZE(zRadialMenuAxes), 0);
@@ -1295,18 +1295,18 @@ char zNetAddressBuffer[48] = "localhost";
 char zNetPortBuffer[6] = "23513";
 
 CGameMenuItemTitle itemNetworkTitle("MULTIJOUEUR", 1, 160, 20, 2038);
-CGameMenuItemChain itemNetworkHost("HÉBERGER UNE PARTIE", 1, 0, 70, 320, 1, &menuNetworkHost, -1, SetupNetworkHostMenu, 0);
+CGameMenuItemChain itemNetworkHost("HEBERGER UNE PARTIE", 1, 0, 70, 320, 1, &menuNetworkHost, -1, SetupNetworkHostMenu, 0);
 CGameMenuItemChain itemNetworkJoin("REJOINDRE UNE PARTIE", 1, 0, 90, 320, 1, &menuNetworkJoin, -1, SetupNetworkJoinMenu, 0);
-CGameMenuItemChain itemNetworkPlayer("RÉGLAGES DU JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
+CGameMenuItemChain itemNetworkPlayer("REGLAGES DU JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
 
-CGameMenuItemTitle itemNetworkHostTitle("HÉBERGER UNE PARTIE", 1, 160, 20, 2038);
-CGameMenuItemSlider itemNetworkHostPlayerNum("NUMÉRO DU JOUEUR :", 3, 66, 70, 180, 1, 2, kMaxPlayers, 1, NULL, -1, -1, kMenuSliderValue);
-CGameMenuItemZEdit itemNetworkHostPort("PORT RÉSEAU :", 3, 66, 80, 180, zNetPortBuffer, 6, 0, NULL, 0);
-CGameMenuItemChain itemNetworkHostHost("HÉBERGER UNE PARTIE", 3, 66, 100, 180, 1, NULL, -1, NetworkHostGame, 0);
+CGameMenuItemTitle itemNetworkHostTitle("HEBERGER UNE PARTIE", 1, 160, 20, 2038);
+CGameMenuItemSlider itemNetworkHostPlayerNum("NUMERO DU JOUEUR :", 3, 66, 70, 180, 1, 2, kMaxPlayers, 1, NULL, -1, -1, kMenuSliderValue);
+CGameMenuItemZEdit itemNetworkHostPort("PORT RESEAU :", 3, 66, 80, 180, zNetPortBuffer, 6, 0, NULL, 0);
+CGameMenuItemChain itemNetworkHostHost("HEBERGER UNE PARTIE", 3, 66, 100, 180, 1, NULL, -1, NetworkHostGame, 0);
 
 CGameMenuItemTitle itemNetworkJoinTitle("REJOINDRE UNE PARTIE", 1, 160, 20, 2038);
-CGameMenuItemZEdit itemNetworkJoinAddress("ADRESSE RÉSEAU :", 3, 66, 70, 180, zNetAddressBuffer, 48, 0, NULL, 0);
-CGameMenuItemZEdit itemNetworkJoinPort("PORT RÉSEAU :", 3, 66, 80, 180, zNetPortBuffer, 6, 0, NULL, 0);
+CGameMenuItemZEdit itemNetworkJoinAddress("ADRESSE RESEAU :", 3, 66, 70, 180, zNetAddressBuffer, 48, 0, NULL, 0);
+CGameMenuItemZEdit itemNetworkJoinPort("PORT RESEAU :", 3, 66, 80, 180, zNetPortBuffer, 6, 0, NULL, 0);
 CGameMenuItemChain itemNetworkJoinJoin("REJOINDRE UNE PARTIE", 3, 66, 100, 180, 1, NULL, -1, NetworkJoinGame, 0);
 
 // There is no better way to do this than manually.
@@ -1356,12 +1356,12 @@ const char *zJoystickAnalogue[] =
 {
     "-Aucun-",
     "Rotation",
-    "Déplacement latéral",
-    "Déplacement",
+    "Deplacement lateral",
+    "Deplacement",
     "Regarder haut / bas",
 };
 
-CGameMenuItemTitle itemJoyButtonsTitle("RÉGLAGES DE LA MANETTE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemJoyButtonsTitle("REGLAGES DE LA MANETTE", 1, 160, 20, 2038);
 CGameMenuItemZCycle *pItemOptionsControlJoyButton[MAXJOYSTICKBUTTONPAGES][JOYSTICKITEMSPERPAGE];
 CGameMenuItemChain *pItemOptionsControlJoyButtonNextPage[MAXJOYSTICKBUTTONPAGES];
 
@@ -1381,11 +1381,11 @@ CGameMenuItemSlider *pItemOptionsControlJoystickAxisSaturate[MAXJOYAXES];
 CGameMenuItemSlider *pItemOptionsControlJoystickAxisSnapZone[MAXJOYAXES];
 CGameMenuItemBitmap ItemOptionsControlJoystickAxisHeatmapPic(NULL, 3, 500, 290, kAxisHeatmapTile);
 
-CGameMenuItemTitle itemOptionsControlJoystickMiscTitle("AUTRES RÉGLAGES DE LA MANETTE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlJoystickMiscTitle("REGLAGES MANETTE", 1, 160, 20, 2038);
 CGameMenuItemZBool itemOptionsControlJoystickMiscCrouchToggle("ACCROUPISSEMENT (BASCULE) :", 1, 18, 60, 280, gCrouchToggle, SetCrouchToggle, NULL, NULL);
-CGameMenuItemZBool itemOptionsControlJoystickMiscCrouchAuto("ACCROUPISSEMENT AUTOMATIQUE :", 1, 18, 80, 280, gCrouchAuto, SetCrouchAuto, NULL, NULL);
-CGameMenuItemZBool itemOptionsControlJoystickMiscCenterView("RECENTRER LA VUE AU LÂCHER :", 1, 18, 100, 280, gCenterViewOnDrop, SetCenterView, NULL, NULL);
-CGameMenuItemZBool itemOptionsControlJoystickMiscTargetAimAssist("AIDE À LA VISÉE :", 1, 18, 120, 280, 0, SetJoystickTargetAimAssist, NULL, NULL);
+CGameMenuItemZBool itemOptionsControlJoystickMiscCrouchAuto("ACCROUPISSEMENT AUTO :", 1, 18, 80, 280, gCrouchAuto, SetCrouchAuto, NULL, NULL);
+CGameMenuItemZBool itemOptionsControlJoystickMiscCenterView("RECENTRER LA VUE AU LACHER :", 1, 18, 100, 280, gCenterViewOnDrop, SetCenterView, NULL, NULL);
+CGameMenuItemZBool itemOptionsControlJoystickMiscTargetAimAssist("AIDE A LA VISEE :", 1, 18, 120, 280, 0, SetJoystickTargetAimAssist, NULL, NULL);
 CGameMenuItemZBool itemOptionsControlJoystickMiscRumble("VIBRATION DE LA MANETTE :", 1, 18, 140, 280, 0, SetJoystickRumble, NULL, NULL);
 
 void SetupLoadingScreen(void)
@@ -1436,29 +1436,29 @@ void SetupDifficultyMenu(void)
     menuCustomDifficulty.Add(&itemBloodQAV, false);
     menuCustomDifficulty.OrganizeItems(false, true, 0);
     itemCustomDifficultyStartLevel.tooltip_pzTextUpper = "";
-    itemCustomDifficultyStartLevel.tooltip_pzTextLower = "Définit le niveau de départ de cet épisode";
+    itemCustomDifficultyStartLevel.tooltip_pzTextLower = "Definit le niveau de depart de cet episode";
     itemCustomDifficultyEnemyQuantity.tooltip_pzTextUpper = "";
-    itemCustomDifficultyEnemyQuantity.tooltip_pzTextLower = "Définit le nombre d'ennemis présents dans le niveau";
+    itemCustomDifficultyEnemyQuantity.tooltip_pzTextLower = "Definit le nombre d'ennemis presents dans le niveau";
     itemCustomDifficultyEnemyHealth.tooltip_pzTextUpper = "";
-    itemCustomDifficultyEnemyHealth.tooltip_pzTextLower = "Définit la santé initiale des ennemis";
+    itemCustomDifficultyEnemyHealth.tooltip_pzTextLower = "Definit la sante initiale des ennemis";
     itemCustomDifficultyEnemyDifficulty.tooltip_pzTextUpper = "";
-    itemCustomDifficultyEnemyDifficulty.tooltip_pzTextLower = "Définit le niveau de difficulté du comportement des ennemis";
+    itemCustomDifficultyEnemyDifficulty.tooltip_pzTextLower = "Definit le niveau de difficulte du comportement des ennemis";
     itemCustomDifficultyPlayerDamage.tooltip_pzTextUpper = "";
-    itemCustomDifficultyPlayerDamage.tooltip_pzTextLower = "Définit le multiplicateur des dégâts subis par le joueur";
+    itemCustomDifficultyPlayerDamage.tooltip_pzTextLower = "Definit le multiplicateur des degats subis par le joueur";
     itemCustomDifficultyEnemySpeed.tooltip_pzTextUpper = "";
-    itemCustomDifficultyEnemySpeed.tooltip_pzTextLower = "Définit le multiplicateur de vitesse des ennemis";
+    itemCustomDifficultyEnemySpeed.tooltip_pzTextLower = "Definit le multiplicateur de vitesse des ennemis";
     itemCustomDifficultyEnemyShuffle.tooltip_pzTextUpper = "";
-    itemCustomDifficultyEnemyShuffle.tooltip_pzTextLower = "Mélange les positions d'apparition des ennemis";
+    itemCustomDifficultyEnemyShuffle.tooltip_pzTextLower = "Melange les positions d'apparition des ennemis";
     itemCustomDifficultyPitchfork.tooltip_pzTextUpper = "";
-    itemCustomDifficultyPitchfork.tooltip_pzTextLower = "Le joueur perd tous ses objets au début d'un nouveau niveau";
+    itemCustomDifficultyPitchfork.tooltip_pzTextLower = "Le joueur perd tous ses objets au debut d'un nouveau niveau";
     itemCustomDifficultyPermaDeath.tooltip_pzTextUpper = "";
     itemCustomDifficultyPermaDeath.tooltip_pzTextLower = "Aucune sauvegarde : une seule vie";
     itemCustomDifficultyDamageMul.tooltip_pzTextUpper = "";
-    itemCustomDifficultyDamageMul.tooltip_pzTextLower = "Modifie les dégâts de toutes les sources";
+    itemCustomDifficultyDamageMul.tooltip_pzTextLower = "Modifie les degats de toutes les sources";
     itemCustomDifficultyBannedMonsters.tooltip_pzTextUpper = "";
-    itemCustomDifficultyBannedMonsters.tooltip_pzTextLower = "Définit les monstres qui apparaîtront";
+    itemCustomDifficultyBannedMonsters.tooltip_pzTextLower = "Definit les monstres qui apparaitront";
     itemCustomDifficultyBannedItems.tooltip_pzTextUpper = "";
-    itemCustomDifficultyBannedItems.tooltip_pzTextLower = "Définit les objets qui apparaîtront";
+    itemCustomDifficultyBannedItems.tooltip_pzTextLower = "Definit les objets qui apparaitront";
 
     menuBannedMonsters.Add(&itemBannedMonstersTitle, false);
     menuBannedMonsters.Add(&itemBannedMonstersBats, true);
@@ -1474,23 +1474,23 @@ void SetupDifficultyMenu(void)
     menuBannedMonsters.Add(&itemBannedMonstersTchernobogHealth, false);
     menuBannedMonsters.Add(&itemBloodQAV, false);
     itemBannedMonstersBats.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersBats.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersBats.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersRats.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersRats.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersRats.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersFish.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersFish.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersFish.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersHands.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersHands.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersHands.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersGhosts.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersGhosts.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersGhosts.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersSpiders.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersSpiders.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersSpiders.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersTinyCaleb.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersTinyCaleb.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersTinyCaleb.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersHellHounds.tooltip_pzTextUpper = "Les ennemis faisant partie du niveau";
-    itemBannedMonstersHellHounds.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimés";
+    itemBannedMonstersHellHounds.tooltip_pzTextLower = " (scripts, boss, etc.) ne seront pas supprimes";
     itemBannedMonstersTchernobogHealth.tooltip_pzTextUpper = "";
-    itemBannedMonstersTchernobogHealth.tooltip_pzTextLower = "Corrige le bug de débordement de santé de Tchernobog";
+    itemBannedMonstersTchernobogHealth.tooltip_pzTextLower = "Corrige le bug de debordement de sante de Tchernobog";
 
     menuBannedItems.Add(&itemBannedItemsTitle, false);
     menuBannedItems.Add(&itemBannedItemsFlare, true);
@@ -1537,7 +1537,7 @@ void SetupEpisodeMenu(void)
         if (!pEpisode->bloodbath || gGameOptions.nGameType != kGameTypeSinglePlayer)
         {
             if (j >= ARRAY_SSIZE(itemEpisodes))
-                ThrowError("Trop d'épisodes INI à afficher (maximum : %d).\n", ARRAY_SSIZE(itemEpisodes));
+                ThrowError("Trop d'episodes INI (max. %d).\n", ARRAY_SSIZE(itemEpisodes));
             CGameMenuItemChain7F2F0 *pEpisodeItem = &itemEpisodes[j];
             pEpisodeItem->m_nFont = 1;
             pEpisodeItem->m_nX = 0;
@@ -1637,7 +1637,7 @@ void SetupFirstLaunchMenu(void)
     menuFirstLaunch.Add(&itemFirstLaunchNotBlood, false);
     itemFirstLaunchVanilla.tooltip_pzTextUpper = "Configure les options comme dans Blood DOS v1.21 et active le mode original";
     itemFirstLaunchNBlood.tooltip_pzTextUpper = "Configure les options comme dans NBlood";
-    itemFirstLaunchNotBlood.tooltip_pzTextUpper = "Conserve les options par défaut de NotBlood";
+    itemFirstLaunchNotBlood.tooltip_pzTextUpper = "Conserve les options par defaut de NotBlood";
     itemFirstLaunchNotBlood.tooltip_pzTextLower = "(choisissez cette option en cas de doute)";
 }
 
@@ -1671,7 +1671,7 @@ void SetupNetStartMenu(void)
     menuMultiUserItems.Add(&itemNetStartUserItemTitle, true);
     menuMultiUserItems.Add(&menuMultiUserItem, true);
     menuMultiUserItem.tooltip_pzTextUpper = "Utilisez la commande console cl_banned_item_save <preset_name>";
-    menuMultiUserItem.tooltip_pzTextLower = "pour enregistrer les objets interdits dans un préréglage";
+    menuMultiUserItem.tooltip_pzTextLower = "pour enregistrer les objets interdits dans un prereglage";
     menuMultiUserMaps.Add(&itemNetStartUserMapTitle, true);
     menuMultiUserMaps.Add(&menuMultiUserMap, true);
 
@@ -1699,32 +1699,32 @@ void SetupNetStartMenu(void)
     menuNetworkGameMode.Add(&itemNetGameCycleSpawnWeapon, false);
     menuNetworkGameMode.Add(&itemNetGameCycleMirrorModeOverride, false);
     menuNetworkGameMode.Add(&itemBloodQAV, false);
-    itemNetGameSliderScoreLimit.tooltip_pzTextUpper = "Définit la limite de score";
+    itemNetGameSliderScoreLimit.tooltip_pzTextUpper = "Definit la limite de score";
     itemNetGameSliderScoreLimit.tooltip_pzTextLower = "(0 = aucune limite)";
-    itemNetGameSliderTimeLimit.tooltip_pzTextUpper = "Définit la durée de la manche (en minutes)";
+    itemNetGameSliderTimeLimit.tooltip_pzTextUpper = "Definit la duree de la manche (en minutes)";
     itemNetGameSliderTimeLimit.tooltip_pzTextLower = "(0 = aucune limite)";
-    itemNetGameSliderLivesLimit.tooltip_pzTextUpper = "Définit le nombre de réapparitions autorisées";
+    itemNetGameSliderLivesLimit.tooltip_pzTextUpper = "Definit le nombre de reapparitions autorisees";
     itemNetGameSliderLivesLimit.tooltip_pzTextLower = "(0 = aucune limite)";
-    itemNetGameBoolExit.tooltip_pzTextUpper = "Active ou désactive les interrupteurs de sortie du niveau";
-    itemNetGameBoolTeleFrag.tooltip_pzTextUpper = "Active ou désactive les téléfrags";
-    itemNetGameBoolSkillOverride.tooltip_pzTextUpper = "Active ou désactive le handicap de santé des joueurs";
-    itemNetGameBoolSkillOverride.tooltip_pzTextLower = "(désactivé : utilise le réglage de difficulté)";
-    itemNetGameBoolModelOverride.tooltip_pzTextUpper = "Définit le modèle de joueur pour tous";
-    itemNetGameBoolModelOverride.tooltip_pzTextLower = "(s'applique à tous les joueurs de la manche)";
-    itemNetGameBoolAutoTeams.tooltip_pzTextUpper = "Répartit automatiquement les joueurs en équipes";
+    itemNetGameBoolExit.tooltip_pzTextUpper = "Active ou desactive les interrupteurs de sortie du niveau";
+    itemNetGameBoolTeleFrag.tooltip_pzTextUpper = "Active ou desactive les telefrags";
+    itemNetGameBoolSkillOverride.tooltip_pzTextUpper = "Active ou desactive le handicap de sante des joueurs";
+    itemNetGameBoolSkillOverride.tooltip_pzTextLower = "(desactive : utilise le reglage de difficulte)";
+    itemNetGameBoolModelOverride.tooltip_pzTextUpper = "Definit le modele de joueur pour tous";
+    itemNetGameBoolModelOverride.tooltip_pzTextLower = "(s'applique a tous les joueurs de la manche)";
+    itemNetGameBoolAutoTeams.tooltip_pzTextUpper = "Repartit automatiquement les joueurs en equipes";
     itemNetGameBoolPlayerColors.tooltip_pzTextUpper = "Autorise les couleurs de joueur non originales";
-    itemNetGameBoolTeamColors.tooltip_pzTextUpper = "Distingue les joueurs par la couleur de leur équipe";
-    itemNetGameBoolTeamFlags.tooltip_pzTextUpper = "Active ou désactive les drapeaux en mode équipes";
-    itemNetGameBoolJuggernaut.tooltip_pzTextUpper = "Active ou désactive le mode Juggernaut";
-    itemNetGameBoolJuggernaut.tooltip_pzTextLower = "(le Juggernaut obtient deux armes / dégâts ×4)";
-    itemNetGameCycleSpawnLocation.tooltip_pzTextUpper = "Définit le comportement des lieux de réapparition";
-    itemNetGameCycleShowWeaponsOverride.tooltip_pzTextUpper = "Définit l'affichage des armes pour tous les joueurs";
-    itemNetGameCycleShowWeaponsOverride.tooltip_pzTextLower = "(s'applique à tous les joueurs de la manche)";
-    itemNetGameCycleShowWeaponsOverrideTeams.tooltip_pzTextUpper = "Définit l'affichage des armes pour tous les joueurs";
-    itemNetGameCycleShowWeaponsOverrideTeams.tooltip_pzTextLower = "(s'applique à tous les joueurs de la manche)";
-    itemNetGameCycleSpawnProtection.tooltip_pzTextUpper = "Rend les joueurs invulnérables à leur réapparition";
-    itemNetGameCycleMirrorModeOverride.tooltip_pzTextUpper = "Définit le mode miroir pour tous les joueurs";
-    itemNetGameCycleMirrorModeOverride.tooltip_pzTextLower = "(s'applique à tous les joueurs de la manche)";
+    itemNetGameBoolTeamColors.tooltip_pzTextUpper = "Distingue les joueurs par la couleur de leur equipe";
+    itemNetGameBoolTeamFlags.tooltip_pzTextUpper = "Active ou desactive les drapeaux en mode equipes";
+    itemNetGameBoolJuggernaut.tooltip_pzTextUpper = "Active ou desactive le mode Juggernaut";
+    itemNetGameBoolJuggernaut.tooltip_pzTextLower = "(le Juggernaut obtient deux armes / degats x4)";
+    itemNetGameCycleSpawnLocation.tooltip_pzTextUpper = "Definit le comportement des lieux de reapparition";
+    itemNetGameCycleShowWeaponsOverride.tooltip_pzTextUpper = "Definit l'affichage des armes pour tous les joueurs";
+    itemNetGameCycleShowWeaponsOverride.tooltip_pzTextLower = "(s'applique a tous les joueurs de la manche)";
+    itemNetGameCycleShowWeaponsOverrideTeams.tooltip_pzTextUpper = "Definit l'affichage des armes pour tous les joueurs";
+    itemNetGameCycleShowWeaponsOverrideTeams.tooltip_pzTextLower = "(s'applique a tous les joueurs de la manche)";
+    itemNetGameCycleSpawnProtection.tooltip_pzTextUpper = "Rend les joueurs invulnerables a leur reapparition";
+    itemNetGameCycleMirrorModeOverride.tooltip_pzTextUpper = "Definit le mode miroir pour tous les joueurs";
+    itemNetGameCycleMirrorModeOverride.tooltip_pzTextLower = "(s'applique a tous les joueurs de la manche)";
 
     menuNetworkGameMonsters.Add(&itemNetMonsterTitle, false);
     menuNetworkGameMonsters.Add(&itemNetMonsterSettings, true);
@@ -1767,36 +1767,36 @@ void SetupNetStartMenu(void)
     menuNetworkGameMutators.Add(&itemBloodQAV, false);
     menuNetworkGameMutators.OrganizeItems(true, true, 4, false);
     itemNetMutatorBoolQuadDamagePowerup.tooltip_pzTextUpper = "Remplace le bonus Deux armes";
-    itemNetMutatorBoolQuadDamagePowerup.tooltip_pzTextLower = "par le bonus Dégâts ×4 de Quake";
+    itemNetMutatorBoolQuadDamagePowerup.tooltip_pzTextLower = "par le bonus Degats x4 de Quake";
     itemNetMutatorBoolBeastVision.tooltip_pzTextLower = "Remplace l'effet de l'objet Vision bestiale";
-    itemNetMutatorDamageInvul.tooltip_pzTextUpper = "Accorde une brève invulnérabilité";
-    itemNetMutatorDamageInvul.tooltip_pzTextLower = "après des dégâts par balle, esprit ou Tesla";
-    itemNetMutatorProjectileBehavior.tooltip_pzTextUpper = "Réduit les volumes de collision et améliore la précision des collisions";
+    itemNetMutatorDamageInvul.tooltip_pzTextUpper = "Accorde une breve invulnerabilite";
+    itemNetMutatorDamageInvul.tooltip_pzTextLower = "apres des degats par balle, esprit ou Tesla";
+    itemNetMutatorProjectileBehavior.tooltip_pzTextUpper = "Reduit les volumes de collision et ameliore la precision des collisions";
     itemNetMutatorProjectileBehavior.tooltip_pzTextLower = "des projectiles du joueur";
-    itemNetMutatorNapalmFalloff.tooltip_pzTextUpper = "Détermine si les projectiles de napalm sont";
-    itemNetMutatorNapalmFalloff.tooltip_pzTextLower = "affectés par la gravité";
-    itemNetMutatorEnemyBehavior.tooltip_pzTextUpper = "Corrige divers bugs d'origine liés aux ennemis";
+    itemNetMutatorNapalmFalloff.tooltip_pzTextUpper = "Determine si les projectiles de napalm sont";
+    itemNetMutatorNapalmFalloff.tooltip_pzTextLower = "affectes par la gravite";
+    itemNetMutatorEnemyBehavior.tooltip_pzTextUpper = "Corrige divers bugs d'origine lies aux ennemis";
     itemNetMutatorBoolEnemyRandomTNT.tooltip_pzTextUpper = "Donne aux sectaires une chance de";
-    itemNetMutatorBoolEnemyRandomTNT.tooltip_pzTextLower = "lancer des projectiles aléatoires";
-    itemNetMutatorWeaponsVer.tooltip_pzTextUpper = "Consultez readme.txt pour la liste complète";
-    itemNetMutatorWeaponsVer.tooltip_pzTextLower = "des modifications apportées aux armes";
-    itemNetMutatorBoolWeaponImpulseLimit.tooltip_pzTextUpper = "Corrige l'exploitation de dégâts lors de tirs";
-    itemNetMutatorBoolWeaponImpulseLimit.tooltip_pzTextLower = "vers le bas à bout portant";
-    itemNetMutatorAmmoScale.tooltip_pzTextUpper = "Modifie la quantité de munitions ramassées";
-    itemNetMutatorSectorBehavior.tooltip_pzTextUpper = "Améliore la gestion des secteurs superposés";
-    itemNetMutatorEnemyHitscanProjectiles.tooltip_pzTextUpper = "Fait tirer des projectiles aux ennemis utilisant des tirs instantanés";
+    itemNetMutatorBoolEnemyRandomTNT.tooltip_pzTextLower = "lancer des projectiles aleatoires";
+    itemNetMutatorWeaponsVer.tooltip_pzTextUpper = "Consultez readme.txt pour la liste complete";
+    itemNetMutatorWeaponsVer.tooltip_pzTextLower = "des modifications apportees aux armes";
+    itemNetMutatorBoolWeaponImpulseLimit.tooltip_pzTextUpper = "Corrige l'exploitation de degats lors de tirs";
+    itemNetMutatorBoolWeaponImpulseLimit.tooltip_pzTextLower = "vers le bas a bout portant";
+    itemNetMutatorAmmoScale.tooltip_pzTextUpper = "Modifie la quantite de munitions ramassees";
+    itemNetMutatorSectorBehavior.tooltip_pzTextUpper = "Ameliore la gestion des secteurs superposes";
+    itemNetMutatorEnemyHitscanProjectiles.tooltip_pzTextUpper = "Fait tirer des projectiles aux ennemis utilisant des tirs instantanes";
 #ifdef NOONE_EXTENSIONS
     itemNetMutatorEnemyHitscanProjectiles.tooltip_pzTextLower = "(non compatible avec les ennemis de xmapedit)";
 #endif
-    itemNetMutatorPlayerHitscanProjectiles.tooltip_pzTextUpper = "Remplace les tirs instantanés des armes par des projectiles";
+    itemNetMutatorPlayerHitscanProjectiles.tooltip_pzTextUpper = "Remplace les tirs instantanes des armes par des projectiles";
     itemNetMutatorGoreBehavior.tooltip_pzTextUpper = "Augmente fortement les morceaux de corps et les particules";
-    itemNetMutatorGoreCollision.tooltip_pzTextUpper = "Active ou désactive les collisions des morceaux de corps";
-    itemNetMutatorGoreCollision.tooltip_pzTextLower = "(ne s'applique pas aux morceaux déjà présents)";
+    itemNetMutatorGoreCollision.tooltip_pzTextUpper = "Active ou desactive les collisions des morceaux de corps";
+    itemNetMutatorGoreCollision.tooltip_pzTextLower = "(ne s'applique pas aux morceaux deja presents)";
     itemNetMutatorPlayerSpeed.tooltip_pzTextUpper = "Modifie la vitesse du joueur";
-    itemNetMutatorPlayerWater.tooltip_pzTextUpper = "Modifie la réserve d'oxygène";
-    itemNetMutatorRandomizerMode.tooltip_pzTextUpper = "Définit le mode du générateur aléatoire";
-    itemNetMutatorRandomizerSeed.tooltip_pzTextUpper = "Définit la graine du générateur aléatoire";
-    itemNetMutatorRandomizerSeed.tooltip_pzTextLower = "Aucune graine = graine aléatoire à chaque fois";
+    itemNetMutatorPlayerWater.tooltip_pzTextUpper = "Modifie la reserve d'oxygene";
+    itemNetMutatorRandomizerMode.tooltip_pzTextUpper = "Definit le mode du generateur aleatoire";
+    itemNetMutatorRandomizerSeed.tooltip_pzTextUpper = "Definit la graine du generateur aleatoire";
+    itemNetMutatorRandomizerSeed.tooltip_pzTextLower = "Aucune graine = graine aleatoire a chaque fois";
     //////////////////////
 
     itemNetStart2.SetTextIndex(gMultiEpisodeInit != -1 ? gMultiEpisodeInit : 0);
@@ -2038,15 +2038,15 @@ void SetupOptionsMenu(void)
     itemOptionsGameSliderAutoAimRange.bDisableForNet = 1;
     itemOptionsGameLockSaving.bDisableForNet = 1;
     itemOptionsGameBoolVanillaMode.bDisableForNet = 1;
-    itemOptionsGameSliderAutoAimRange.tooltip_pzTextUpper = "Définit le modificateur d'angle de la visée automatique";
+    itemOptionsGameSliderAutoAimRange.tooltip_pzTextUpper = "Definit le modificateur d'angle de la visee automatique";
     itemOptionsGameSliderAutoAimRange.tooltip_pzTextLower = "(solo uniquement)";
     itemOptionsGameWeaponFastSwitch.tooltip_pzTextUpper = "Autorise le changement d'arme pendant que";
-    itemOptionsGameWeaponFastSwitch.tooltip_pzTextLower = "l'arme est abaissée ou relevée";
-    itemOptionsGameAutosaveMode.tooltip_pzTextUpper = "Définit quand la sauvegarde automatique se déclenche";
-    itemOptionsGameLockSaving.tooltip_pzTextUpper = "Désactive les sauvegardes manuelles et leur exploitation";
-    itemOptionsGameRestoreLastSave.tooltip_pzTextUpper = "Propose de reprendre la dernière sauvegarde après la mort";
-    itemOptionsGameBoolVanillaMode.tooltip_pzTextUpper = "Désactive toutes les fonctions et tous les modificateurs non originaux";
-    itemOptionsGameBoolVanillaMode.tooltip_pzTextLower = "et rétablit les bugs (compatibilité Blood DOS v1.21)";
+    itemOptionsGameWeaponFastSwitch.tooltip_pzTextLower = "l'arme est abaissee ou relevee";
+    itemOptionsGameAutosaveMode.tooltip_pzTextUpper = "Definit quand la sauvegarde automatique se declenche";
+    itemOptionsGameLockSaving.tooltip_pzTextUpper = "Desactive les sauvegardes manuelles et leur exploitation";
+    itemOptionsGameRestoreLastSave.tooltip_pzTextUpper = "Propose de reprendre la derniere sauvegarde apres la mort";
+    itemOptionsGameBoolVanillaMode.tooltip_pzTextUpper = "Desactive toutes les fonctions et tous les modificateurs non originaux";
+    itemOptionsGameBoolVanillaMode.tooltip_pzTextLower = "et retablit les bugs (compatibilite Blood DOS v1.21)";
 
     //////////////////////
     menuOptionsGameMutators.Add(&itemMutatorBoolQuadDamagePowerup, true);
@@ -2072,36 +2072,36 @@ void SetupOptionsMenu(void)
     menuOptionsGameMutators.OrganizeItems(true, true, 4, false);
     itemOptionsChainMutators.bDisableForNet = 1;
     itemMutatorBoolQuadDamagePowerup.tooltip_pzTextUpper = "Remplace le bonus Deux armes";
-    itemMutatorBoolQuadDamagePowerup.tooltip_pzTextLower = "par le bonus Dégâts ×4 de Quake";
+    itemMutatorBoolQuadDamagePowerup.tooltip_pzTextLower = "par le bonus Degats x4 de Quake";
     itemMutatorCycleBeastVisionReplacement.tooltip_pzTextUpper = "Remplace l'effet de l'objet Vision bestiale";
-    itemMutatorDamageInvul.tooltip_pzTextUpper = "Accorde une brève invulnérabilité";
-    itemMutatorDamageInvul.tooltip_pzTextLower = "après des dégâts par balle, esprit ou Tesla";
-    itemMutatorProjectileBehavior.tooltip_pzTextUpper = "Réduit les volumes de collision et améliore la précision des collisions";
+    itemMutatorDamageInvul.tooltip_pzTextUpper = "Accorde une breve invulnerabilite";
+    itemMutatorDamageInvul.tooltip_pzTextLower = "apres des degats par balle, esprit ou Tesla";
+    itemMutatorProjectileBehavior.tooltip_pzTextUpper = "Reduit les volumes de collision et ameliore la precision des collisions";
     itemMutatorProjectileBehavior.tooltip_pzTextLower = "des projectiles du joueur";
-    itemMutatorNapalmFalloff.tooltip_pzTextUpper = "Détermine si les projectiles de napalm sont";
-    itemMutatorNapalmFalloff.tooltip_pzTextLower = "affectés par la gravité";
-    itemMutatorEnemyBehavior.tooltip_pzTextUpper = "Corrige divers bugs d'origine liés aux ennemis";
+    itemMutatorNapalmFalloff.tooltip_pzTextUpper = "Determine si les projectiles de napalm sont";
+    itemMutatorNapalmFalloff.tooltip_pzTextLower = "affectes par la gravite";
+    itemMutatorEnemyBehavior.tooltip_pzTextUpper = "Corrige divers bugs d'origine lies aux ennemis";
     itemMutatorBoolEnemyRandomTNT.tooltip_pzTextUpper = "Donne aux sectaires une chance de";
-    itemMutatorBoolEnemyRandomTNT.tooltip_pzTextLower = "lancer des projectiles aléatoires";
-    itemMutatorWeaponsVer.tooltip_pzTextUpper = "Consultez readme.txt pour la liste complète";
-    itemMutatorWeaponsVer.tooltip_pzTextLower = "des modifications apportées aux armes";
-    itemMutatorBoolImpulseLimit.tooltip_pzTextUpper = "Corrige l'exploitation de dégâts lors de tirs";
-    itemMutatorBoolImpulseLimit.tooltip_pzTextLower = "vers le bas à bout portant";
-    itemMutatorAmmoScale.tooltip_pzTextUpper = "Modifie la quantité de munitions ramassées";
-    itemMutatorSectorBehavior.tooltip_pzTextUpper = "Améliore la gestion des secteurs superposés";
-    itemMutatorEnemyHitscanProjectiles.tooltip_pzTextUpper = "Fait tirer des projectiles aux ennemis utilisant des tirs instantanés";
+    itemMutatorBoolEnemyRandomTNT.tooltip_pzTextLower = "lancer des projectiles aleatoires";
+    itemMutatorWeaponsVer.tooltip_pzTextUpper = "Consultez readme.txt pour la liste complete";
+    itemMutatorWeaponsVer.tooltip_pzTextLower = "des modifications apportees aux armes";
+    itemMutatorBoolImpulseLimit.tooltip_pzTextUpper = "Corrige l'exploitation de degats lors de tirs";
+    itemMutatorBoolImpulseLimit.tooltip_pzTextLower = "vers le bas a bout portant";
+    itemMutatorAmmoScale.tooltip_pzTextUpper = "Modifie la quantite de munitions ramassees";
+    itemMutatorSectorBehavior.tooltip_pzTextUpper = "Ameliore la gestion des secteurs superposes";
+    itemMutatorEnemyHitscanProjectiles.tooltip_pzTextUpper = "Fait tirer des projectiles aux ennemis utilisant des tirs instantanes";
 #ifdef NOONE_EXTENSIONS
     itemMutatorEnemyHitscanProjectiles.tooltip_pzTextLower = "(non compatible avec les ennemis de xmapedit)";
 #endif
-    itemMutatorPlayerHitscanProjectiles.tooltip_pzTextUpper = "Remplace les tirs instantanés des armes par des projectiles";
+    itemMutatorPlayerHitscanProjectiles.tooltip_pzTextUpper = "Remplace les tirs instantanes des armes par des projectiles";
     itemMutatorGoreBehavior.tooltip_pzTextUpper = "Augmente fortement les morceaux de corps et les particules";
-    itemMutatorGoreCollision.tooltip_pzTextUpper = "Active ou désactive les collisions des morceaux de corps";
-    itemMutatorGoreCollision.tooltip_pzTextLower = "(ne s'applique pas aux morceaux déjà présents)";
+    itemMutatorGoreCollision.tooltip_pzTextUpper = "Active ou desactive les collisions des morceaux de corps";
+    itemMutatorGoreCollision.tooltip_pzTextLower = "(ne s'applique pas aux morceaux deja presents)";
     itemMutatorPlayerSpeed.tooltip_pzTextUpper = "Modifie la vitesse du joueur";
-    itemMutatorPlayerWater.tooltip_pzTextUpper = "Modifie la réserve d'oxygène";
-    itemMutatorRandomizerMode.tooltip_pzTextUpper = "Définit le mode du générateur aléatoire";
-    itemMutatorRandomizerSeed.tooltip_pzTextUpper = "Définit la graine du générateur aléatoire";
-    itemMutatorRandomizerSeed.tooltip_pzTextLower = "Aucune graine = graine aléatoire à chaque fois";
+    itemMutatorPlayerWater.tooltip_pzTextUpper = "Modifie la reserve d'oxygene";
+    itemMutatorRandomizerMode.tooltip_pzTextUpper = "Definit le mode du generateur aleatoire";
+    itemMutatorRandomizerSeed.tooltip_pzTextUpper = "Definit la graine du generateur aleatoire";
+    itemMutatorRandomizerSeed.tooltip_pzTextLower = "Aucune graine = graine aleatoire a chaque fois";
     /////////////////////
 
     menuOptionsGame.Add(&itemBloodQAV, false);
@@ -2175,7 +2175,7 @@ void SetupOptionsMenu(void)
             if (validmode[i].xdim == gResolution[j].xdim && validmode[i].ydim == gResolution[j].ydim)
             {
                 gResolution[j].flags |= validmode[i].fs ? RES_FS : RES_WIN;
-                Bsnprintf(gResolution[j].name, MAXRESOLUTIONSTRINGLENGTH, "%d x %d%s", gResolution[j].xdim, gResolution[j].ydim, (gResolution[j].flags & RES_FS) ? "" : "Fenêtré");
+                Bsnprintf(gResolution[j].name, MAXRESOLUTIONSTRINGLENGTH, "%d x %d%s", gResolution[j].xdim, gResolution[j].ydim, (gResolution[j].flags & RES_FS) ? "" : "Fenetre");
                 gResolutionName[j] = gResolution[j].name;
                 if (validmode[i].bpp > gResolution[j].bppmax)
                     gResolution[j].bppmax = validmode[i].bpp;
@@ -2189,7 +2189,7 @@ void SetupOptionsMenu(void)
             gResolution[j].ydim = validmode[i].ydim;
             gResolution[j].bppmax = validmode[i].bpp;
             gResolution[j].flags = validmode[i].fs ? RES_FS : RES_WIN;
-            Bsnprintf(gResolution[j].name, MAXRESOLUTIONSTRINGLENGTH, "%d x %d%s", gResolution[j].xdim, gResolution[j].ydim, (gResolution[j].flags & RES_FS) ? "" : "Fenêtré");
+            Bsnprintf(gResolution[j].name, MAXRESOLUTIONSTRINGLENGTH, "%d x %d%s", gResolution[j].xdim, gResolution[j].ydim, (gResolution[j].flags & RES_FS) ? "" : "Fenetre");
             gResolutionName[j] = gResolution[j].name;
             ++gResolutionNum;
         }
@@ -2253,17 +2253,17 @@ void SetupOptionsMenu(void)
     itemOptionsDisplayViewBoolSlopeTilting.tooltip_pzTextUpper = "";
     itemOptionsDisplayViewBoolSlopeTilting.tooltip_pzTextLower = "Incline la vue lorsque vous regardez une pente";
     itemOptionsDisplayViewWeaponInterpolation.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewWeaponInterpolation.tooltip_pzTextLower = "Interpole les animations d'armes QAV (expérimental)";
+    itemOptionsDisplayViewWeaponInterpolation.tooltip_pzTextLower = "Interpole les animations d'armes QAV (experimental)";
     itemOptionsDisplayViewWeaponSwaying.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewWeaponSwaying.tooltip_pzTextLower = "Définit le balancement des armes (v1.0x modifie le comportement des sectaires à la Thompson)";
+    itemOptionsDisplayViewWeaponSwaying.tooltip_pzTextLower = "Definit le balancement des armes (v1.0x modifie le comportement des sectaires a la Thompson)";
     itemOptionsDisplayViewBoolInterpolation.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewBoolInterpolation.tooltip_pzTextLower = "Définit la méthode d'interpolation (originale/entiers ou moderne/flottants)";
+    itemOptionsDisplayViewBoolInterpolation.tooltip_pzTextLower = "Definit la methode d'interpolation (originale/entiers ou moderne/flottants)";
     itemOptionsDisplayViewSecretMessageStyle.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewSecretMessageStyle.tooltip_pzTextLower = "Définit le style d'affichage des secrets";
+    itemOptionsDisplayViewSecretMessageStyle.tooltip_pzTextLower = "Definit le style d'affichage des secrets";
     itemOptionsDisplayViewWeatherEffect.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewWeatherEffect.tooltip_pzTextLower = "Rétablit l'effet météo inutilisé";
+    itemOptionsDisplayViewWeatherEffect.tooltip_pzTextLower = "Retablit l'effet meteo inutilise";
     itemOptionsDisplayViewBoolSlowRoomFlicker.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewBoolSlowRoomFlicker.tooltip_pzTextLower = "Réduit la vitesse de clignotement des secteurs (ex. : E1M4)";
+    itemOptionsDisplayViewBoolSlowRoomFlicker.tooltip_pzTextLower = "Reduit la vitesse de clignotement des secteurs (ex. : E1M4)";
 
     itemOptionsDisplayViewHudRatio.m_nFocus = gHudRatio % ARRAY_SSIZE(pzHudRatioStrings);
     itemOptionsDisplayViewBoolCenterHoriz.at20 = gCenterHoriz;
@@ -2286,10 +2286,10 @@ void SetupOptionsMenu(void)
     menuOptionsDisplayPowerup.Add(&itemOptionsDisplayBoolShowDivingSuit, false);
     menuOptionsDisplayPowerup.Add(&itemOptionsDisplayCycleShowOxygen, false);
     menuOptionsDisplayPowerup.Add(&itemBloodQAV, false);
-    itemOptionsDisplayBoolPowerupStyle.tooltip_pzTextUpper = "Définit le style d'affichage des bonus";
-    itemOptionsDisplayBoolShowDivingSuit.tooltip_pzTextUpper = "Affiche l'utilisation de la combinaison de plongée sous l'eau";
-    itemOptionsDisplayCycleShowOxygen.tooltip_pzTextUpper = "Affiche la réserve d'oxygène sous l'eau";
-    itemOptionsDisplayCycleShowOxygen.tooltip_pzTextLower = "(sous forme de bonus ou de jauge à l'écran)";
+    itemOptionsDisplayBoolPowerupStyle.tooltip_pzTextUpper = "Definit le style d'affichage des bonus";
+    itemOptionsDisplayBoolShowDivingSuit.tooltip_pzTextUpper = "Affiche l'utilisation de la combinaison de plongee sous l'eau";
+    itemOptionsDisplayCycleShowOxygen.tooltip_pzTextUpper = "Affiche la reserve d'oxygene sous l'eau";
+    itemOptionsDisplayCycleShowOxygen.tooltip_pzTextLower = "(sous forme de bonus ou de jauge a l'ecran)";
 
     itemOptionsDisplayPowerupDuration.at20 = !!gPowerupDuration;
     itemOptionsDisplayPowerupPosition.m_nFocus = gPowerupDuration ? (gPowerupDuration-1) % ARRAY_SSIZE(pzHudRatioStrings) : 0;
@@ -2340,7 +2340,7 @@ void SetupOptionsMenu(void)
     menuOptionsSound.Add(&itemOptionsSoundMusicDevice, false);
     menuOptionsSound.Add(&itemOptionsSoundSF2Bank, false);
     itemOptionsSoundSpeakerAngle.tooltip_pzTextUpper = "";
-    itemOptionsSoundSpeakerAngle.tooltip_pzTextLower = "Définit l'angle de décalage des haut-parleurs gauche et droit (en degrés)";
+    itemOptionsSoundSpeakerAngle.tooltip_pzTextLower = "Definit l'angle de decalage des haut-parleurs gauche et droit (en degres)";
     itemOptionsSoundCDToggle.tooltip_pzTextUpper = "";
     itemOptionsSoundCDToggle.tooltip_pzTextLower = "Utilise les fichiers blood##.ogg/flac du dossier principal comme pistes audio Red Book";
 #ifdef _WIN32
@@ -2370,24 +2370,24 @@ void SetupOptionsMenu(void)
     menuOptionsPlayer.Add(&itemOptionsPlayerKillMsg, false);
     menuOptionsPlayer.Add(&itemOptionsPlayerMultiKill, false);
     menuOptionsPlayer.Add(&itemBloodQAV, false);
-    itemOptionsPlayerSkill.tooltip_pzTextUpper = "Définit le multiplicateur de dégâts du joueur";
-    itemOptionsPlayerSkill.tooltip_pzTextLower = "(plus la valeur est élevée, plus les dégâts sont importants)";
-    itemOptionsPlayerTeamPreference.tooltip_pzTextUpper = "Définit l'équipe préférée du joueur";
-    itemOptionsPlayerColorPreference.tooltip_pzTextUpper = "Définit la couleur préférée du joueur";
-    itemOptionsPlayerColorPreference.tooltip_pzTextLower = "(en mode Bloodbath / coopératif)";
-    itemOptionsPlayerModel.tooltip_pzTextUpper = "Définit le modèle 2D du joueur";
+    itemOptionsPlayerSkill.tooltip_pzTextUpper = "Definit le multiplicateur de degats du joueur";
+    itemOptionsPlayerSkill.tooltip_pzTextLower = "(plus la valeur est elevee, plus les degats sont importants)";
+    itemOptionsPlayerTeamPreference.tooltip_pzTextUpper = "Definit l'equipe preferee du joueur";
+    itemOptionsPlayerColorPreference.tooltip_pzTextUpper = "Definit la couleur preferee du joueur";
+    itemOptionsPlayerColorPreference.tooltip_pzTextLower = "(en mode Bloodbath / cooperatif)";
+    itemOptionsPlayerModel.tooltip_pzTextUpper = "Definit le modele 2D du joueur";
     itemOptionsPlayerBoolShowPlayerNames.tooltip_pzTextUpper = "Affiche le nom du joueur";
     itemOptionsPlayerBoolShowPlayerNames.tooltip_pzTextLower = "au-dessus du viseur";
     itemOptionsPlayerShowWeapons.tooltip_pzTextUpper = "Affiche l'arme du joueur";
-    itemOptionsPlayerShowWeapons.tooltip_pzTextLower = "au-dessus de sa tête";
-    itemOptionsPlayerChatSound.tooltip_pzTextUpper = "Émet un bip à la réception des messages";
-    itemOptionsMultiTimeLimitAlarm.tooltip_pzTextUpper = "Déclenche une alarme peu avant la fin du temps imparti";
+    itemOptionsPlayerShowWeapons.tooltip_pzTextLower = "au-dessus de sa tete";
+    itemOptionsPlayerChatSound.tooltip_pzTextUpper = "Emet un bip a la reception des messages";
+    itemOptionsMultiTimeLimitAlarm.tooltip_pzTextUpper = "Declenche une alarme peu avant la fin du temps imparti";
     itemOptionsPlayerColorMsg.tooltip_pzTextUpper = "Colore les noms des joueurs dans les messages";
-    itemOptionsPlayerObituaryMsg.tooltip_pzTextUpper = "Utilise des messages de mort aléatoires";
-    itemOptionsPlayerKillMsg.tooltip_pzTextUpper = "Affiche le joueur éliminé à l'écran";
-    itemOptionsPlayerKillMsg.tooltip_pzTextLower = "(en mode Bloodbath / équipes)";
-    itemOptionsPlayerMultiKill.tooltip_pzTextUpper = "Affiche les annonces de multi-élimination à l'écran";
-    itemOptionsPlayerMultiKill.tooltip_pzTextLower = "(en mode Bloodbath / équipes)";
+    itemOptionsPlayerObituaryMsg.tooltip_pzTextUpper = "Utilise des messages de mort aleatoires";
+    itemOptionsPlayerKillMsg.tooltip_pzTextUpper = "Affiche le joueur elimine a l'ecran";
+    itemOptionsPlayerKillMsg.tooltip_pzTextLower = "(en mode Bloodbath / equipes)";
+    itemOptionsPlayerMultiKill.tooltip_pzTextUpper = "Affiche les annonces de multi-elimination a l'ecran";
+    itemOptionsPlayerMultiKill.tooltip_pzTextLower = "(en mode Bloodbath / equipes)";
 
     itemOptionsPlayerSkill.m_nFocus = gSkill % ARRAY_SSIZE(pzPlayerSkillStrings);
     itemOptionsPlayerTeamPreference.m_nFocus = gPlayerTeamPreference % ARRAY_SSIZE(pzPlayerTeamPreferenceStrings);
@@ -2508,7 +2508,7 @@ void SetupJoystickMenu(void)
     menuOptionsControlJoystickMisc.Add(&itemOptionsControlJoystickMiscTargetAimAssist, false);
     menuOptionsControlJoystickMisc.Add(&itemOptionsControlJoystickMiscRumble, false);
     menuOptionsControlJoystickMisc.Add(&itemBloodQAV, false);
-    itemOptionsControlJoystickMiscTargetAimAssist.tooltip_pzTextUpper = "Ralentit le mouvement de la caméra lorsque le";
+    itemOptionsControlJoystickMiscTargetAimAssist.tooltip_pzTextUpper = "Ralentit le mouvement de la camera lorsque le";
     itemOptionsControlJoystickMiscTargetAimAssist.tooltip_pzTextLower = "viseur se trouve sur un ennemi";
 
     itemOptionsControlJoystickMiscCrouchToggle.at20 = gCrouchToggle;
@@ -2608,7 +2608,7 @@ void SetupJoystickMenu(void)
         dassert(pItemOptionsControlJoystickAxisName[nAxis] != NULL);
         menuOptionsControlJoystickAxis[nAxis].Add(pItemOptionsControlJoystickAxisName[nAxis], false);
         y += 10;
-        pItemOptionsControlJoystickAxisScale[nAxis] = new CGameMenuItemSlider("ÉCHELLE DE L'AXE :", 1, 18, y, 280, &JoystickAnalogueScale[nAxis], fix16_from_int(0), fix16_from_float(2.f), fix16_from_float(0.025f), SetJoystickScale, -1, -1, kMenuSliderQ16); // get axis scale
+        pItemOptionsControlJoystickAxisScale[nAxis] = new CGameMenuItemSlider("ECHELLE DE L'AXE :", 1, 18, y, 280, &JoystickAnalogueScale[nAxis], fix16_from_int(0), fix16_from_float(2.f), fix16_from_float(0.025f), SetJoystickScale, -1, -1, kMenuSliderQ16); // get axis scale
         dassert(pItemOptionsControlJoystickAxisScale[nAxis] != NULL);
         menuOptionsControlJoystickAxis[nAxis].Add(pItemOptionsControlJoystickAxisScale[nAxis], true);
         y += 22;
@@ -2620,11 +2620,11 @@ void SetupJoystickMenu(void)
         dassert(pItemOptionsControlJoystickAxisAnalogueInvert[nAxis] != NULL);
         menuOptionsControlJoystickAxis[nAxis].Add(pItemOptionsControlJoystickAxisAnalogueInvert[nAxis], false);
         y += 17;
-        pItemOptionsControlJoystickAxisDigitalPos[nAxis] = new CGameMenuItemZCycle("NUMÉRIQUE + :", 1, 18, y, 280, 0, SetJoystickDigitalPos, pzGamefuncsStrings, NUMGAMEFUNCTIONS+1, 0, true); // get digital function
+        pItemOptionsControlJoystickAxisDigitalPos[nAxis] = new CGameMenuItemZCycle("NUMERIQUE + :", 1, 18, y, 280, 0, SetJoystickDigitalPos, pzGamefuncsStrings, NUMGAMEFUNCTIONS+1, 0, true); // get digital function
         dassert(pItemOptionsControlJoystickAxisDigitalPos[nAxis] != NULL);
         menuOptionsControlJoystickAxis[nAxis].Add(pItemOptionsControlJoystickAxisDigitalPos[nAxis], false);
         y += 17;
-        pItemOptionsControlJoystickAxisDigitalNeg[nAxis] = new CGameMenuItemZCycle("NUMÉRIQUE - :", 1, 18, y, 280, 0, SetJoystickDigitalNeg, pzGamefuncsStrings, NUMGAMEFUNCTIONS+1, 0, true); // get digital function
+        pItemOptionsControlJoystickAxisDigitalNeg[nAxis] = new CGameMenuItemZCycle("NUMERIQUE - :", 1, 18, y, 280, 0, SetJoystickDigitalNeg, pzGamefuncsStrings, NUMGAMEFUNCTIONS+1, 0, true); // get digital function
         dassert(pItemOptionsControlJoystickAxisDigitalNeg[nAxis] != NULL);
         menuOptionsControlJoystickAxis[nAxis].Add(pItemOptionsControlJoystickAxisDigitalNeg[nAxis], false);
         y += 22;
@@ -3294,7 +3294,7 @@ void SetVanillaMode(CGameMenuItemZCycle *pItem)
     else
     {
         pItem->m_nFocus = gVanilla % ARRAY_SSIZE(pzVanillaModeStrings);
-        viewSetMessage("Le mode original est désactivé en multijoueur");
+        viewSetMessage("Mode original off en multi");
     }
 }
 
@@ -3635,7 +3635,7 @@ void SetVideoMode(CGameMenuItemChain *pItem)
         if (videoSetGameMode(p.flags, p.xdim, p.ydim, p.bppmax, upscalefactor) < 0)
         {
             videoSetRenderMode(prend);
-            ThrowError("Échec de la restauration de l'ancien mode vidéo.");
+            ThrowError("Echec mode video.");
         }
         else
         {
@@ -4204,7 +4204,7 @@ void UpdatePlayerTeamPreference(CGameMenuItemZCycle *pItem)
         netBroadcastPlayerInfoUpdate(myconnectindex);
         if (gGameOptions.bAutoTeams && (gGameOptions.nGameType == kGameTypeTeams))
         {
-            viewSetMessage("Les équipes automatiques sont activées : impossible de changer d'équipe.", 8, MESSAGE_PRIORITY_INI); // 8: gold
+            viewSetMessage("Equipes auto : changez pas.", 8, MESSAGE_PRIORITY_INI); // 8: gold
             gNetNotifyProfileUpdate = false;
         }
     }
@@ -4740,7 +4740,7 @@ void SaveGame(CGameMenuItemZEditBitmap *pItem, CGameMenuEvent *event)
     UpdateSaveGameItemText(nSlot);
     gQuickLoadSlot = nSlot;
     gGameMenuMgr.Deactivate();
-    viewSetMessage("Partie sauvegardée");
+    viewSetMessage("Partie sauvegardee");
 }
 
 void QuickSaveGame(void)
@@ -4772,7 +4772,7 @@ void QuickSaveGame(void)
     UpdateSaveGameItemText(kLoadSaveSlotQuick);
     gQuickLoadSlot = kLoadSaveSlotQuick;
     gGameMenuMgr.Deactivate();
-    viewSetMessage("Partie sauvegardée");
+    viewSetMessage("Partie sauvegardee");
 }
 
 void AutosaveGame(bool bLevelStartSave)
@@ -4783,7 +4783,7 @@ void AutosaveGame(bool bLevelStartSave)
         return;
     if (G_ModDirSnprintf(strSaveGameName, BMAX_PATH, "gameautosave%1d.sav", nSlot - kLoadSaveSlotSpawn))
         return;
-    snprintf(gGameOptions.szUserGameName, sizeof(gGameOptions.szUserGameName), "%s %s", gGameOptions.zLevelName, nSlot == kLoadSaveSlotSpawn ? "départ": "clé");
+    snprintf(gGameOptions.szUserGameName, sizeof(gGameOptions.szUserGameName), "%s %s", gGameOptions.zLevelName, nSlot == kLoadSaveSlotSpawn ? "depart": "cle");
     snprintf(gGameOptions.szSaveGameName, sizeof(gGameOptions.szSaveGameName), "%s", strSaveGameName);
     gGameOptions.nSaveGameSlot = nSlot;
     const PLAYER playerTemp = *gMe; // temp player struct while we make autosaving a little more easier (blood is stressful enough already)
@@ -5109,7 +5109,7 @@ void drawLoadingScreen(int nTile)
     if (gGameOptions.nGameType == kGameTypeSinglePlayer)
     {
         if (gDemo.bPlaying)
-            sprintf(buffer, "Chargement de la démo");
+            sprintf(buffer, "Chargement de la demo");
         else
             sprintf(buffer, "Chargement du niveau");
     }
