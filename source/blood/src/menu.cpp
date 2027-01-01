@@ -479,7 +479,7 @@ CGameMenuItemSlider itemCustomDifficultyEnemyHealth("SANTE DES ENNEMIS :", 3, 66
 CGameMenuItemSlider itemCustomDifficultyEnemyDifficulty("DIFFICULTE DES ENNEMIS :", 3, 66, 75, 180, 2, 0, 4, 1, NULL, -1, -1);
 CGameMenuItemSlider itemCustomDifficultyPlayerDamage("DEGATS SUBIS :", 3, 66, 85, 180, 2, 0, 4, 1, NULL, -1, -1);
 CGameMenuItemZCycle itemCustomDifficultyEnemySpeed("VITESSE DES ENNEMIS :", 3, 66, 95, 180, 0, 0, pzEnemySpeeds, ARRAY_SSIZE(pzEnemySpeeds), 0);
-CGameMenuItemZBool itemCustomDifficultyEnemyShuffle("APPARITION ALEATOIRE ENNEMIS", 3, 66, 105, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemCustomDifficultyEnemyShuffle("PLACEMENT ALEATOIRE ENNEMIS :", 3, 66, 105, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemCustomDifficultyPitchfork("COMMENCER AVEC LA FOURCHE :", 3, 66, 115, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemCustomDifficultyPermaDeath("MORT PERMANENTE :", 3, 66, 125, 180, false, NULL, NULL, NULL);
 static const char *pzDamageMultipliers[] = { "50%", "60%", "70%", "80%", "90%", "100%", "110%","120%", "130%", "140%", "150%", "160%", "170%", "180%","190%", "200%", "210%", "220%", "230%", "240%", "250%" };
@@ -607,7 +607,7 @@ CGameMenuItemSlider itemNetGameSliderTimeLimit("LIMITE DE TEMPS :", 3, 66, 54, 1
 CGameMenuItemZBool itemNetGameBoolExit("SORTIE DU NIVEAU :", 3, 66, 65, 180, true, NULL, NULL, NULL);
 CGameMenuItemZBool itemNetGameBoolTeleFrag("TELEFRAGS :", 3, 66, 73, 180, true, NULL, NULL, NULL);
 CGameMenuItemZBool itemNetGameBoolSkillOverride("HANDICAP DU JOUEUR :", 3, 66, 81, 180, true, NULL, "AUTORISE", "DESACTIVE");
-CGameMenuItemZBool itemNetGameBoolModelOverride("MODELE DU JOUEUR :", 3, 66, 89, 180, true, NULL, "SECTAIRES / CALEB", "CALEB UNIQUEMENT");
+CGameMenuItemZBool itemNetGameBoolModelOverride("MODELE DU JOUEUR :", 3, 66, 89, 180, true, NULL, "CULTISTES / CALEB", "CALEB UNIQUEMENT");
 CGameMenuItemZBool itemNetGameBoolPlayerColors("COULEURS DES JOUEURS :", 3, 66, 97, 180, true, 0, "ETENDUES", "ORIGINALES");
 CGameMenuItemZBool itemNetGameBoolFriendlyFire("TIRS FRATRICIDES :", 3, 66, 105, 180, true, 0, NULL, NULL);
 CGameMenuItemZCycle itemNetGameCycleKey("REGLES DES CLES :", 3, 66, 113, 180, 0, 0, zKeyStrings, ARRAY_SSIZE(zKeyStrings), 0);
@@ -643,17 +643,17 @@ CGameMenuItemZBool itemNetMonsterTchernobogHealth("SANTE DE TCHERNOBOG :", 3, 75
 ///////////////
 CGameMenuItemZBool itemNetMutatorBoolQuadDamagePowerup("AKIMBO = DEGATS x4 :", 3, 66, 32, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemNetMutatorBoolBeastVision("REMPLACER VISION BESTIALE :", 3, 66, 32, 180, false, NULL, "RAYONS X", "D'ORIGINE");
-CGameMenuItemZCycle itemNetMutatorDamageInvul("DUREE DE L'INVULNERABILITE :", 3, 66, 42, 180, 0, NULL, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
+CGameMenuItemZCycle itemNetMutatorDamageInvul("DUREE INVULNERABILITE :", 3, 66, 42, 180, 0, NULL, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
 CGameMenuItemZCycle itemNetMutatorProjectileBehavior("COMPORTEMENT PROJECTILES :", 3, 66, 52, 180, 0, NULL, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
 CGameMenuItemZBool itemNetMutatorNapalmFalloff("GRAVITE DU NAPALM :", 3, 66, 62, 180, false, NULL, NULL, NULL);
 CGameMenuItemZCycle itemNetMutatorEnemyBehavior("COMPORTEMENT DES ENNEMIS :", 3, 66, 72, 180, 0, NULL, pzEnemyBehaviorStrings, ARRAY_SSIZE(pzEnemyBehaviorStrings), 0);
-CGameMenuItemZBool itemNetMutatorBoolEnemyRandomTNT("TNT ALEATOIRE SECTAIRES :", 3, 66, 82, 180, false, NULL, NULL, NULL);
+CGameMenuItemZBool itemNetMutatorBoolEnemyRandomTNT("TNT ALEATOIRE CULTISTES :", 3, 66, 82, 180, false, NULL, NULL, NULL);
 CGameMenuItemZCycle itemNetMutatorWeaponsVer("COMPORTEMENT DES ARMES :", 3, 66, 92, 180, 0, NULL, pzWeaponsVersionStrings, ARRAY_SSIZE(pzWeaponsVersionStrings), 0);
 CGameMenuItemZBool itemNetMutatorBoolWeaponImpulseLimit("LIMITE IMPULSION ARMES :", 3, 66, 112, 180, false, NULL, "LIMITEE", "D'ORIGINE");
 CGameMenuItemZCycle itemNetMutatorAmmoScale("MUNITIONS RAMASSEES :", 3, 66, 102, 180, 0, NULL, pzAmmoScaleStrings, ARRAY_SSIZE(pzAmmoScaleStrings), 0);
-CGameMenuItemZBool itemNetMutatorSectorBehavior("COMPORTEMENT DES SECTEURS :", 3, 66, 112, 180, false, NULL, "NOTBLOOD", "D'ORIGINE");
-CGameMenuItemZCycle itemNetMutatorEnemyHitscanProjectiles("TIR ENNEMI EN PROJECTILE :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
-CGameMenuItemZCycle itemNetMutatorPlayerHitscanProjectiles("TIR JOUEUR EN PROJECTILE :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZBool itemNetMutatorSectorBehavior("COMPORTEMENT SECTEURS :", 3, 66, 112, 180, false, NULL, "NOTBLOOD", "D'ORIGINE");
+CGameMenuItemZCycle itemNetMutatorEnemyHitscanProjectiles("BALLES DES ENNEMIS :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemNetMutatorPlayerHitscanProjectiles("BALLLES DU JOUEUR :", 3, 66, 122, 180, 0, NULL, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
 CGameMenuItemZCycle itemNetMutatorGoreBehavior("EFFETS SANGLANTS :", 3, 66, 132, 180, 0, NULL, pzGoreBehaviorStrings, ARRAY_SSIZE(pzGoreBehaviorStrings), 0);
 CGameMenuItemZCycle itemNetMutatorGoreCollision("COLLISIONS DES MORCEAUX :", 3, 66, 132, 180, 0, NULL, pzGoreCollisionStrings, ARRAY_SSIZE(pzGoreCollisionStrings), 0);
 CGameMenuItemZCycle itemNetMutatorPlayerSpeed("VITESSE DU JOUEUR :", 3, 66, 142, 180, 0, NULL, pzPlayerSpeeds, ARRAY_SSIZE(pzPlayerSpeeds), 0);
@@ -818,20 +818,20 @@ void SetVanillaMode(CGameMenuItemZCycle *pItem);
 
 ///////////////
 CGameMenuItemZBool itemMutatorBoolQuadDamagePowerup("AKIMBO = DEGATS x4 :", 3, 66, 32, 180, false, SetQuadDamagePowerup, NULL, NULL);
-CGameMenuItemZCycle itemMutatorCycleBeastVisionReplacement("REMPLACER VISION BESTIALE :", 3, 66, 32, 180, 0, SetBeastVisionReplacement, pzBeastVisionReplacementStrings, ARRAY_SSIZE(pzBeastVisionReplacementStrings), 0);
-CGameMenuItemZCycle itemMutatorDamageInvul("DUREE DE L'INVULNERABILITE :", 3, 66, 42, 180, 0, SetDamageInvul, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
+CGameMenuItemZCycle itemMutatorCycleBeastVisionReplacement("VISION DE LA BETE :", 3, 66, 32, 180, 0, SetBeastVisionReplacement, pzBeastVisionReplacementStrings, ARRAY_SSIZE(pzBeastVisionReplacementStrings), 0);
+CGameMenuItemZCycle itemMutatorDamageInvul("DUREE INVULNERABILITE :", 3, 66, 42, 180, 0, SetDamageInvul, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
 CGameMenuItemZCycle itemMutatorProjectileBehavior("COMPORTEMENT PROJECTILES :", 3, 66, 52, 180, 0, SetProjectileBehavior, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
-CGameMenuItemZBool itemMutatorNapalmFalloff("GRAVITE DU NAPALM :", 3, 66, 62, 180, false, SetNapalmFalloff, NULL, NULL);
-CGameMenuItemZCycle itemMutatorEnemyBehavior("COMPORTEMENT DES ENNEMIS :", 3, 66, 72, 180, 0, SetEnemyBehavior, pzEnemyBehaviorStrings, ARRAY_SSIZE(pzEnemyBehaviorStrings), 0);
-CGameMenuItemZBool itemMutatorBoolEnemyRandomTNT("TNT ALEATOIRE SECTAIRES :", 3, 66, 82, 180, false, SetEnemyRandomTNT, NULL, NULL);
+CGameMenuItemZBool itemMutatorNapalmFalloff("GRAVITE NAPALM :", 3, 66, 62, 180, false, SetNapalmFalloff, NULL, NULL);
+CGameMenuItemZCycle itemMutatorEnemyBehavior("COMPORTEMENT ENNEMIS :", 3, 66, 72, 180, 0, SetEnemyBehavior, pzEnemyBehaviorStrings, ARRAY_SSIZE(pzEnemyBehaviorStrings), 0);
+CGameMenuItemZBool itemMutatorBoolEnemyRandomTNT("TNT ALEATOIRE CULTISTES :", 3, 66, 82, 180, false, SetEnemyRandomTNT, NULL, NULL);
 CGameMenuItemZCycle itemMutatorWeaponsVer("COMPORTEMENT DES ARMES :", 3, 66, 92, 180, 0, SetWeaponsVer, pzWeaponsVersionStrings, ARRAY_SSIZE(pzWeaponsVersionStrings), 0);
 CGameMenuItemZBool itemMutatorBoolImpulseLimit("LIMITE IMPULSION ARMES :", 3, 66, 112, 180, false, SetWeaponImpulseLimit, "LIMITEE", "D'ORIGINE");
 CGameMenuItemZCycle itemMutatorAmmoScale("MUNITIONS RAMASSEES :", 3, 66, 102, 180, 0, SetAmmoScale, pzAmmoScaleStrings, ARRAY_SSIZE(pzAmmoScaleStrings), 0);
 CGameMenuItemZBool itemMutatorSectorBehavior("COMPORTEMENT DES SECTEURS :", 3, 66, 112, 180, false, SetSectorBehavior, "NOTBLOOD", "D'ORIGINE");
-CGameMenuItemZCycle itemMutatorEnemyHitscanProjectiles("TIR ENNEMI EN PROJECTILE :", 3, 66, 122, 180, 0, SetEnemyHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
-CGameMenuItemZCycle itemMutatorPlayerHitscanProjectiles("TIR JOUEUR EN PROJECTILE :", 3, 66, 122, 180, 0, SetPlayerHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemMutatorEnemyHitscanProjectiles("BALLES DES ENNEMIS :", 3, 66, 122, 180, 0, SetEnemyHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
+CGameMenuItemZCycle itemMutatorPlayerHitscanProjectiles("BALLES DES ENNEMIS :", 3, 66, 122, 180, 0, SetPlayerHitscanProjectiles, pzHitscanProjectilesStrings, ARRAY_SSIZE(pzHitscanProjectilesStrings), 0);
 CGameMenuItemZCycle itemMutatorGoreBehavior("EFFETS SANGLANTS :", 3, 66, 132, 180, 0, SetGoreBehavior, pzGoreBehaviorStrings, ARRAY_SSIZE(pzGoreBehaviorStrings), 0);
-CGameMenuItemZCycle itemMutatorGoreCollision("COLLISIONS DES MORCEAUX :", 3, 66, 132, 180, 0, SetGoreCollision, pzGoreCollisionStrings, ARRAY_SSIZE(pzGoreCollisionStrings), 0);
+CGameMenuItemZCycle itemMutatorGoreCollision("COLLISIONS RESTES :", 3, 66, 132, 180, 0, SetGoreCollision, pzGoreCollisionStrings, ARRAY_SSIZE(pzGoreCollisionStrings), 0);
 CGameMenuItemZCycle itemMutatorPlayerSpeed("VITESSE DU JOUEUR :", 3, 66, 142, 180, 0, SetPlayerSpeed, pzPlayerSpeeds, ARRAY_SSIZE(pzPlayerSpeeds), 0);
 CGameMenuItemZCycle itemMutatorPlayerWater("OXYGENE JOUEUR :", 3, 66, 142, 180, 0, SetPlayerWater, pzPlayerWater, ARRAY_SSIZE(pzPlayerWater), 0);
 CGameMenuItemZCycle itemMutatorRandomizerMode("MODE ALEATOIRE :", 3, 66, 152, 180, 0, SetRandomizerMode, pzRandomizerModeStrings, ARRAY_SSIZE(pzRandomizerModeStrings), 0);
@@ -840,37 +840,37 @@ CGameMenuItemZEdit itemMutatorRandomizerSeed("GERME ALEATOIRE :", 3, 66, 162, 18
 
 CGameMenuItemTitle itemOptionsGameTitle("REGLAGES DU JEU", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemOptionsGameCycleAutoAim("VISEE AUTOMATIQUE :", 3, 66, 60, 180, 0, SetAutoAim, pzAutoAimStrings, ARRAY_SSIZE(pzAutoAimStrings), 0);
-CGameMenuItemSlider itemOptionsGameSliderAutoAimRange("PORTEE DE LA VISEE AUTO :", 3, 66, 70, 180, &gAutoAimRange, 0, 9, 1, SetAutoAimRange, -1, -1, kMenuSliderPercent, 1, 2);
+CGameMenuItemSlider itemOptionsGameSliderAutoAimRange("PORTEE VISEE AUTO :", 3, 66, 70, 180, &gAutoAimRange, 0, 9, 1, SetAutoAimRange, -1, -1, kMenuSliderPercent, 1, 2);
 CGameMenuItemZBool itemOptionsGameBoolAutoRun("COURSE AUTOMATIQUE :", 3, 66, 80, 180, 0, SetAutoRun, NULL, NULL);
 CGameMenuItemZCycle itemOptionsGameWeaponSwitch("ARMES RAMASSEES :", 3, 66, 90, 180, 0, SetWeaponSwitch, pzWeaponSwitchStrings, ARRAY_SSIZE(pzWeaponSwitchStrings), 0);
 CGameMenuItemZBool itemOptionsGameWeaponFastSwitch("CHANGEMENT RAPIDE D'ARME :", 3, 66, 100, 180, 0, SetWeaponFastSwitch, NULL, NULL);
 CGameMenuItemZCycle itemOptionsGameAutosaveMode("SAUVEGARDE AUTO :", 3, 66, 120, 180, 0, SetAutosaveMode, pzAutosaveModeStrings, ARRAY_SSIZE(pzAutosaveModeStrings), 0);
 CGameMenuItemZBool itemOptionsGameLockSaving("SAUVEGARDE MANUELLE :", 3, 66, 130, 180, 0, SetLockSaving, "SAUVEGARDES AUTO UNIQUEMENT", "JAMAIS");
-CGameMenuItemZBool itemOptionsGameRestoreLastSave("REPRISE APRES LA MORT :", 3, 66, 140, 180, 0, SetRestoreLastSave, NULL, NULL);
+CGameMenuItemZBool itemOptionsGameRestoreLastSave("REPRISE APRES MORT :", 3, 66, 140, 180, 0, SetRestoreLastSave, NULL, NULL);
 CGameMenuItemZCycle itemOptionsGameBoolVanillaMode("MODE ORIGINAL :", 3, 66, 150, 180, 0, SetVanillaMode, pzVanillaModeStrings, ARRAY_SSIZE(pzVanillaModeStrings), 0);
 
-CGameMenuItemTitle itemOptionsDisplayTitle("REGLAGES DE L'AFFICHAGE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsDisplayTitle("REGLAGES AFFICHAGE", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsDisplayColor("CORRECTION DES COULEURS", 3, 66, 40, 180, 0, &menuOptionsDisplayColor, -1, NULL, 0);
 CGameMenuItemChain itemOptionsDisplayMode("MODE VIDEO", 3, 66, 50, 180, 0, &menuOptionsDisplayMode, -1, SetupVideoModeMenu, 0);
-CGameMenuItemChain itemOptionsDisplayView("REGLAGES DE LA VUE", 3, 66, 60, 180, 0, &menuOptionsDisplayView, -1, NULL, 0);
+CGameMenuItemChain itemOptionsDisplayView("REGLAGES VUE", 3, 66, 60, 180, 0, &menuOptionsDisplayView, -1, NULL, 0);
 CGameMenuItemSlider itemOptionsDisplaySliderDetail("DETAIL :", 3, 66, 80, 180, &gDetail, 0, 4, 1, SetDetail, -1, -1);
 CGameMenuItemZBool itemOptionsDisplayBoolVoxels("VOXELS :", 3, 66, 90, 180, 0, SetVoxels, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayCrosshair("VISEUR :", 3, 66, 100, 180, 0, SetCrosshair, pzCrosshairStrings, ARRAY_SSIZE(pzCrosshairStrings), 0);
-CGameMenuItemZCycle itemOptionsDisplayLevelStats("STATS DU NIVEAU :", 3, 66, 110, 180, 0, SetLevelStats, pzStatsPowerupRatioStrings, ARRAY_SSIZE(pzStatsPowerupRatioStrings), 0);
-CGameMenuItemZBool itemOptionsDisplayLevelStatsOnAutomap("STATS SUR LA CARTE :", 3, 66, 120, 180, gLevelStatsOnlyOnMap, SetLevelStatsOnAutomap, NULL, NULL);
-CGameMenuItemChain itemOptionsDisplayPowerup("AFFICHAGE DES BONUS", 3, 66, 130, 180, 0, &menuOptionsDisplayPowerup, -1, SetupVideoModeMenu, 0);
-CGameMenuItemZBool itemOptionsDisplayBoolShowMapTitle("TITRE DE LA CARTE :", 3, 66, 140, 180, gShowMapTitle, SetShowMapTitle, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayLevelStats("STATS NIVEAU :", 3, 66, 110, 180, 0, SetLevelStats, pzStatsPowerupRatioStrings, ARRAY_SSIZE(pzStatsPowerupRatioStrings), 0);
+CGameMenuItemZBool itemOptionsDisplayLevelStatsOnAutomap("STATS CARTE :", 3, 66, 120, 180, gLevelStatsOnlyOnMap, SetLevelStatsOnAutomap, NULL, NULL);
+CGameMenuItemChain itemOptionsDisplayPowerup("AFFICHAGE BONUS", 3, 66, 130, 180, 0, &menuOptionsDisplayPowerup, -1, SetupVideoModeMenu, 0);
+CGameMenuItemZBool itemOptionsDisplayBoolShowMapTitle("TITRE CARTE :", 3, 66, 140, 180, gShowMapTitle, SetShowMapTitle, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayBoolMessages("MESSAGES :", 3, 66, 150, 180, gMessageState, SetMessages, NULL, NULL);
 CGameMenuItemZBool itemOptionsDisplayBoolWidescreen("ECRAN LARGE :", 3, 66, 160, 180, r_usenewaspect, SetWidescreen, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayWeaponSelect("SELECTEUR D'ARMES :", 3, 66, 170, 180, 0, SetWeaponSelectMode, pzWeaponSelectStrings, ARRAY_SSIZE(pzWeaponSelectStrings), 0);
 CGameMenuItemSlider itemOptionsDisplayFOV("CHAMP DE VISION :", 3, 66, 180, 180, &gFov, 75, 140, 1, SetFOV, -1, -1, kMenuSliderValue);
 
 CGameMenuItemTitle itemOptionsPowerupTitle("AFFICHAGE DES BONUS", 1, 160, 20, 2038);
-CGameMenuItemZBool itemOptionsDisplayPowerupDuration("DUREE DES BONUS :", 1, 18, 50, 280, 0, SetPowerupDuration, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayPowerupPosition("POSITION DES BONUS :", 1, 18, 70, 280, 0, SetPowerupPosition, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
-CGameMenuItemZBool itemOptionsDisplayBoolPowerupStyle("STYLE DES BONUS :", 1, 18, 90, 280, gPowerupStyle, SetPowerupStyle, "NOTBLOOD", "NBLOOD");
+CGameMenuItemZBool itemOptionsDisplayPowerupDuration("DUREE BONUS :", 1, 18, 50, 280, 0, SetPowerupDuration, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayPowerupPosition("POSITION BONUS :", 1, 18, 70, 280, 0, SetPowerupPosition, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
+CGameMenuItemZBool itemOptionsDisplayBoolPowerupStyle("STYLE BONUS :", 1, 18, 90, 280, gPowerupStyle, SetPowerupStyle, "NOTBLOOD", "NBLOOD");
 CGameMenuItemZBool itemOptionsDisplayBoolShowDivingSuit("COMBINAISON PLONGEE :", 1, 18, 110, 280, gPowerupShowDivingSuit, SetDivingSuit, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayCycleShowOxygen("AFFICHER L'OXYGENE RESTANT :", 1, 18, 130, 280, 0, SetOxygenSupply, pzPowerupOxygenMeter, ARRAY_SSIZE(pzPowerupOxygenMeter), 0);
+CGameMenuItemZCycle itemOptionsDisplayCycleShowOxygen("AFFICHER OXYGENE :", 1, 18, 130, 280, 0, SetOxygenSupply, pzPowerupOxygenMeter, ARRAY_SSIZE(pzPowerupOxygenMeter), 0);
 
 const char *pzRendererStrings[] = {
     "CLASSIQUE",
@@ -916,8 +916,8 @@ CGameMenuItemZCycle itemOptionsDisplayModeRenderer("MOTEUR DE RENDU :", 3, 66, 7
 CGameMenuItemChain itemOptionsDisplayModePolymost("REGLAGES POLYMOST", 3, 66, 80, 180, 0, &menuOptionsDisplayPolymost, -1, SetupVideoPolymostMenu, 0);
 #endif
 CGameMenuItemZBool itemOptionsDisplayModeFullscreen("PLEIN ECRAN :", 3, 66, 90, 180, 0, NULL, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayModeVSync("SYNCHRONISATION VERTICALE :", 3, 66, 100, 180, 0, NULL, pzVSyncStrings, ARRAY_SSIZE(pzVSyncStrings), 0);
-CGameMenuItemSlider itemOptionsDisplayModeFrameLimit("IMAGES/SECONDE MAX :", 3, 66, 110, 180, 0, 30, 500, 1, NULL, -1, -1, kMenuSliderValue);
+CGameMenuItemZCycle itemOptionsDisplayModeVSync("VSYNC :", 3, 66, 100, 180, 0, NULL, pzVSyncStrings, ARRAY_SSIZE(pzVSyncStrings), 0);
+CGameMenuItemSlider itemOptionsDisplayModeFrameLimit("IMAGES/S MAX :", 3, 66, 110, 180, 0, 30, 500, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemChain itemOptionsDisplayModeApply("APPLIQUER", 3, 66, 125, 180, 0, NULL, 0, SetVideoMode, 0);
 
 void PreDrawDisplayColor(CGameMenuItem *);
@@ -925,24 +925,24 @@ void PreDrawDisplayColor(CGameMenuItem *);
 CGameMenuItemTitle itemOptionsDisplayColorTitle("CORRECTION DES COULEURS", 1, 160, 20, -1);
 CGameMenuItemZCycle itemOptionsDisplayColorPaletteCustom("PALETTE :", 3, 66, 60, 180, 0, UpdateVideoPaletteCycleMenu, srcCustomPaletteStr, ARRAY_SSIZE(srcCustomPaletteStr), 0);
 CGameMenuItemZBool itemOptionsDisplayColorPaletteCIEDE2000("COMPARAISON CIEDE2000 :", 3, 66, 70, 180, 0, UpdateVideoPaletteBoolMenu, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayColorPaletteGrayscale("PALETTE EN NIVEAUX DE GRIS :", 3, 66, 80, 180, 0, UpdateVideoPaletteBoolMenu, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayColorPaletteGrayscale("PALETTE NIVEAUX DE GRIS :", 3, 66, 80, 180, 0, UpdateVideoPaletteBoolMenu, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayColorPaletteInvert("INVERSER LA PALETTE :", 3, 66, 90, 180, 0, UpdateVideoPaletteCycleMenu, pzInvertPaletteStrings, ARRAY_SSIZE(pzInvertPaletteStrings), 0);
 CGameMenuItemSliderFloat itemOptionsDisplayColorGamma("GAMMA :", 3, 66, 100, 180, &g_videoGamma, MIN_GAMMA, MAX_GAMMA, 0.1f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
 CGameMenuItemSliderFloat itemOptionsDisplayColorContrast("CONTRASTE :", 3, 66, 110, 180, &g_videoContrast, MIN_CONTRAST, MAX_CONTRAST, 0.05f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
 CGameMenuItemSliderFloat itemOptionsDisplayColorSaturation("SATURATION :", 3, 66, 120, 180, &g_videoSaturation, MIN_SATURATION, MAX_SATURATION, 0.05f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
 CGameMenuItemSliderFloat itemOptionsDisplayColorVisibility("VISIBILITE :", 3, 66, 130, 180, &r_ambientlight, 0.125f, 4.f, 0.125f, UpdateVideoColorMenu, -1, -1, kMenuSliderValue);
-CGameMenuItemChain itemOptionsDisplayColorReset("REINITIALISER PAR DEFAUT", 3, 66, 150, 180, 0, NULL, 0, ResetVideoColor, 0);
+CGameMenuItemChain itemOptionsDisplayColorReset("REINITIALISER DEFAUT", 3, 66, 150, 180, 0, NULL, 0, ResetVideoColor, 0);
 
 CGameMenuItemTitle itemOptionsDisplayViewTitle("REGLAGES DE LA VUE", 1, 160, 20, 2038);
-CGameMenuItemSlider itemOptionsDisplayViewHudSize("TAILLE DE L'INTERFACE :", 3, 66, 40, 180, &gViewSize, 0, 9, 1, SetHudSize, -1, -1, kMenuSliderValue);
-CGameMenuItemZCycle itemOptionsDisplayViewHudRatio("ALIGNEMENT DE L'INTERFACE :", 3, 66, 50, 180, 0, SetHudRatio, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
-CGameMenuItemZBool itemOptionsDisplayViewBoolCenterHoriz("CENTRER LA LIGNE D'HORIZON :", 3, 66, 60, 180, gCenterHoriz, SetCenterHoriz, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayViewBoolSlopeTilting("INCLINAISON SUR LES PENTES :", 3, 66, 70, 180, gSlopeTilting, SetSlopeTilting, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayViewBoolViewBobbing("BALANCEMENT DE LA VUE :", 3, 66, 80, 180, gViewVBobbing, SetViewBobbing, NULL, NULL);
-CGameMenuItemZBool itemOptionsDisplayViewBoolViewSwaying("OSCILLATION DE LA VUE :", 3, 66, 90, 180, gViewHBobbing, SetViewSwaying, NULL, NULL);
-CGameMenuItemZCycle itemOptionsDisplayViewWeaponSwaying("OSCILLATION DE L'ARME :", 3, 66, 100, 180, 0, SetWeaponSwaying, pzWeaponHBobbingStrings, ARRAY_SSIZE(pzWeaponHBobbingStrings), 0);
-CGameMenuItemZCycle itemOptionsDisplayViewWeaponInterpolation("LISSAGE DES ARMES :", 3, 66, 110, 180, 0, SetWeaponInterpolate, pzWeaponInterpolateStrings, ARRAY_SSIZE(pzWeaponInterpolateStrings), 0);
-CGameMenuItemZBool itemOptionsDisplayViewBoolInterpolation("INTERPOLATION DE LA VUE :", 3, 66, 120, 180, gViewInterpolateMethod, SetViewInterpolate, "MODERNE", "D'ORIGINE");
+CGameMenuItemSlider itemOptionsDisplayViewHudSize("TAILLE INTERFACE :", 3, 66, 40, 180, &gViewSize, 0, 9, 1, SetHudSize, -1, -1, kMenuSliderValue);
+CGameMenuItemZCycle itemOptionsDisplayViewHudRatio("ALIGNEMENT INTERFACE :", 3, 66, 50, 180, 0, SetHudRatio, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
+CGameMenuItemZBool itemOptionsDisplayViewBoolCenterHoriz("CENTRER HORIZON :", 3, 66, 60, 180, gCenterHoriz, SetCenterHoriz, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayViewBoolSlopeTilting("INCLINAISON SUR PENTES :", 3, 66, 70, 180, gSlopeTilting, SetSlopeTilting, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayViewBoolViewBobbing("BALANCEMENT VUE :", 3, 66, 80, 180, gViewVBobbing, SetViewBobbing, NULL, NULL);
+CGameMenuItemZBool itemOptionsDisplayViewBoolViewSwaying("OSCILLATION VUE :", 3, 66, 90, 180, gViewHBobbing, SetViewSwaying, NULL, NULL);
+CGameMenuItemZCycle itemOptionsDisplayViewWeaponSwaying("OSCILLATION ARME :", 3, 66, 100, 180, 0, SetWeaponSwaying, pzWeaponHBobbingStrings, ARRAY_SSIZE(pzWeaponHBobbingStrings), 0);
+CGameMenuItemZCycle itemOptionsDisplayViewWeaponInterpolation("LISSAGE ARMES :", 3, 66, 110, 180, 0, SetWeaponInterpolate, pzWeaponInterpolateStrings, ARRAY_SSIZE(pzWeaponInterpolateStrings), 0);
+CGameMenuItemZBool itemOptionsDisplayViewBoolInterpolation("INTERPOLATION VUE :", 3, 66, 120, 180, gViewInterpolateMethod, SetViewInterpolate, "MODERNE", "D'ORIGINE");
 CGameMenuItemZBool itemOptionsDisplayViewBoolLevelCompleteTime("TEMPS A L'INTERMISSION :", 3, 66, 130, 180, gShowCompleteTime, SetLevelCompleteTime, "AFFICHER", "MASQUER");
 CGameMenuItemZCycle itemOptionsDisplayViewSecretMessageStyle("STYLE DES MESSAGES SECRETS :", 3, 66, 140, 180, 0, SetSecretStyle, pzSecretStyleStrings, ARRAY_SSIZE(pzSecretStyleStrings), 0);
 CGameMenuItemZCycle itemOptionsDisplayViewMirrorMode("MODE MIROIR :", 3, 66, 150, 180, 0, SetMirrorMode, pzMirrorModeStrings, ARRAY_SSIZE(pzMirrorModeStrings), 0);
@@ -1083,8 +1083,8 @@ CGameMenuItemZBool itemOptionsSoundSoundToggle("SON :", 3, 66, 40, 180, false, U
 CGameMenuItemZBool itemOptionsSoundMusicToggle("MUSIQUE :", 3, 66, 50, 180, false, UpdateMusicToggle, NULL, NULL);
 CGameMenuItemZBool itemOptionsSoundMonoStereo("SON STEREO :", 3, 66, 60, 180, false, SetMonoStereo, NULL, NULL);
 CGameMenuItemZBool itemOptionsSoundDoppler("EFFET DOPPLER :", 3, 66, 70, 180, false, SetDoppler, NULL, NULL);
-CGameMenuItemSlider itemOptionsSoundSoundVolume("VOLUME DES EFFETS :", 3, 66, 80, 180, &FXVolume, 0, 255, 17, UpdateSoundVolume, -1, -1, kMenuSliderPercent);
-CGameMenuItemSlider itemOptionsSoundMusicVolume("VOLUME DE LA MUSIQUE :", 3, 66, 90, 180, &MusicVolume, 0, 255, 17, UpdateMusicVolume, -1, -1, kMenuSliderPercent);
+CGameMenuItemSlider itemOptionsSoundSoundVolume("VOLUME SONS :", 3, 66, 80, 180, &FXVolume, 0, 255, 17, UpdateSoundVolume, -1, -1, kMenuSliderPercent);
+CGameMenuItemSlider itemOptionsSoundMusicVolume("VOLUME MUSIQUE :", 3, 66, 90, 180, &MusicVolume, 0, 255, 17, UpdateMusicVolume, -1, -1, kMenuSliderPercent);
 CGameMenuItemZCycle itemOptionsSoundSampleRate("FREQUENCE AUDIO :", 3, 66, 100, 180, 0, UpdateSoundRate, pzSoundRateStrings, ARRAY_SIZE(pzSoundRateStrings), 0);
 CGameMenuItemSlider itemOptionsSoundNumVoices("VOIX :", 3, 66, 110, 180, NumVoices, 16, 255, 16, UpdateNumVoices, -1, -1, kMenuSliderValue);
 CGameMenuItemSlider itemOptionsSoundSpeakerAngle("ANGLE DES HAUT-PARLEURS :", 3, 66, 120, 180, &gSoundEarAng, 15, 90, 5, UpdateSpeakerAngle, -1, -1, kMenuSliderValue);
@@ -1153,7 +1153,7 @@ CGameMenuItemZEdit itemOptionsPlayerName("NOM DU JOUEUR :", 3, 66, 40, 180, szPl
 CGameMenuItemZCycle itemOptionsPlayerSkill("HANDICAP DE SANTE :", 3, 66, 48, 180, 0, UpdatePlayerSkill, pzPlayerSkillStrings, ARRAY_SIZE(pzPlayerSkillStrings), 0);
 CGameMenuItemZCycle itemOptionsPlayerTeamPreference("EQUIPE PREFEREE :", 3, 66, 56, 180, 0, UpdatePlayerTeamPreference, pzPlayerTeamPreferenceStrings, ARRAY_SIZE(pzPlayerTeamPreferenceStrings), 0);
 CGameMenuItemZCycle itemOptionsPlayerColorPreference("COULEUR PREFEREE :", 3, 66, 64, 180, 0, UpdatePlayerColorPreference, pzPlayerColorPreferenceStrings, ARRAY_SIZE(pzPlayerColorPreferenceStrings), 0);
-CGameMenuItemZBool itemOptionsPlayerModel("MODELE DU JOUEUR :", 3, 66, 72, 180, false, UpdatePlayerModel, "SECTAIRE", "CALEB");
+CGameMenuItemZBool itemOptionsPlayerModel("MODELE DU JOUEUR :", 3, 66, 72, 180, false, UpdatePlayerModel, "CULTISTES", "CALEB");
 CGameMenuItemZBool itemOptionsPlayerBoolShowPlayerNames("NOMS DES JOUEURS :", 3, 66, 90, 180, gShowPlayerNames, SetShowPlayerNames, NULL, NULL);
 CGameMenuItemZCycle itemOptionsPlayerShowWeapons("AFFICHER LES ARMES :", 3, 66, 98, 180, 0, SetShowWeapons, pzShowWeaponStrings, ARRAY_SSIZE(pzShowWeaponStrings), 0);
 CGameMenuItemZBool itemOptionsPlayerTeamsScoreStyle("SCORE DES EQUIPES :", 3, 66, 106, 180, true, UpdateTeamsScoreDisplay, "NBLOOD", "D'ORIGINE");
@@ -1776,7 +1776,7 @@ void SetupNetStartMenu(void)
     itemNetMutatorNapalmFalloff.tooltip_pzTextUpper = "Determine si les projectiles de napalm sont";
     itemNetMutatorNapalmFalloff.tooltip_pzTextLower = "affectes par la gravite";
     itemNetMutatorEnemyBehavior.tooltip_pzTextUpper = "Corrige divers bugs d'origine lies aux ennemis";
-    itemNetMutatorBoolEnemyRandomTNT.tooltip_pzTextUpper = "Donne aux sectaires une chance de";
+    itemNetMutatorBoolEnemyRandomTNT.tooltip_pzTextUpper = "Donne aux cultistes une chance de";
     itemNetMutatorBoolEnemyRandomTNT.tooltip_pzTextLower = "lancer des projectiles aleatoires";
     itemNetMutatorWeaponsVer.tooltip_pzTextUpper = "Consultez readme.txt pour la liste complete";
     itemNetMutatorWeaponsVer.tooltip_pzTextLower = "des modifications apportees aux armes";
@@ -2081,7 +2081,7 @@ void SetupOptionsMenu(void)
     itemMutatorNapalmFalloff.tooltip_pzTextUpper = "Determine si les projectiles de napalm sont";
     itemMutatorNapalmFalloff.tooltip_pzTextLower = "affectes par la gravite";
     itemMutatorEnemyBehavior.tooltip_pzTextUpper = "Corrige divers bugs d'origine lies aux ennemis";
-    itemMutatorBoolEnemyRandomTNT.tooltip_pzTextUpper = "Donne aux sectaires une chance de";
+    itemMutatorBoolEnemyRandomTNT.tooltip_pzTextUpper = "Donne aux cultistes une chance de";
     itemMutatorBoolEnemyRandomTNT.tooltip_pzTextLower = "lancer des projectiles aleatoires";
     itemMutatorWeaponsVer.tooltip_pzTextUpper = "Consultez readme.txt pour la liste complete";
     itemMutatorWeaponsVer.tooltip_pzTextLower = "des modifications apportees aux armes";
@@ -2255,7 +2255,7 @@ void SetupOptionsMenu(void)
     itemOptionsDisplayViewWeaponInterpolation.tooltip_pzTextUpper = "";
     itemOptionsDisplayViewWeaponInterpolation.tooltip_pzTextLower = "Interpole les animations d'armes QAV (experimental)";
     itemOptionsDisplayViewWeaponSwaying.tooltip_pzTextUpper = "";
-    itemOptionsDisplayViewWeaponSwaying.tooltip_pzTextLower = "Definit le balancement des armes (v1.0x modifie le comportement des sectaires a la Thompson)";
+    itemOptionsDisplayViewWeaponSwaying.tooltip_pzTextLower = "Definit le balancement des armes (v1.0x modifie le comportement des cultistes a la Thompson)";
     itemOptionsDisplayViewBoolInterpolation.tooltip_pzTextUpper = "";
     itemOptionsDisplayViewBoolInterpolation.tooltip_pzTextLower = "Definit la methode d'interpolation (originale/entiers ou moderne/flottants)";
     itemOptionsDisplayViewSecretMessageStyle.tooltip_pzTextUpper = "";
