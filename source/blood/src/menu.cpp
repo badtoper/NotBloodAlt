@@ -467,10 +467,10 @@ CGameMenuItemTitle itemDifficultyTitle("DIFFICULTE", 1, 160, 20, 2038);
 CGameMenuItemChain itemDifficulty1("ENCORE VIVANT", 1, 0, 75, 320, 1, NULL, -1, SetDifficultyAndStart, 0);
 CGameMenuItemChain itemDifficulty2("BLEU", 1, 0, 95, 320, 1, NULL, -1, SetDifficultyAndStart, 1);
 CGameMenuItemChain itemDifficulty3("A POINT", 1, 0, 115, 320, 1, NULL, -1, SetDifficultyAndStart, 2);
-CGameMenuItemChain itemDifficulty4("BIEN CUIT", 1, 0, 135, 320, 1, 0, -1, SetDifficultyAndStart, 3);
-CGameMenuItemChain itemDifficulty5("EXTRA CROUSTILLANT", 1, 0, 155, 320, 1, SetDifficultyAndStart, 4);
-CGameMenuItemChain itemDifficulty6("< PERSONNALISE >", 1, 0, 55, 320, 1, NULL, -1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
-        
+CGameMenuItemChain itemDifficulty4("BIEN CUIT", 1, 0, 135, 320, 1, NULL, -1, SetDifficultyAndStart, 3);
+CGameMenuItemChain itemDifficulty5("EXTRA CROUSTILLANT", 1, 0, 155, 320, 1, 0, -1, SetDifficultyAndStart, 4);
+CGameMenuItemChain itemDifficulty6("< PERSONNALISE >", 1, 0, 55, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
+
 CGameMenuItemTitle itemCustomDifficultyTitle("PERSONNALISE", 1, 160, 20, 2038);
 CGameMenuItemSlider itemCustomDifficultyStartLevel("NIVEAU :", 3, 66, 35, 180, 0, 0, kMaxLevels-1, 1, NULL, -1, -1, kMenuSliderValue, 1);
 CGameMenuItemZCycle itemCustomDifficultyMonsterSettings("MONSTRES :", 3, 66, 45, 180, 0, SetMonsters, zMonsterStrings, ARRAY_SSIZE(zMonsterStrings), 1);
