@@ -482,8 +482,8 @@ CGameMenuItemZCycle itemCustomDifficultyEnemySpeed("ENEMIES SPEED:", 3, 66, 95, 
 CGameMenuItemZBool itemCustomDifficultyEnemyShuffle("RANDOMIZE ENEMY POSITIONS:", 3, 66, 105, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemCustomDifficultyPitchfork("PITCHFORK START:", 3, 66, 115, 180, false, NULL, NULL, NULL);
 CGameMenuItemZBool itemCustomDifficultyPermaDeath("PERMANENT DEATH:", 3, 66, 125, 180, false, NULL, NULL, NULL);
-static const char *pzDamageMultipliers[] = { "100%", "120%", "135%", "150%", "165%", "180%", "200%", "250%" };
-CGameMenuItemZCycle itemCustomDifficultyDamageMul("ALL DAMAGE:", 3, 66, 125, 180, 0, 0, pzDamageMultipliers, ARRAY_SSIZE(pzDamageMultipliers), 0);
+static const char *pzDamageMultipliers[] = { "50%", "60%", "70%", "80%", "90%", "100%", "110%","120%", "130%", "140%", "150%", "160%", "170%", "180%","190%", "200%", "210%", "220%", "230%", "240%", "250%" };
+CGameMenuItemZCycle itemCustomDifficultyDamageMul("GLOBAL DAMAGE MULTIPLIER:", 3, 66, 125, 180, 0, 0, pzDamageMultipliers, ARRAY_SSIZE(pzDamageMultipliers), 5);
 CGameMenuItemChain itemCustomDifficultyBannedMonsters("SET MONSTERS", 3, 66, 137, 180, 1, &menuBannedMonsters, -1, NULL, 0);
 CGameMenuItemChain itemCustomDifficultyBannedItems("SET ITEMS", 3, 66, 148, 180, 1, &menuBannedItems, -1, NULL, 0);
 CGameMenuItemChain itemCustomDifficultyStart("START GAME", 1, 0, 161, 320, 1, NULL, -1, SetCustomDifficultyAndStart, 0);
@@ -642,7 +642,7 @@ CGameMenuItemZBool itemNetMonsterTchernobogHealth("TCHERNOBOG HEALTH:", 3, 75, 1
 
 ///////////////
 CGameMenuItemZBool itemNetMutatorBoolQuadDamagePowerup("REPLACE AKIMBO WITH 4X DAMAGE:", 3, 66, 32, 180, false, NULL, NULL, NULL);
-CGameMenuItemZBool itemNetMutatorBoolBeastVision("REPLACE BEAEST VISION:", 3, 66, 32, 180, false, NULL, "X-RAY", "ORIGINAL");
+CGameMenuItemZBool itemNetMutatorBoolBeastVision("REPLACE BEAST VISION:", 3, 66, 32, 180, false, NULL, "X-RAY", "ORIGINAL");
 CGameMenuItemZCycle itemNetMutatorDamageInvul("INVULNERABILITY DURATION:", 3, 66, 42, 180, 0, NULL, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
 CGameMenuItemZCycle itemNetMutatorProjectileBehavior("PROJECTILES BEHAVIOR:", 3, 66, 52, 180, 0, NULL, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
 CGameMenuItemZBool itemNetMutatorNapalmFalloff("NAPALM GRAVITY FALLOFF:", 3, 66, 62, 180, false, NULL, NULL, NULL);
@@ -818,7 +818,7 @@ void SetVanillaMode(CGameMenuItemZCycle *pItem);
 
 ///////////////
 CGameMenuItemZBool itemMutatorBoolQuadDamagePowerup("REPLACE AKIMBO WITH 4X DAMAGE:", 3, 66, 32, 180, false, SetQuadDamagePowerup, NULL, NULL);
-CGameMenuItemZCycle itemMutatorCycleBeastVisionReplacement("REPLACE BEAEST VISION:", 3, 66, 32, 180, 0, SetBeastVisionReplacement, pzBeastVisionReplacementStrings, ARRAY_SSIZE(pzBeastVisionReplacementStrings), 0);
+CGameMenuItemZCycle itemMutatorCycleBeastVisionReplacement("REPLACE BEAST VISION:", 3, 66, 32, 180, 0, SetBeastVisionReplacement, pzBeastVisionReplacementStrings, ARRAY_SSIZE(pzBeastVisionReplacementStrings), 0);
 CGameMenuItemZCycle itemMutatorDamageInvul("INVULNERABILITY DURATION:", 3, 66, 42, 180, 0, SetDamageInvul, pzDamageInvulBehaviorStrings, ARRAY_SSIZE(pzDamageInvulBehaviorStrings), 0);
 CGameMenuItemZCycle itemMutatorProjectileBehavior("PROJECTILES BEHAVIOR:", 3, 66, 52, 180, 0, SetProjectileBehavior, pzProjectileBehaviorStrings, ARRAY_SSIZE(pzProjectileBehaviorStrings), 0);
 CGameMenuItemZBool itemMutatorNapalmFalloff("NAPALM GRAVITY FALLOFF:", 3, 66, 62, 180, false, SetNapalmFalloff, NULL, NULL);
@@ -3509,7 +3509,7 @@ void SetCustomDifficultyAndStart(CGameMenuItemChain *pItem)
     gGameOptions.bEnemyShuffle = !!itemCustomDifficultyEnemyShuffle.at20;
     gGameOptions.bPitchforkOnly = !!itemCustomDifficultyPitchfork.at20;
     gGameOptions.bPermaDeath = !!itemCustomDifficultyPermaDeath.at20;
-    gGameOptions.nDamageMul = ClipRange(itemCustomDifficultyDamageMul.m_nFocus, 0, 7);
+    gGameOptions.nDamageMul = ClipRange(itemCustomDifficultyDamageMul.m_nFocus, 0, 20) - 5;
     gGameOptions.uSpriteBannedFlags = SetBannedSprites(1);
     gGameOptions.nLevel = 0;
     if (!gVanilla) // don't reset gameflags for vanilla mode
