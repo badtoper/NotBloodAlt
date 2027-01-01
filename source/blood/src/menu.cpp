@@ -285,11 +285,11 @@ const char *pzMirrorModeStrings[] = {
 
 const char *zDiffStrings[] =
 {
-    "TOUJOURS DEBOUT",
-    "UN PEU TENDRE",
+    "ENCORE VIVANT",
+    "BLEU",
     "A POINT",
     "BIEN CUIT",
-    "BIEN GRILLE",
+    "EXTRA CROUSTILLANT",
 };
 
 const char *pzBeastVisionReplacementStrings[] = {
@@ -464,13 +464,13 @@ CGameMenuItemTitle itemUserMapTitle("CARTE PERSONNALISEE", 1, 160, 20, 2038);
 CGameMenuFileSelect itemUserMapList("", 3, 0, 0, 0, "./", "*.map", gGameOptions.szUserMap, ShowDifficulties, 0);
 
 CGameMenuItemTitle itemDifficultyTitle("DIFFICULTE", 1, 160, 20, 2038);
-CGameMenuItemChain itemDifficulty1("TOUJOURS DEBOUT", 1, 0, 55, 320, 1, NULL, -1, SetDifficultyAndStart, 0);
-CGameMenuItemChain itemDifficulty2("UN PEU TENDRE", 1, 0, 75, 320, 1, NULL, -1, SetDifficultyAndStart, 1);
-CGameMenuItemChain itemDifficulty3("A POINT", 1, 0, 95, 320, 1, NULL, -1, SetDifficultyAndStart, 2);
-CGameMenuItemChain itemDifficulty4("BIEN CUIT", 1, 0, 115, 320, 1, NULL, -1, SetDifficultyAndStart, 3);
-CGameMenuItemChain itemDifficulty5("BIEN GRILLE", 1, 0, 135, 320, 1, 0, -1, SetDifficultyAndStart, 4);
-CGameMenuItemChain itemDifficulty6("< PERSONNALISE >", 1, 0, 155, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
-
+CGameMenuItemChain itemDifficulty1("< PERSONNALISE >", 1, 0, 155, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
+CGameMenuItemChain itemDifficulty2("ENCORE VIVANT", 1, 0, 55, 320, 1, NULL, -1, SetDifficultyAndStart, 0);
+CGameMenuItemChain itemDifficulty3("BLEU", 1, 0, 75, 320, 1, NULL, -1, SetDifficultyAndStart, 1);
+CGameMenuItemChain itemDifficulty4("A POINT", 1, 0, 95, 320, 1, NULL, -1, SetDifficultyAndStart, 2);
+CGameMenuItemChain itemDifficulty5("BIEN CUIT", 1, 0, 115, 320, 1, NULL, -1, SetDifficultyAndStart, 3);
+CGameMenuItemChain itemDifficulty6("EXTRA CROUSTILLANT", 1, 0, 135, 320, 1, 0, -1, SetDifficultyAndStart, 4);
+        
 CGameMenuItemTitle itemCustomDifficultyTitle("PERSONNALISE", 1, 160, 20, 2038);
 CGameMenuItemSlider itemCustomDifficultyStartLevel("NIVEAU :", 3, 66, 35, 180, 0, 0, kMaxLevels-1, 1, NULL, -1, -1, kMenuSliderValue, 1);
 CGameMenuItemZCycle itemCustomDifficultyMonsterSettings("MONSTRES :", 3, 66, 45, 180, 0, SetMonsters, zMonsterStrings, ARRAY_SSIZE(zMonsterStrings), 1);
@@ -1410,9 +1410,9 @@ void SetupMessagesMenu(void)
 void SetupDifficultyMenu(void)
 {
     menuDifficulty.Add(&itemDifficultyTitle, false);
-    menuDifficulty.Add(&itemDifficulty1, false);
+    menuDifficulty.Add(&itemDifficulty1, true);
     menuDifficulty.Add(&itemDifficulty2, false);
-    menuDifficulty.Add(&itemDifficulty3, true);
+    menuDifficulty.Add(&itemDifficulty3, false);
     menuDifficulty.Add(&itemDifficulty4, false);
     menuDifficulty.Add(&itemDifficulty5, false);
     menuDifficulty.Add(&itemDifficulty6, false);
@@ -3414,7 +3414,7 @@ short gQuickLoadSlot = kLoadSaveSlotQuick;
 
 void ShowDifficulties()
 {
-    gGameMenuMgr.Push(&menuDifficulty, 3);
+    gGameMenuMgr.Push(&menuDifficulty, 1);
 }
 
 void SetMonsters(CGameMenuItemZCycle *pItem)
