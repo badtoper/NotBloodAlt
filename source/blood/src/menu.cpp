@@ -550,7 +550,7 @@ CGameMenuItemZEditBitmap itemSaveGameAutosaveStart(NULL, 3, 20, 176, 320, strRes
 CGameMenuItemZEditBitmap itemSaveGameAutosaveKey(NULL, 3, 20, 186, 320, strRestoreGameStrings[kLoadSaveSlotKey], 16, 1, SaveGame, kLoadSaveSlotKey);
 CGameMenuItemBitmapLS itemSaveGamePic(NULL, 3, 0, 0, 2050);
 
-CGameMenuItemTitle itemLoadTitle("Charger une partie", 1, 160, 20, 2038);
+CGameMenuItemTitle itemLoadTitle("Charger partie", 1, 160, 20, 2038);
 CGameMenuItemZEditBitmap itemLoadGame0(NULL, 3, 20, 60, 320, strRestoreGameStrings[kLoadSaveSlot0], 16, 1, LoadGame, kLoadSaveSlot0);
 CGameMenuItemZEditBitmap itemLoadGame1(NULL, 3, 20, 70, 320, strRestoreGameStrings[kLoadSaveSlot1], 16, 1, LoadGame, kLoadSaveSlot1);
 CGameMenuItemZEditBitmap itemLoadGame2(NULL, 3, 20, 80, 320, strRestoreGameStrings[kLoadSaveSlot2], 16, 1, LoadGame, kLoadSaveSlot2);
@@ -599,7 +599,7 @@ CGameMenuItemChain itemNetStart9("REGLER LES MODIFICATEURS", 3, 0, 155, 320, 1, 
 CGameMenuItemChain itemNetStart10("CARTE PERSONNALISEE", 3, 0, 164, 320, 1, &menuMultiUserMaps, 0, NULL, 0);
 CGameMenuItemChain itemNetStart11(zNetStartGame, 1, 0, 175, 320, 1, 0, -1, StartNetGame, 0);
 
-CGameMenuItemTitle itemNetGameTitle("REGLAGES DE LA PARTIE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemNetGameTitle("REGLAGES PARTIE", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemNetGameMode("PARTIE :", 3, 66, 35, 180, 0, SetNetGameMode, zNetGameTypes, ARRAY_SSIZE(zNetGameTypes), 0);
 CGameMenuItemSlider itemNetGameSliderScoreLimit("LIMITE DE SCORE :", 3, 66, 44, 180, 0, 0, 255, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemSlider itemNetGameSliderLivesLimit("VIES :", 3, 66, 44, 180, 0, 0, 255, 1, NULL, -1, -1, kMenuSliderValue);
@@ -715,7 +715,7 @@ CGameMenuItemTitle itemOptionsTitle("OPTIONS", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsChainGame("REGLAGES DU JEU", 1, 0, 50, 320, 1, &menuOptionsGame, -1, NULL, 0);
 CGameMenuItemChain itemOptionsChainDisplay("REGLAGES DE L'AFFICHAGE", 1, 0, 70, 320, 1, &menuOptionsDisplay, -1, NULL, 0);
 CGameMenuItemChain itemOptionsChainSound("REGLAGES DU SON", 1, 0, 90, 320, 1, &menuOptionsSound, -1, SetupOptionsSound, 0);
-CGameMenuItemChain itemOptionsChainPlayer("REGLAGES DU JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
+CGameMenuItemChain itemOptionsChainPlayer("REGLAGES JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
 CGameMenuItemChain itemOptionsChainControl("REGLAGES DES COMMANDES", 1, 0, 130, 320, 1, &menuOptionsControl, -1, SetupPollJoystick, 0);
 CGameMenuItemChain itemOptionsChainMutators("MODIFICATEURS", 1, 0, 150, 320, 1, &menuOptionsGameMutators, -1, NULL, 0);
 
@@ -838,7 +838,7 @@ CGameMenuItemZCycle itemMutatorRandomizerMode("MODE ALEATOIRE :", 3, 66, 152, 18
 CGameMenuItemZEdit itemMutatorRandomizerSeed("GERME ALEATOIRE :", 3, 66, 162, 180, szRandomizerSeedMenu, sizeof(szRandomizerSeedMenu), 0, SetRandomizerSeed, 0);
 ///////////////////
 
-CGameMenuItemTitle itemOptionsGameTitle("REGLAGES DU JEU", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsGameTitle("JEU", 1, 160, 20, 2038);
 CGameMenuItemZCycle itemOptionsGameCycleAutoAim("VISEE AUTOMATIQUE :", 3, 66, 60, 180, 0, SetAutoAim, pzAutoAimStrings, ARRAY_SSIZE(pzAutoAimStrings), 0);
 CGameMenuItemSlider itemOptionsGameSliderAutoAimRange("PORTEE VISEE AUTO :", 3, 66, 70, 180, &gAutoAimRange, 0, 9, 1, SetAutoAimRange, -1, -1, kMenuSliderPercent, 1, 2);
 CGameMenuItemZBool itemOptionsGameBoolAutoRun("COURSE AUTOMATIQUE :", 3, 66, 80, 180, 0, SetAutoRun, NULL, NULL);
@@ -849,7 +849,7 @@ CGameMenuItemZBool itemOptionsGameLockSaving("SAUVEGARDE MANUELLE :", 3, 66, 130
 CGameMenuItemZBool itemOptionsGameRestoreLastSave("REPRISE APRES MORT :", 3, 66, 140, 180, 0, SetRestoreLastSave, NULL, NULL);
 CGameMenuItemZCycle itemOptionsGameBoolVanillaMode("MODE ORIGINAL :", 3, 66, 150, 180, 0, SetVanillaMode, pzVanillaModeStrings, ARRAY_SSIZE(pzVanillaModeStrings), 0);
 
-CGameMenuItemTitle itemOptionsDisplayTitle("REGLAGES AFFICHAGE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsDisplayTitle("AFFICHAGE", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsDisplayColor("CORRECTION DES COULEURS", 3, 66, 40, 180, 0, &menuOptionsDisplayColor, -1, NULL, 0);
 CGameMenuItemChain itemOptionsDisplayMode("MODE VIDEO", 3, 66, 50, 180, 0, &menuOptionsDisplayMode, -1, SetupVideoModeMenu, 0);
 CGameMenuItemChain itemOptionsDisplayView("REGLAGES VUE", 3, 66, 60, 180, 0, &menuOptionsDisplayView, -1, NULL, 0);
@@ -865,7 +865,7 @@ CGameMenuItemZBool itemOptionsDisplayBoolWidescreen("ECRAN LARGE :", 3, 66, 160,
 CGameMenuItemZCycle itemOptionsDisplayWeaponSelect("SELECTEUR D'ARMES :", 3, 66, 170, 180, 0, SetWeaponSelectMode, pzWeaponSelectStrings, ARRAY_SSIZE(pzWeaponSelectStrings), 0);
 CGameMenuItemSlider itemOptionsDisplayFOV("CHAMP DE VISION :", 3, 66, 180, 180, &gFov, 75, 140, 1, SetFOV, -1, -1, kMenuSliderValue);
 
-CGameMenuItemTitle itemOptionsPowerupTitle("AFFICHAGE DES BONUS", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsPowerupTitle("AFFICHAGE BONUS", 1, 160, 20, 2038);
 CGameMenuItemZBool itemOptionsDisplayPowerupDuration("DUREE BONUS :", 1, 18, 50, 280, 0, SetPowerupDuration, NULL, NULL);
 CGameMenuItemZCycle itemOptionsDisplayPowerupPosition("POSITION BONUS :", 1, 18, 70, 280, 0, SetPowerupPosition, pzHudRatioStrings, ARRAY_SSIZE(pzHudRatioStrings), 0);
 CGameMenuItemZBool itemOptionsDisplayBoolPowerupStyle("STYLE BONUS :", 1, 18, 90, 280, gPowerupStyle, SetPowerupStyle, "NOTBLOOD", "NBLOOD");
@@ -1075,7 +1075,7 @@ static char sf2bankfile[BMAX_PATH];
 
 CGameMenu menuOptionsSoundSF2;
 
-CGameMenuItemTitle itemOptionsSoundSF2Title("CHOISIR LA BANQUE SF2", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsSoundSF2Title("CHOISIR BANQUE SF2", 1, 160, 20, 2038);
 CGameMenuFileSelect itemOptionsSoundSF2FS("", 3, 0, 0, 0, "./", "*.sf2", sf2bankfile);
 
 CGameMenuItemTitle itemOptionsSoundTitle("REGLAGES DU SON", 1, 160, 20, 2038);
@@ -1148,7 +1148,7 @@ const char *pzShowWeaponStrings[] = {
     "VOXEL"
 };
 
-CGameMenuItemTitle itemOptionsPlayerTitle("REGLAGES DU JOUEUR", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsPlayerTitle("REGLAGES JOUEUR", 1, 160, 20, 2038);
 CGameMenuItemZEdit itemOptionsPlayerName("NOM DU JOUEUR :", 3, 66, 40, 180, szPlayerName, MAXPLAYERNAME, 0, UpdatePlayerName, 0);
 CGameMenuItemZCycle itemOptionsPlayerSkill("HANDICAP DE SANTE :", 3, 66, 48, 180, 0, UpdatePlayerSkill, pzPlayerSkillStrings, ARRAY_SIZE(pzPlayerSkillStrings), 0);
 CGameMenuItemZCycle itemOptionsPlayerTeamPreference("EQUIPE PREFEREE :", 3, 66, 56, 180, 0, UpdatePlayerTeamPreference, pzPlayerTeamPreferenceStrings, ARRAY_SIZE(pzPlayerTeamPreferenceStrings), 0);
@@ -1228,7 +1228,7 @@ const char *zRadialMenuAxes[] =
     "Regarder haut / bas",
 };
 
-CGameMenuItemTitle itemOptionsControlTitle("REGLAGES DES COMMANDES", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlTitle("REGLAGES COMMANDES", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsControlKeyboard("REGLAGES DU CLAVIER", 1, 0, 50, 320, 1, &menuOptionsControlKeyboard, -1, NULL, 0);
 CGameMenuItemChain itemOptionsControlMouse("REGLAGES DE LA SOURIS", 1, 0, 70, 320, 1, &menuOptionsControlMouse, -1, SetupMouseMenu, 0);
 CGameMenuItemChain itemOptionsControlRadial("REGLAGES DU MENU RADIAL", 1, 0, 90, 320, 1, &menuOptionsControlRadial, -1, NULL, 0);
@@ -1236,7 +1236,7 @@ CGameMenuItemChain itemOptionsControlJoystickButtons("BOUTONS MANETTE", 1, 0, 13
 CGameMenuItemChain itemOptionsControlJoystickAxes("AXES MANETTE", 1, 0, 150, 320, 1, &menuOptionsControlJoystickListAxes, -1, SetupJoystickAxesMenu, 0);
 CGameMenuItemChain itemOptionsControlJoystickMisc("REGLAGES MANETTE", 1, 0, 170, 320, 1, &menuOptionsControlJoystickMisc, -1, NULL, 0);
 
-CGameMenuItemTitle itemOptionsControlKeyboardTitle("REGLAGES DU CLAVIER", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlKeyboardTitle("REGLAGES CLAVIER", 1, 160, 20, 2038);
 CGameMenuItemSlider itemOptionsControlKeyboardSliderTurnSpeed("Rotation clavier :", 1, 18, 50, 280, &gTurnSpeed, 64, 128, 4, SetTurnSpeed, -1, -1);
 CGameMenuItemZCycle itemOptionsControlKeyboardCycleTurnAcceleration("Accel. rotation clavier :", 1, 18, 70, 280, 0, SetTurnAcceleration, pzTurnAccelerationStrings, ARRAY_SIZE(pzTurnAccelerationStrings), 0);
 CGameMenuItemZBool itemOptionsControlKeyboardBoolCrouchToggle("S'accroupir (bascule) :", 1, 18, 90, 280, gCrouchToggle, SetCrouchToggle, NULL, NULL);
@@ -1245,7 +1245,7 @@ CGameMenuItemChain itemOptionsControlKeyboardList("Configurer les touches...", 1
 CGameMenuItemChain itemOptionsControlKeyboardReset("Touches par defaut...", 1, 0, 155, 320, 1, &menuKeys, -1, ResetKeys, 0);
 CGameMenuItemChain itemOptionsControlKeyboardResetClassic("Touches classiques...", 1, 0, 175, 320, 1, &menuKeys, -1, ResetKeysClassic, 0);
 
-CGameMenuItemTitle itemKeysTitle("CONFIGURATION DES TOUCHES", 1, 160, 20, 2038);
+CGameMenuItemTitle itemKeysTitle("CONFIGURATION TOUCHES", 1, 160, 20, 2038);
 CGameMenuItemKeyList itemKeyList("", 3, 56, 40, 200, 16, NUMGAMEFUNCTIONS, 0);
 
 void SetMouseAimMode(CGameMenuItemZBool *pItem);
@@ -1259,7 +1259,7 @@ void SetJoyButton(CGameMenuItemZCycle *pItem);
 
 void SetupMouseButtonMenu(CGameMenuItemChain *pItem);
 
-CGameMenuItemTitle itemOptionsControlMouseTitle("REGLAGES DE LA SOURIS", 1, 160, 20, 2038);
+CGameMenuItemTitle itemOptionsControlMouseTitle("REGLAGES SOURIS", 1, 160, 20, 2038);
 CGameMenuItemChain itemOptionsControlMouseButton("AFFECTATION DES BOUTONS", 3, 66, 60, 180, 0, &menuOptionsControlMouseButtonAssignment, 0, SetupMouseButtonMenu, 0);
 CGameMenuItemSliderFloat itemOptionsControlMouseSensitivity("SENSIBILITE :", 3, 66, 70, 180, &CONTROL_MouseSensitivity, 0.f, 100.f, 1.f, SetMouseSensitivity, -1, -1, kMenuSliderValue);
 CGameMenuItemZBool itemOptionsControlMouseAimFlipped("INVERSER LA VISEE :", 3, 66, 80, 180, false, SetMouseAimFlipped, NULL, NULL);
@@ -1299,12 +1299,12 @@ CGameMenuItemChain itemNetworkHost("HEBERGER UNE PARTIE", 1, 0, 70, 320, 1, &men
 CGameMenuItemChain itemNetworkJoin("REJOINDRE UNE PARTIE", 1, 0, 90, 320, 1, &menuNetworkJoin, -1, SetupNetworkJoinMenu, 0);
 CGameMenuItemChain itemNetworkPlayer("REGLAGES DU JOUEUR", 1, 0, 110, 320, 1, &menuOptionsPlayer, -1, NULL, 0);
 
-CGameMenuItemTitle itemNetworkHostTitle("HEBERGER UNE PARTIE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemNetworkHostTitle("HEBERGER PARTIE", 1, 160, 20, 2038);
 CGameMenuItemSlider itemNetworkHostPlayerNum("NUMERO DU JOUEUR :", 3, 66, 70, 180, 1, 2, kMaxPlayers, 1, NULL, -1, -1, kMenuSliderValue);
 CGameMenuItemZEdit itemNetworkHostPort("PORT RESEAU :", 3, 66, 80, 180, zNetPortBuffer, 6, 0, NULL, 0);
 CGameMenuItemChain itemNetworkHostHost("HEBERGER UNE PARTIE", 3, 66, 100, 180, 1, NULL, -1, NetworkHostGame, 0);
 
-CGameMenuItemTitle itemNetworkJoinTitle("REJOINDRE UNE PARTIE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemNetworkJoinTitle("REJOINDRE PARTIE", 1, 160, 20, 2038);
 CGameMenuItemZEdit itemNetworkJoinAddress("ADRESSE RESEAU :", 3, 66, 70, 180, zNetAddressBuffer, 48, 0, NULL, 0);
 CGameMenuItemZEdit itemNetworkJoinPort("PORT RESEAU :", 3, 66, 80, 180, zNetPortBuffer, 6, 0, NULL, 0);
 CGameMenuItemChain itemNetworkJoinJoin("REJOINDRE UNE PARTIE", 3, 66, 100, 180, 1, NULL, -1, NetworkJoinGame, 0);
@@ -1361,13 +1361,13 @@ const char *zJoystickAnalogue[] =
     "Regarder haut / bas",
 };
 
-CGameMenuItemTitle itemJoyButtonsTitle("REGLAGES DE LA MANETTE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemJoyButtonsTitle("REGLAGES MANETTE", 1, 160, 20, 2038);
 CGameMenuItemZCycle *pItemOptionsControlJoyButton[MAXJOYSTICKBUTTONPAGES][JOYSTICKITEMSPERPAGE];
 CGameMenuItemChain *pItemOptionsControlJoyButtonNextPage[MAXJOYSTICKBUTTONPAGES];
 
 char MenuJoyAxisNames[MAXJOYAXES][64] = {""};
 
-CGameMenuItemTitle itemJoyAxesTitle("AXES DE LA MANETTE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemJoyAxesTitle("AXES MANETTE", 1, 160, 20, 2038);
 CGameMenuItemChain *pItemOptionsControlJoystickAxis[MAXJOYAXES]; // dynamic list for each axis
 
 CGameMenuItemTitle *pItemOptionsControlJoystickAxisName[MAXJOYAXES];
