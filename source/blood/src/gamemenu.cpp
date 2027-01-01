@@ -48,8 +48,13 @@ CMenuTextMgr::CMenuTextMgr()
     at0 = -1;
 }
 
+static CGameMenuItem *gpHoverItem = NULL; // ligne sous la souris
+static bool gbDrawHover = false;
+
 void CMenuTextMgr::DrawText(const char *pString, int nFont, int x, int y, int nShade, int nPalette, bool shadow )
 {
+    if (gbDrawHover && nShade == 32)
+    nShade = 12; // plus petit = plus clair
     viewDrawText(nFont, pString, x, y, nShade, nPalette, 0, shadow);
 }
 
@@ -385,6 +390,8 @@ void CGameMenu::InitializeItems(CGameMenuEvent &event)
 
 void CGameMenu::Draw(void)
 {
+    CGameMenuItem *pHovered = gpHoverItem;
+    gpHoverItem = NULL;
     char bFocused = 0; // don't draw multiple tooltips when more than two items are focused
     for (int i = 0; i < m_nItems; i++)
     {
@@ -394,7 +401,9 @@ void CGameMenu::Draw(void)
         pItemList[i]->bEnable = pItemList[i]->bEnable && !(gNetPlayers > 1 && pItemList[i]->bDisableForNet) && !(gGameOptions.bPermaDeath && pItemList[i]->bDisableForPermaDeath); // turn off any menu items that should not be accessible during multiplayer/permadeath
         if (i == m_nFocus || (i != m_nFocus && !pItemList[i]->bNoDraw))
         {
+            gbDrawHover = (i != m_nFocus) && (pItemList[i] == pHovered);
             pItemList[i]->Draw();
+            gbDrawHover = false;
             if (!bFocused && (i == m_nFocus) && (pItemList[i]->tooltip_pzTextUpper != NULL))
             {
                 const bool twoLines = pItemList[i]->tooltip_pzTextLower != NULL;
@@ -758,16 +767,10 @@ CGameMenuItemZBool::CGameMenuItemZBool(const char *a1, int a2, int a3, int a4, i
 
 void CGameMenuItemZBool::Draw(void)
 {
-        int shade = bEnable ? 32 : 48;
+    int shade = bEnable ? 32 : 48;
     int pal = bEnable ? 0 : 5;
     if (pMenu->IsFocusItem(this))
-        shade = 32-((int)totalclock&63);   // sélection normale
-    else if (MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(
-                &gGameMenuMgr.m_mousepos,
-                m_nX<<16, m_nY<<16,
-                m_nWidth<<16, height<<16
-            )))
-        shade = 16;                       // survol léger
+        shade = 32-((int)totalclock&63);
     if (m_pzText)
         gMenuTextMgr.DrawText(m_pzText, m_nFont, m_nX, m_nY, shade, pal, false);
     const char *value = at20 ? at21 : at25;
@@ -780,10 +783,7 @@ void CGameMenuItemZBool::Draw(void)
     int mh = height<<16;
     if (bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, mx, my, mw, mh)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, mx, my, mw, mh)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && g_mouseClickState == MOUSE_RELEASED && !gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousedownpos, mx, my, mw, mh))
         {
@@ -875,10 +875,7 @@ void CGameMenuItemChain::Draw(void)
     }
     if (bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, x<<16, y<<16, width<<16, height<<16)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, x<<16, y<<16, width<<16, height<<16)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && g_mouseClickState == MOUSE_RELEASED && !gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousedownpos, x<<16, y<<16, width<<16, height<<16))
         {
@@ -1445,23 +1442,13 @@ void CGameMenuItemSlider::Draw(void)
     int height;
     nValue = pValue ? *pValue : nValue;
     gMenuTextMgr.GetFontInfo(m_nFont, NULL, NULL, &height);
-
     int shade = bEnable ? 32 : 48;
     int shade2 = bEnable ? 0 : 16;
     int pal = bEnable ? 0 : 5;
-
     if (pMenu->IsFocusItem(this))
-        shade = 32-((int)totalclock&63);           // sélection normale
-    else if (MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(
-                &gGameMenuMgr.m_mousepos,
-                m_nX<<16, m_nY<<16,
-                m_nWidth<<16, height<<16
-            )))
-        shade = 16;                                 // survol léger
-
+        shade = 32-((int)totalclock&63);
     if (m_pzText)
         gMenuTextMgr.DrawText(m_pzText, m_nFont, m_nX, m_nY, shade, pal, false);
-
     int sliderX = m_nX+m_nWidth-1-tilesiz[nSliderTile].x/2;
     rotatesprite(sliderX<<16, (m_nY+height/2)<<16, 65536, 0, nSliderTile, shade2, pal, 10, 0, 0, xdim-1, ydim-1);
     int nRange = nRangeHigh - nRangeLow;
@@ -1507,10 +1494,7 @@ void CGameMenuItemSlider::Draw(void)
 
     if (bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, mx, my, mw, mh)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, mx, my, mw, mh)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && (g_mouseClickState == MOUSE_PRESSED || g_mouseClickState == MOUSE_HELD))
         {
@@ -1687,17 +1671,11 @@ void CGameMenuItemSliderFloat::Draw(void)
 
     fValue = pValue ? *pValue : fValue;
     gMenuTextMgr.GetFontInfo(m_nFont, NULL, NULL, &height);
-        int shade = bEnable ? 32 : 48;
+    int shade = bEnable ? 32 : 48;
     int shade2 = bEnable ? 0 : 16;
     int pal = bEnable ? 0 : 5;
     if (pMenu->IsFocusItem(this))
-        shade = 32-((int)totalclock&63);   // sélection normale
-    else if (MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(
-                &gGameMenuMgr.m_mousepos,
-                m_nX<<16, m_nY<<16,
-                m_nWidth<<16, height<<16
-            )))
-        shade = shade2 = 16;               // survol léger
+        shade = 32-((int)totalclock&63);
     if (m_pzText)
         gMenuTextMgr.DrawText(m_pzText, m_nFont, m_nX, m_nY, shade, pal, false);
     int sliderX = m_nX+m_nWidth-1-tilesiz[nSliderTile].x/2;
@@ -1742,10 +1720,7 @@ void CGameMenuItemSliderFloat::Draw(void)
 
     if (bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, mx, my, mw, mh)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, mx, my, mw, mh)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && (g_mouseClickState == MOUSE_PRESSED || g_mouseClickState == MOUSE_HELD))
         {
@@ -1917,10 +1892,7 @@ void CGameMenuItemZEdit::Draw(void)
 
     if (bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, mx, my, mw, mh)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, mx, my, mw, mh)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && g_mouseClickState == MOUSE_RELEASED && !gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousedownpos, mx, my, mw, mh))
         {
@@ -2140,10 +2112,7 @@ void CGameMenuItemZEditBitmap::Draw(void)
 
     if (!gGameMenuMgr.m_bScanning && bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, mx, my, mw, mh)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, mx, my, mw, mh)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && g_mouseClickState == MOUSE_RELEASED && !gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousedownpos, mx, my, mw, mh))
         {
@@ -2659,10 +2628,7 @@ void CGameMenuItemZCycle::Draw(void)
     gMenuTextMgr.DrawText(pzText, m_nFont, m_nX + m_nWidth - 1 - width, y, shade, pal, false);
     if (bEnable && MOUSEACTIVECONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousepos, x<<16, y<<16, m_nWidth<<16, height<<16)))
     {
-        if (MOUSEWATCHPOINTCONDITIONAL(!gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_prevmousepos, x<<16, y<<16, m_nWidth<<16, height<<16)))
-        {
-            pMenu->SetFocusItem(this);
-        }
+        gpHoverItem = this;
 
         if (!gGameMenuMgr.m_mousecaught && g_mouseClickState == MOUSE_RELEASED && !gGameMenuMgr.MouseOutsideBounds(&gGameMenuMgr.m_mousedownpos, x<<16, y<<16, m_nWidth<<16, height<<16))
         {
