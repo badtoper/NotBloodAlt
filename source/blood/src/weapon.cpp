@@ -296,7 +296,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
     pQAV->x = x;
     pQAV->y = y;
     if (pPlayer->curWeapon == kWeaponPitchfork && pPlayer->weaponState >= 3 && !VanillaMode())
-        pQAV->y += pPlayer->throwPower * 58; // la fourche descend avec la charge
+        pQAV->y += pPlayer->throwPower * 60; // la fourche descend avec la charge
     int flags = 2 | kQavOrientationQ16 | RS_LERP;
     if ((gWeaponInterpolate <= 1) || (pPlayer->curWeapon == kWeaponSprayCan && pPlayer->weaponState == 4)) // if interpolate weapon animation is off or problematic lerp state, remove interpolation flag
     {
@@ -319,6 +319,20 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
         }
     }
     // charge des explosifs : le bras droit descend en diagonale au rythme de la force
+    static bool bDumped = false; // releve temporaire
+    if (!bDumped && pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6)
+    {
+        bDumped = true;
+        LOG_F(INFO, "QAVTNT frames=%d tpf=%d", pQAV->nFrames, pQAV->ticksPerFrame);
+        for (int f = 0; f < min(pQAV->nFrames, 40); f++)
+            for (int i = 0; i < 8; i++)
+            {
+                const TILE_FRAME *p = &pQAV->frames[f].tiles[i];
+                if (p->picnum > 0)
+                    LOG_F(INFO, "QAVTNT f=%d i=%d pic=%d x=%d y=%d w=%d h=%d xo=%d yo=%d st=%d", f, i, p->picnum, p->x, p->y,
+                          tilesiz[p->picnum].x, tilesiz[p->picnum].y, picanm[p->picnum].xofs, picanm[p->picnum].yofs, (int)p->stat);
+            }
+    }
     TILE_FRAME tBackup[8];
     FRAMEINFO *pMoved = NULL;
     const bool bTNT = (pPlayer->curWeapon == kWeaponTNT) && (pPlayer->weaponState == 6);
