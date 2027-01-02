@@ -293,7 +293,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
     pQAV->x = x;
     pQAV->y = y;
     if (pPlayer->curWeapon == kWeaponPitchfork && pPlayer->weaponState >= 3 && !VanillaMode())
-        pQAV->y += pPlayer->throwPower * 64; // la fourche descend avec la charge
+        pQAV->y += pPlayer->throwPower * 62; // la fourche descend avec la charge
     int nArmShift = 0;
     if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
     {
@@ -340,8 +340,8 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
 FRAMEINFO *pMoved = NULL;
 if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
 {
-    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 155); /// ori 240
-    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 155, 65536);
+    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 130); /// ori 240
+    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 130, 65536);
     pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
     memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
     for (int i = 0; i < 8; i++)
@@ -355,8 +355,8 @@ if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMod
             pTile->y -= nArmShift; // bras gauche : mouvement d'origine
             continue;
         }
-        pTile->x += mulscale16(nProgress, 80); // vers la droite
-        pTile->y += mulscale16(nProgress, 64); // vers le bas
+        pTile->x += mulscale16(nProgress, 100); // vers la droite
+        pTile->y += mulscale16(nProgress, 65); // vers le bas
     }
 }
 pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
@@ -1174,7 +1174,7 @@ void FirePitchfork(int nTrigger, PLAYER *pPlayer)
             r1 = r2 = 0; // remove random x/y rotation offset
             if (pPlayer->weaponState >= 3) // if held and let go alt fire, use player throwpower as damage multiplier
             {
-                int divPower = (pPlayer->throwPower * 3) >> 16; /// 3 paliers au lieu de 4 // divide power into 4
+                int divPower = (pPlayer->throwPower >> 8) >> 6; // divide power into 4
                 n += divPower;
                 if (divPower > 1) // if above half way point, play sfx
                     sfxPlay3DSound(pPlayer->pSprite, 455, 1, 0);
@@ -2211,7 +2211,7 @@ char processTNT(PLAYER *pPlayer)
         return 1;
     case 6:
     {
-        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,155), 65536);
+        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,130), 65536);
         if (!pPlayer->input.buttonFlags.shoot)
         {
             if (!pPlayer->fuseTime)
@@ -2262,7 +2262,7 @@ void processPitchfork(PLAYER *pPlayer)
 {
     if (pPlayer->weaponState < 3)
         return;
-    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 175; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
+    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 155; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
     pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime, chargeSpeed), 65536);
     if ((pPlayer->weaponState == 3) && (pPlayer->throwPower == 65536) && powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup) // if maxed throwing power and quad damage is active
     {
