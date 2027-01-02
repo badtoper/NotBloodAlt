@@ -7712,9 +7712,21 @@ void actFireVector(spritetype *pShooter, int a2, int a3, int a4, int a5, int a6,
                     shift++;
             }
             int nVectorDmg = pVectorData->dmg<<shift;
-			if (vectorType == kVectorTine && IsPlayerSprite(pShooter) && !VanillaMode())
-			    nVectorDmg += nVectorDmg / 5;
-			actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg);
+            const bool bFork = (vectorType == kVectorTine) && IsPlayerSprite(pShooter) && !VanillaMode();
+            const bool bCharged = bFork && (gPlayer[pShooter->type - kDudePlayer1].weaponState >= 3); // tir secondaire
+            if (bCharged)
+                nVectorDmg = nVectorDmg * 82 / 100;
+            const int nDealt = actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg);
+            // tir principal : +20 % retires directement de la sante, sans compter pour faire chanceler l'ennemi
+            if (bFork && !bCharged && nDealt > 0 && pSprite->statnum == kStatDude && !IsPlayerSprite(pSprite) && pSprite->extra > 0)
+            {
+                const int nExtra = (nDealt << 4) / 5;
+                XSPRITE *pXVictim = &xsprite[pSprite->extra];
+                if ((int)pXVictim->health > nExtra)
+                    pXVictim->health -= nExtra;
+                else if (pXVictim->health > 0)
+                    actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg / 5); // coup fatal
+            }
             int nXSprite = pSprite->extra;
             if (nXSprite > 0)
             {
