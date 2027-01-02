@@ -319,6 +319,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
         }
     }
     // charge des explosifs : le bras droit descend en diagonale au rythme de la force
+    static int nThrowProgress = 0, nThrowClock = 0, nThrowWeapon = 0; // position du bras au relachement des mines
     TILE_FRAME tBackup[8];
     FRAMEINFO *pMoved = NULL;
     const bool bTNT = false; // la dynamite a son propre bloc ci-dessous
@@ -330,6 +331,12 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
         const int nCharge = kTNTChargeTime;
         const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, nCharge);
         const int nProgress = ClipRange((nTics * 65536 + gInterpolate * kTicsPerFrame - nDelay * 65536) / (nCharge - nDelay), 0, 65536);
+        if (bProxy || bRemote)
+        {
+            nThrowProgress = nProgress;
+            nThrowClock = (int)gFrameClock;
+            nThrowWeapon = pPlayer->curWeapon;
+        }
         pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
         const FRAMEINFO *pStart = bTNT ? &pQAV->frames[ClipHigh(v4, nDelay) / pQAV->ticksPerFrame] : &pQAV->frames[0];
         memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
@@ -408,6 +415,32 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
                 }
             }
             flags &= ~RS_LERP; // les sprites changent de case d'une image a l'autre
+        }
+    }
+    // lancer des mines : le bras part de la position de charge et y revient progressivement
+    if (!pMoved && nThrowProgress > 0 && pPlayer->curWeapon == nThrowWeapon && !VanillaMode())
+    {
+        const int kReturnTime = 30; // 0,25 s
+        const int nElapsed = (int)gFrameClock - nThrowClock;
+        if (nElapsed < 0 || nElapsed >= kReturnTime)
+            nThrowProgress = 0;
+        else
+        {
+            const int nOffset = scale(nThrowProgress, kReturnTime - nElapsed, kReturnTime);
+            pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
+            memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
+            for (int i = 0; i < 8; i++)
+            {
+                TILE_FRAME *pTile = &pMoved->tiles[i];
+                if (pTile->picnum <= 0)
+                    continue;
+                const int nCenter = pTile->x + ((pTile->stat & 16) ? tilesiz[pTile->picnum].x / 2 : -picanm[pTile->picnum].xofs);
+                if (nCenter > 0) // bras droit
+                {
+                    pTile->x += mulscale16(nOffset, 85);
+                    pTile->y += mulscale16(nOffset, 58);
+                }
+            }
         }
     }
     pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
