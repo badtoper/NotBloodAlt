@@ -497,9 +497,9 @@ CGameMenuItemZBool itemBannedMonstersGhosts("FANTOMES :", 3, 75, 72, 161, false,
 CGameMenuItemZBool itemBannedMonstersSpiders("ARAIGNEES :", 3, 75, 80, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersTinyCaleb("PETITS CALEB :", 3, 75, 88, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersHellHounds("CHIENS DE L'ENFER :", 3, 75, 96, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedMonstersRatsAttack("PORTEE DES RATS :", 3, 75, 112, 161, false, NULL, "PLUS COURTE", "PAR DEFAUT");
-CGameMenuItemZBool itemBannedMonstersMotherSpiderHealth("SANTE ARAIGNEE :", 3, 75, 120, 161, false, NULL, "MOITIE", "PAR DEFAUT");
-CGameMenuItemZBool itemBannedMonstersTchernobogHealth("SANTE TCHERNOBOG :", 3, 75, 128, 161, false, NULL, "COMPLETE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersRatsAttack("PORTEE DES RATS :", 3, 75, 112, 161, true, NULL, "PLUS COURTE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersMotherSpiderHealth("SANTE ARAIGNEE :", 3, 75, 120, 161, true, NULL, "MOITIE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersTchernobogHealth("SANTE TCHERNOBOG :", 3, 75, 128, 161, true, NULL, "COMPLETE", "PAR DEFAUT");
 
 CGameMenuItemTitle itemBannedItemsTitle("CHOISIR LES OBJETS", 1, 160, 20, 2038);
 CGameMenuItemZBool itemBannedItemsFlare("PISTOLET A FUSEES :", 3, 75, 32, 161, false, NULL, "RETIRER", "GARDER");
@@ -636,9 +636,9 @@ CGameMenuItemZBool itemNetMonsterGhosts("FANTOMES :", 3, 75, 122, 161, false, NU
 CGameMenuItemZBool itemNetMonsterSpiders("ARAIGNEES :", 3, 75, 130, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterTinyCaleb("PETITS CALEB :", 3, 75, 138, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemNetMonsterHellHounds("CHIENS DE L'ENFER :", 3, 75, 146, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemNetMonsterRatsAttack("PORTEE D'ATTAQUE DES RATS :", 3, 75, 162, 161, false, NULL, "PLUS COURTE", "PAR DEFAUT");
-CGameMenuItemZBool itemNetMonsterMotherSpiderHealth("SANTE DE L'ARAIGNEE-MERE :", 3, 75, 170, 161, false, NULL, "MOITIE", "PAR DEFAUT");
-CGameMenuItemZBool itemNetMonsterTchernobogHealth("SANTE DE TCHERNOBOG :", 3, 75, 178, 161, false, NULL, "COMPLETE", "PAR DEFAUT");
+CGameMenuItemZBool itemNetMonsterRatsAttack("PORTEE DES RATS :", 3, 75, 162, 161, true, NULL, "PLUS COURTE", "PAR DEFAUT");
+CGameMenuItemZBool itemNetMonsterMotherSpiderHealth("SANTE DE L'ARAIGNEE-MERE :", 3, 75, 170, 161, true, NULL, "MOITIE", "PAR DEFAUT");
+CGameMenuItemZBool itemNetMonsterTchernobogHealth("SANTE DE TCHERNOBOG :", 3, 75, 178, 161, true, NULL, "COMPLETE", "PAR DEFAUT");
 
 ///////////////
 CGameMenuItemZBool itemNetMutatorBoolQuadDamagePowerup("AKIMBO = DEGATS x4 :", 3, 66, 32, 180, false, NULL, NULL, NULL);
