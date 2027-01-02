@@ -293,7 +293,8 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
     pQAV->x = x;
     pQAV->y = y;
     if (pPlayer->curWeapon == kWeaponPitchfork && pPlayer->weaponState >= 3 && !VanillaMode())
-        pQAV->y += pPlayer->throwPower * 68; // la fourche descend avec la charge
+        pQAV->y += pPlayer->throwPower * 64; // la fourche descend avec la charge
+    int nArmShift = 0;
     if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
     {
      // annule la descente propre à l'animation, sans figer la mèche
@@ -309,7 +310,10 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
         }
     }
     if (nArm >= 0 && pQAV->frames[0].tiles[nArm].picnum > 0)
-        pQAV->y += fix16_from_int(pQAV->frames[0].tiles[nArm].y - pNow->tiles[nArm].y);
+        {
+            nArmShift = pQAV->frames[0].tiles[nArm].y - pNow->tiles[nArm].y;
+            pQAV->y += fix16_from_int(nArmShift);
+        }
     }
     int flags = 2 | kQavOrientationQ16 | RS_LERP;
     if ((gWeaponInterpolate <= 1) || (pPlayer->curWeapon == kWeaponSprayCan && pPlayer->weaponState == 4)) // if interpolate weapon animation is off or problematic lerp state, remove interpolation flag
@@ -336,8 +340,8 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
 FRAMEINFO *pMoved = NULL;
 if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
 {
-    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 240);
-    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 240, 65536);
+    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 155); /// ori 240
+    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 155, 65536);
     pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
     memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
     for (int i = 0; i < 8; i++)
@@ -346,10 +350,13 @@ if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMod
         if (pTile->picnum <= 0)
             continue;
         const int nCenter = pTile->x + ((pTile->stat & 16) ? tilesiz[pTile->picnum].x / 2 : -picanm[pTile->picnum].xofs);
-        if (nCenter <= 0) // côté gauche : ne bouge pas
+        if (nCenter <= 0)
+        {
+            pTile->y -= nArmShift; // bras gauche : mouvement d'origine
             continue;
-        pTile->x += mulscale16(nProgress, 60); // vers la droite
-        pTile->y += mulscale16(nProgress, 50); // vers le bas
+        }
+        pTile->x += mulscale16(nProgress, 80); // vers la droite
+        pTile->y += mulscale16(nProgress, 64); // vers le bas
     }
 }
 pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
@@ -2204,7 +2211,7 @@ char processTNT(PLAYER *pPlayer)
         return 1;
     case 6:
     {
-        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,240), 65536);
+        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,155), 65536);
         if (!pPlayer->input.buttonFlags.shoot)
         {
             if (!pPlayer->fuseTime)
