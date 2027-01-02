@@ -341,7 +341,7 @@ FRAMEINFO *pMoved = NULL;
 if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
 {
     const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 120); /// ori 240
-    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 100, 65536);
+    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 120, 65536);
     pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
     memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
     for (int i = 0; i < 8; i++)
@@ -2211,7 +2211,7 @@ char processTNT(PLAYER *pPlayer)
         return 1;
     case 6:
     {
-        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,130), 65536);
+        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,120), 65536);
         if (!pPlayer->input.buttonFlags.shoot)
         {
             if (!pPlayer->fuseTime)
