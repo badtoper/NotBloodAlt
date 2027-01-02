@@ -293,7 +293,27 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
     pQAV->x = x;
     pQAV->y = y;
     if (pPlayer->curWeapon == kWeaponPitchfork && pPlayer->weaponState >= 3 && !VanillaMode())
-        pQAV->y += pPlayer->throwPower * 60; // la fourche descend avec la charge
+        pQAV->y += pPlayer->throwPower * 68; // la fourche descend avec la charge
+    if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
+    {
+     // annule la descente propre à l'animation, sans figer la mèche
+    const FRAMEINFO *pNow = &pQAV->frames[v4 / pQAV->ticksPerFrame];
+    int nArm = -1, nBest = 0;
+    for (int i = 0; i < 8; i++) // le plus grand sprite sert de repère (le bras)
+    {
+        const int nTile = pNow->tiles[i].picnum;
+        if (nTile > 0 && tilesiz[nTile].x * tilesiz[nTile].y > nBest)
+        {
+            nBest = tilesiz[nTile].x * tilesiz[nTile].y;
+            nArm = i;
+        }
+    }
+    if (nArm >= 0 && pQAV->frames[0].tiles[nArm].picnum > 0)
+        pQAV->y += fix16_from_int(pQAV->frames[0].tiles[nArm].y - pNow->tiles[nArm].y);
+    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 240);
+    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 240, 65536);
+    pQAV->y += nProgress * 50; // descente lissée, au rythme de la charge
+    }
     int flags = 2 | kQavOrientationQ16 | RS_LERP;
     if ((gWeaponInterpolate <= 1) || (pPlayer->curWeapon == kWeaponSprayCan && pPlayer->weaponState == 4)) // if interpolate weapon animation is off or problematic lerp state, remove interpolation flag
     {
@@ -2216,7 +2236,7 @@ void processPitchfork(PLAYER *pPlayer)
 {
     if (pPlayer->weaponState < 3)
         return;
-    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 240 : 210; // charge slower when quad damage is active (fireball alt fire attack)
+    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 220 : 185; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
     pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime, chargeSpeed), 65536);
     if ((pPlayer->weaponState == 3) && (pPlayer->throwPower == 65536) && powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup) // if maxed throwing power and quad damage is active
     {
