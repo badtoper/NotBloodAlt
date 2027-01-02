@@ -1548,7 +1548,7 @@ void SetupEpisodeMenu(void)
             pEpisodeItem->at34 = i;
             pEpisodeItem = &itemEpisodes[j];
             pEpisodeItem->at24 = &menuDifficulty;
-            pEpisodeItem->at28 = 3;
+            pEpisodeItem->at28 = 1;
             pEpisodeItem = &itemEpisodes[j];
             pEpisodeItem->bCanSelect = 1;
             pEpisodeItem->bEnable = 1;
