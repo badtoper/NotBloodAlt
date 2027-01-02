@@ -275,7 +275,7 @@ void WeaponPrecache(void)
 }
 
 static const int kTNTChargeTime = 120; // duree de charge de la dynamite (120 = 1 s)
-static const int kTNTIgniteTime = 24;  // allumage avant la descente (0,2 s)
+static const int kTNTIgniteTime = 30;  // allumage avant la descente (0,25 s)
 
 void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
 {
@@ -319,23 +319,9 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
         }
     }
     // charge des explosifs : le bras droit descend en diagonale au rythme de la force
-    static bool bDumped = false; // releve temporaire
-    if (!bDumped && pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6)
-    {
-        bDumped = true;
-        LOG_F(INFO, "QAVTNT frames=%d tpf=%d", pQAV->nFrames, pQAV->ticksPerFrame);
-        for (int f = 0; f < min(pQAV->nFrames, 40); f++)
-            for (int i = 0; i < 8; i++)
-            {
-                const TILE_FRAME *p = &pQAV->frames[f].tiles[i];
-                if (p->picnum > 0)
-                    LOG_F(INFO, "QAVTNT f=%d i=%d pic=%d x=%d y=%d w=%d h=%d xo=%d yo=%d st=%d", f, i, p->picnum, p->x, p->y,
-                          tilesiz[p->picnum].x, tilesiz[p->picnum].y, picanm[p->picnum].xofs, picanm[p->picnum].yofs, (int)p->stat);
-            }
-    }
     TILE_FRAME tBackup[8];
     FRAMEINFO *pMoved = NULL;
-    const bool bTNT = (pPlayer->curWeapon == kWeaponTNT) && (pPlayer->weaponState == 6);
+    const bool bTNT = false; // la dynamite a son propre bloc ci-dessous
     const bool bProxy = (pPlayer->curWeapon == kWeaponProxyTNT) && (pPlayer->weaponState == 9);
     const bool bRemote = (pPlayer->curWeapon == kWeaponRemoteTNT) && (pPlayer->weaponState == 13);
     if ((bTNT || bProxy || bRemote) && !VanillaMode())
@@ -383,6 +369,45 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
                     pTile->y = pFrom->y - nArmShift + mulscale16(nProgress, 30);
                 }
             }
+        }
+    }
+    // dynamite : les deux mains sont placees selon la charge, reperees par leurs images
+    if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
+    {
+        const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, kTNTChargeTime);
+        if (nTics >= kTNTIgniteTime) // avant : animation d'allumage d'origine
+        {
+            const int nProgress = ClipRange((nTics * 65536 + gInterpolate * kTicsPerFrame - kTNTIgniteTime * 65536) / (kTNTChargeTime - kTNTIgniteTime), 0, 65536);
+            const FRAMEINFO *pStart = &pQAV->frames[2]; // pose ou la meche s'allume
+            pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
+            memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
+            const auto findTile = [](const TILE_FRAME *pTiles, int nPic) -> const TILE_FRAME *
+            {
+                for (int i = 0; i < 8; i++)
+                    if (pTiles[i].picnum == nPic)
+                        return &pTiles[i];
+                return NULL;
+            };
+            const TILE_FRAME *pRightNow = findTile(tBackup, 3192), *pRightStart = findTile(pStart->tiles, 3192);
+            const TILE_FRAME *pLeftNow = findTile(tBackup, 3212), *pLeftStart = findTile(pStart->tiles, 3212);
+            for (int i = 0; i < 8; i++)
+            {
+                TILE_FRAME *pTile = &pMoved->tiles[i];
+                const int nPic = tBackup[i].picnum;
+                const bool bRightHand = (nPic == 3192) || (nPic >= 3194 && nPic <= 3197); // main, meche, etincelles
+                const bool bLeftHand = (nPic == 3212) || (nPic >= 3219 && nPic <= 3221);  // main, flamme du briquet
+                if (bRightHand && pRightNow && pRightStart)
+                {
+                    pTile->x = pRightStart->x + (tBackup[i].x - pRightNow->x) + mulscale16(nProgress, 85);
+                    pTile->y = pRightStart->y + (tBackup[i].y - pRightNow->y) + mulscale16(nProgress, 62);
+                }
+                else if (bLeftHand && pLeftNow && pLeftStart)
+                {
+                    pTile->x = pLeftStart->x + (tBackup[i].x - pLeftNow->x) - mulscale16(nProgress, 25);
+                    pTile->y = pLeftStart->y + (tBackup[i].y - pLeftNow->y) + mulscale16(nProgress, 10);
+                }
+            }
+            flags &= ~RS_LERP; // les sprites changent de case d'une image a l'autre
         }
     }
     pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
