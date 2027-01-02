@@ -327,7 +327,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
     if ((bTNT || bProxy || bRemote) && !VanillaMode())
     {
         const int nDelay = bTNT ? kTNTIgniteTime : 0; // allumage de la meche : animation d'origine
-        const int nCharge = bTNT ? kTNTChargeTime : 240;
+        const int nCharge = kTNTChargeTime;
         const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, nCharge);
         const int nProgress = ClipRange((nTics * 65536 + gInterpolate * kTicsPerFrame - nDelay * 65536) / (nCharge - nDelay), 0, 65536);
         pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
@@ -1225,9 +1225,9 @@ void FirePitchfork(int nTrigger, PLAYER *pPlayer)
             r1 = r2 = 0; // remove random x/y rotation offset
             if (pPlayer->weaponState >= 3) // if held and let go alt fire, use player throwpower as damage multiplier
             {
-                int divPower = (pPlayer->throwPower * 3) >> 16; // 3 paliers // divide power into 4
+                int divPower = (pPlayer->throwPower * 2) >> 16; // x1, x2, puis x3 à pleine charge
                 n += divPower;
-                if (divPower > 1) // if above half way point, play sfx
+                if (divPower > 0) // ori 1, réduit pour 3 paliers // if above half way point, play sfx
                     sfxPlay3DSound(pPlayer->pSprite, 455, 1, 0);
             }
         }
@@ -2281,7 +2281,7 @@ char processProxy(PLAYER *pPlayer)
     switch (pPlayer->weaponState)
     {
     case 9:
-        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,240), 65536);
+        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,kTNTChargeTime), 65536);
         pPlayer->weaponTimer = 0;
         if (!pPlayer->input.buttonFlags.shoot)
         {
@@ -2298,7 +2298,7 @@ char processRemote(PLAYER *pPlayer)
     switch (pPlayer->weaponState)
     {
     case 13:
-        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,240), 65536);
+        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,kTNTChargeTime), 65536);
         if (!pPlayer->input.buttonFlags.shoot)
         {
             pPlayer->weaponState = 11;
