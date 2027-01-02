@@ -2478,7 +2478,7 @@ void UpdateStatusBar(ClockTicks arg)
             }
         }
 
-        if (pPlayer->throwPower && pXSprite->health > 0 && ((pPlayer->curWeapon != kWeaponPitchfork && pPlayer->curWeapon != kWeaponTNT) || VanillaMode()))
+        if (pPlayer->throwPower && pXSprite->health > 0 && (pPlayer->curWeapon != kWeaponPitchfork || VanillaMode()))
             TileHGauge(2260, 124, 175-10, pPlayer->throwPower, 65536);
         else if (!pPlayer->packItemTime && pPlayer->isUnderwater && (gPowerupShowOxygenSupply == 2) && pPlayer->underwaterTime && (pPlayer->underwaterTime < 1200))
             TileHGauge(2260, 124, 175-10, int((float)ClipLow(pPlayer->underwaterTime, 1) * (65536.f / 1200.f)), 65536, 0, 65536, 10);
@@ -2491,9 +2491,8 @@ void UpdateStatusBar(ClockTicks arg)
     }
     else if (gViewSize <= 3)
     {
-    ///    if (pPlayer->throwPower && pXSprite->health > 0 && (pPlayer->curWeapon != kWeaponPitchfork || VanillaMode()))
-        if (pPlayer->throwPower && pXSprite->health > 0 && ((pPlayer->curWeapon != kWeaponPitchfork && pPlayer->curWeapon != kWeaponTNT) || VanillaMode()))
-            TileHGauge(2260, 124, 175, pPlayer->throwPower, 65536);
+        if (pPlayer->throwPower && pXSprite->health > 0 && (pPlayer->curWeapon != kWeaponPitchfork || VanillaMode()))
+               TileHGauge(2260, 124, 175, pPlayer->throwPower, 65536);
         else if (!pPlayer->packItemTime && pPlayer->isUnderwater && (gPowerupShowOxygenSupply == 2) && pPlayer->underwaterTime && (pPlayer->underwaterTime < 1200))
             TileHGauge(2260, 124, 175, int((float)ClipLow(pPlayer->underwaterTime, 1) * (65536.f / 1200.f)), 65536, 0, 65536, 10);
         else
@@ -2674,7 +2673,7 @@ void UpdateStatusBar(ClockTicks arg)
             DrawStatMaskedSprite(2202, 118, 185, pPlayer->isRunning ? 16 : 40);
             DrawStatMaskedSprite(2202, 201, 185, pPlayer->isRunning ? 16 : 40);
         }
-        if (pPlayer->throwPower && pXSprite->health > 0 && ((pPlayer->curWeapon != kWeaponPitchfork && pPlayer->curWeapon != kWeaponTNT) || VanillaMode()))
+        if (pPlayer->throwPower && pXSprite->health > 0 && (pPlayer->curWeapon != kWeaponPitchfork || VanillaMode()))
         {
             TileHGauge(2260, 124, 175, pPlayer->throwPower, 65536);
         }
