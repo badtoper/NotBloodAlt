@@ -7711,7 +7711,10 @@ void actFireVector(spritetype *pShooter, int a2, int a3, int a4, int a5, int a6,
                 if (nDiff < 256) // if attacker is within 45 degrees behind victim, apply double damage
                     shift++;
             }
-            actDamageSprite(nShooter, pSprite, dmgType, pVectorData->dmg<<shift);
+            int nVectorDmg = pVectorData->dmg<<shift;
+			if (vectorType == kVectorTine && IsPlayerSprite(pShooter) && !VanillaMode())
+			    nVectorDmg += nVectorDmg / 5;
+			actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg);
             int nXSprite = pSprite->extra;
             if (nXSprite > 0)
             {
