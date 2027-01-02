@@ -7713,10 +7713,7 @@ void actFireVector(spritetype *pShooter, int a2, int a3, int a4, int a5, int a6,
             }
             int nVectorDmg = pVectorData->dmg<<shift;
 			if (vectorType == kVectorTine && IsPlayerSprite(pShooter) && !VanillaMode())
-			{
-			    const bool bCharged = gPlayer[pShooter->type - kDudePlayer1].weaponState >= 3; // tir secondaire
-			    nVectorDmg = nVectorDmg * (bCharged ? 80 : 125) / 100;
-			}
+			    nVectorDmg += nVectorDmg / 5;
 			actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg);
             int nXSprite = pSprite->extra;
             if (nXSprite > 0)
