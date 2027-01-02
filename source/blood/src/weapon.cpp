@@ -355,7 +355,7 @@ if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMod
             pTile->y -= nArmShift; // bras gauche : mouvement d'origine
             continue;
         }
-        pTile->x += mulscale16(nProgress, 100); // vers la droite
+        pTile->x += mulscale16(nProgress, 85); // vers la droite
         pTile->y += mulscale16(nProgress, 65); // vers le bas
     }
 }
