@@ -469,9 +469,9 @@ CGameMenuItemChain itemDifficulty2("BLEU", 1, 0, 95, 320, 1, NULL, -1, SetDiffic
 CGameMenuItemChain itemDifficulty3("A POINT", 1, 0, 115, 320, 1, NULL, -1, SetDifficultyAndStart, 2);
 CGameMenuItemChain itemDifficulty4("BIEN CUIT", 1, 0, 135, 320, 1, NULL, -1, SetDifficultyAndStart, 3);
 CGameMenuItemChain itemDifficulty5("EXTRA CROUSTILLANT", 1, 0, 155, 320, 1, 0, -1, SetDifficultyAndStart, 4);
-CGameMenuItemChain itemDifficulty6("< PERSONNALISE >", 1, 0, 55, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
+CGameMenuItemChain itemDifficulty6("< PERSONNALISEE >", 1, 0, 55, 320, 1, &menuCustomDifficulty, -1, SetCustomDifficultyMenu, 0, 8);
 
-CGameMenuItemTitle itemCustomDifficultyTitle("PERSONNALISE", 1, 160, 20, 2038);
+CGameMenuItemTitle itemCustomDifficultyTitle("PERSONNALISEE", 1, 160, 20, 2038);
 CGameMenuItemSlider itemCustomDifficultyStartLevel("NIVEAU :", 3, 66, 35, 180, 0, 0, kMaxLevels-1, 1, NULL, -1, -1, kMenuSliderValue, 1);
 CGameMenuItemZCycle itemCustomDifficultyMonsterSettings("MONSTRES :", 3, 66, 45, 180, 0, SetMonsters, zMonsterStrings, ARRAY_SSIZE(zMonsterStrings), 1);
 CGameMenuItemSlider itemCustomDifficultyEnemyQuantity("NOMBRE D'ENNEMIS :", 3, 66, 55, 180, 2, 0, 4, 1, NULL, -1, -1);
@@ -497,9 +497,9 @@ CGameMenuItemZBool itemBannedMonstersGhosts("FANTOMES :", 3, 75, 72, 161, false,
 CGameMenuItemZBool itemBannedMonstersSpiders("ARAIGNEES :", 3, 75, 80, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersTinyCaleb("PETITS CALEB :", 3, 75, 88, 161, false, NULL, "RETIRER", "GARDER");
 CGameMenuItemZBool itemBannedMonstersHellHounds("CHIENS DE L'ENFER :", 3, 75, 96, 161, false, NULL, "RETIRER", "GARDER");
-CGameMenuItemZBool itemBannedMonstersRatsAttack("PORTEE D'ATTAQUE DES RATS :", 3, 75, 112, 161, false, NULL, "PLUS COURTE", "PAR DEFAUT");
-CGameMenuItemZBool itemBannedMonstersMotherSpiderHealth("SANTE DE L'ARAIGNEE-MERE :", 3, 75, 120, 161, false, NULL, "MOITIE", "PAR DEFAUT");
-CGameMenuItemZBool itemBannedMonstersTchernobogHealth("SANTE DE TCHERNOBOG :", 3, 75, 128, 161, false, NULL, "COMPLETE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersRatsAttack("PORTEE DES RATS :", 3, 75, 112, 161, false, NULL, "PLUS COURTE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersMotherSpiderHealth("SANTE ARAIGNEE :", 3, 75, 120, 161, false, NULL, "MOITIE", "PAR DEFAUT");
+CGameMenuItemZBool itemBannedMonstersTchernobogHealth("SANTE TCHERNOBOG :", 3, 75, 128, 161, false, NULL, "COMPLETE", "PAR DEFAUT");
 
 CGameMenuItemTitle itemBannedItemsTitle("CHOISIR LES OBJETS", 1, 160, 20, 2038);
 CGameMenuItemZBool itemBannedItemsFlare("PISTOLET A FUSEES :", 3, 75, 32, 161, false, NULL, "RETIRER", "GARDER");
