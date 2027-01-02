@@ -394,7 +394,7 @@ static void WaitThrowSeqCallback(int, int nXSprite)
     int dx = pXSprite->targetX - pSprite->x;
     int dy = pXSprite->targetY - pSprite->y;
     int nDist = approxDist(dx, dy);
-    if (nDist < 0x800 || nDist > 0x2800) // trop près (il se ferait sauter) ou trop loin
+    if (nDist < 0x600 || nDist > 0x3000) // trop près ou trop loin
         return;
     pSprite->ang = getangle(dx, dy);
     int nMissile = gGameOptions.nDifficulty > 2 ? kThingArmedTNTBundle : kThingArmedTNTStick;
@@ -423,7 +423,10 @@ static void thinkGoto(spritetype *pSprite, XSPRITE *pXSprite)
         switch (pXSprite->medium)
         {
         case kMediumNormal:
-            aiNewState(pSprite, pXSprite, &cultistSearch);
+            if (!VanillaMode() && Chance(0xb000)) // environ 70 % restent à l'affût
+                aiNewState(pSprite, pXSprite, &cultistIdle);
+            else
+                aiNewState(pSprite, pXSprite, &cultistSearch);
             break;
         case kMediumWater:
         case kMediumGoo:
@@ -831,7 +834,7 @@ static void thinkChase(spritetype *pSprite, XSPRITE *pXSprite)
         if (!VanillaMode() && Chance(0xa000)) // environ 60 % s'arrêtent pour guetter
         {
             const bool bProne = Chance(0xc000); // 75 % se couchent
-            if (Chance(0x6000)) // environ 40 % de ceux-là lancent d'abord
+            if (Chance(0xb000)) // environ 70 % de ceux-là lancent d'abord
                 aiNewState(pSprite, pXSprite, bProne ? &cultistWaitThrowProne : &cultistWaitThrow);
             else
             {
