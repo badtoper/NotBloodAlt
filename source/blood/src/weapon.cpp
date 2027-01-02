@@ -292,6 +292,8 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
         v4 = pQAV->at10 - pPlayer->weaponTimer;
     pQAV->x = x;
     pQAV->y = y;
+    if (pPlayer->curWeapon == kWeaponPitchfork && pPlayer->weaponState >= 3 && !VanillaMode())
+    pQAV->y += pPlayer->throwPower * 30; // la fourche descend avec la charge
     int flags = 2 | kQavOrientationQ16 | RS_LERP;
     if ((gWeaponInterpolate <= 1) || (pPlayer->curWeapon == kWeaponSprayCan && pPlayer->weaponState == 4)) // if interpolate weapon animation is off or problematic lerp state, remove interpolation flag
     {
