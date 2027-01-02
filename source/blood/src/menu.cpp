@@ -1419,8 +1419,8 @@ void SetupDifficultyMenu(void)
     menuDifficulty.Add(&itemBloodQAV, false);
 
     menuCustomDifficulty.Add(&itemCustomDifficultyTitle, false);
-    menuCustomDifficulty.Add(&itemCustomDifficultyStartLevel, false);
-    menuCustomDifficulty.Add(&itemCustomDifficultyMonsterSettings, true);
+    menuCustomDifficulty.Add(&itemCustomDifficultyStartLevel, true);
+    menuCustomDifficulty.Add(&itemCustomDifficultyMonsterSettings, false);
     menuCustomDifficulty.Add(&itemCustomDifficultyEnemyQuantity, false);
     menuCustomDifficulty.Add(&itemCustomDifficultyEnemyHealth, false);
     menuCustomDifficulty.Add(&itemCustomDifficultyEnemyDifficulty, false);
