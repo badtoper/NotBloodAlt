@@ -54,7 +54,7 @@ static bool gbDrawHover = false;
 void CMenuTextMgr::DrawText(const char *pString, int nFont, int x, int y, int nShade, int nPalette, bool shadow )
 {
     if (gbDrawHover && nShade == 32)
-    nShade = 18; // plus petit = plus clair
+    nShade = 15; // plus petit = plus clair
     viewDrawText(nFont, pString, x, y, nShade, nPalette, 0, shadow);
 }
 
