@@ -1174,7 +1174,7 @@ void FirePitchfork(int nTrigger, PLAYER *pPlayer)
             r1 = r2 = 0; // remove random x/y rotation offset
             if (pPlayer->weaponState >= 3) // if held and let go alt fire, use player throwpower as damage multiplier
             {
-                int divPower = (pPlayer->throwPower >> 8) >> 6; // divide power into 4
+                int divPower = (pPlayer->throwPower * 3) >> 16; // 3 paliers // divide power into 4
                 n += divPower;
                 if (divPower > 1) // if above half way point, play sfx
                     sfxPlay3DSound(pPlayer->pSprite, 455, 1, 0);
@@ -2262,7 +2262,7 @@ void processPitchfork(PLAYER *pPlayer)
 {
     if (pPlayer->weaponState < 3)
         return;
-    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 155; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
+    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 85; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
     pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime, chargeSpeed), 65536);
     if ((pPlayer->weaponState == 3) && (pPlayer->throwPower == 65536) && powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup) // if maxed throwing power and quad damage is active
     {
