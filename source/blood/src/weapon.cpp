@@ -358,7 +358,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
             if (nCenter > 0) // bras droit
             {
                 pTile->x += mulscale16(nProgress, 85);
-                pTile->y += mulscale16(nProgress, 62);
+                pTile->y += mulscale16(nProgress, 58);
             }
             else if (bTNT && nProgress > 0) // main gauche : meme rythme
             {
