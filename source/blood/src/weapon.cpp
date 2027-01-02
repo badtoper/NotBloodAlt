@@ -340,8 +340,8 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
 FRAMEINFO *pMoved = NULL;
 if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
 {
-    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 130); /// ori 240
-    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 130, 65536);
+    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 100); /// ori 240
+    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 100, 65536);
     pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
     memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
     for (int i = 0; i < 8; i++)
@@ -356,7 +356,7 @@ if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMod
             continue;
         }
         pTile->x += mulscale16(nProgress, 85); // vers la droite
-        pTile->y += mulscale16(nProgress, 65); // vers le bas
+        pTile->y += mulscale16(nProgress, 62); // vers le bas
     }
 }
 pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
@@ -2262,7 +2262,7 @@ void processPitchfork(PLAYER *pPlayer)
 {
     if (pPlayer->weaponState < 3)
         return;
-    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 85; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
+    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 100; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
     pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime, chargeSpeed), 65536);
     if ((pPlayer->weaponState == 3) && (pPlayer->throwPower == 65536) && powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup) // if maxed throwing power and quad damage is active
     {
