@@ -340,7 +340,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
 FRAMEINFO *pMoved = NULL;
 if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
 {
-    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 100); /// ori 240
+    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 120); /// ori 240
     const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 100, 65536);
     pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
     memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
