@@ -432,9 +432,9 @@ CGameMenuItemQAV itemHelp5QAV("", 3, 160, 100, "HELP5", false, true);
 
 CGameMenuItemTitle itemMainTitle(gGameTitle, 1, 160, 20, 2038);
 CGameMenuItemChain itemMain1("NOUVELLE PARTIE", 1, 0, 45, 320, 1, &menuEpisode, -1, NULL, 0);
-CGameMenuItemChain itemMain2("MULTIJOUEUR", 1, 0, 65, 320, 1, &menuNetwork, -1, NULL, 0);
+CGameMenuItemChain itemMain2("CHARGER", 1, 0, 65, 320, 1, &menuLoadGame, -1, NULL, 0);
 CGameMenuItemChain itemMain3("OPTIONS", 1, 0, 85, 320, 1, &menuOptions, -1, NULL, 0);
-CGameMenuItemChain itemMain4("CHARGER", 1, 0, 105, 320, 1, &menuLoadGame, -1, NULL, 0);
+CGameMenuItemChain itemMain4("MULTIJOUEUR", 1, 0, 105, 320, 1, &menuNetwork, -1, NULL, 0);
 CGameMenuItemChain itemMain5("AIDE", 1, 0, 125, 320, 1, &menuHelp, -1, NULL, 0);
 CGameMenuItemChain itemMain6("CREDITS", 1, 0, 145, 320, 1, &menuCredits, -1, NULL, 0);
 CGameMenuItemChain itemMain7("QUITTER", 1, 0, 165, 320, 1, &menuQuit, -1, NULL, 0);
