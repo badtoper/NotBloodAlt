@@ -274,6 +274,9 @@ void WeaponPrecache(void)
     }
 }
 
+static const int kTNTChargeTime = 120; // duree de charge de la dynamite (120 = 1 s)
+static const int kTNTIgniteTime = 24;  // allumage avant la descente (0,2 s)
+
 void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
 {
     dassert(pPlayer != NULL);
@@ -293,28 +296,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
     pQAV->x = x;
     pQAV->y = y;
     if (pPlayer->curWeapon == kWeaponPitchfork && pPlayer->weaponState >= 3 && !VanillaMode())
-        pQAV->y += pPlayer->throwPower * 60; // la fourche descend avec la charge
-    int nArmShift = 0;
-    if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
-    {
-     // annule la descente propre à l'animation, sans figer la mèche
-    const FRAMEINFO *pNow = &pQAV->frames[v4 / pQAV->ticksPerFrame];
-    int nArm = -1, nBest = 0;
-    for (int i = 0; i < 8; i++) // le plus grand sprite sert de repère (le bras)
-    {
-        const int nTile = pNow->tiles[i].picnum;
-        if (nTile > 0 && tilesiz[nTile].x * tilesiz[nTile].y > nBest)
-        {
-            nBest = tilesiz[nTile].x * tilesiz[nTile].y;
-            nArm = i;
-        }
-    }
-    if (nArm >= 0 && pQAV->frames[0].tiles[nArm].picnum > 0)
-        {
-            nArmShift = pQAV->frames[0].tiles[nArm].y - pNow->tiles[nArm].y;
-            pQAV->y += fix16_from_int(nArmShift);
-        }
-    }
+        pQAV->y += pPlayer->throwPower * 58; // la fourche descend avec la charge
     int flags = 2 | kQavOrientationQ16 | RS_LERP;
     if ((gWeaponInterpolate <= 1) || (pPlayer->curWeapon == kWeaponSprayCan && pPlayer->weaponState == 4)) // if interpolate weapon animation is off or problematic lerp state, remove interpolation flag
     {
@@ -336,32 +318,62 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
             a5 = kMediumGoo;
         }
     }
+    // charge des explosifs : le bras droit descend en diagonale au rythme de la force
     TILE_FRAME tBackup[8];
-FRAMEINFO *pMoved = NULL;
-if (pPlayer->curWeapon == kWeaponTNT && pPlayer->weaponState == 6 && !VanillaMode())
-{
-    const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, 120); /// ori 240
-    const int nProgress = ClipHigh((nTics * 65536 + gInterpolate * kTicsPerFrame) / 120, 65536);
-    pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
-    memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
-    for (int i = 0; i < 8; i++)
+    FRAMEINFO *pMoved = NULL;
+    const bool bTNT = (pPlayer->curWeapon == kWeaponTNT) && (pPlayer->weaponState == 6);
+    const bool bProxy = (pPlayer->curWeapon == kWeaponProxyTNT) && (pPlayer->weaponState == 9);
+    const bool bRemote = (pPlayer->curWeapon == kWeaponRemoteTNT) && (pPlayer->weaponState == 13);
+    if ((bTNT || bProxy || bRemote) && !VanillaMode())
     {
-        TILE_FRAME *pTile = &pMoved->tiles[i];
-        if (pTile->picnum <= 0)
-            continue;
-        const int nCenter = pTile->x + ((pTile->stat & 16) ? tilesiz[pTile->picnum].x / 2 : -picanm[pTile->picnum].xofs);
-        if (nCenter <= 0)
+        const int nDelay = bTNT ? kTNTIgniteTime : 0; // allumage de la meche : animation d'origine
+        const int nCharge = bTNT ? kTNTChargeTime : 240;
+        const int nTics = ClipRange((int)gFrameClock - pPlayer->throwTime, 0, nCharge);
+        const int nProgress = ClipRange((nTics * 65536 + gInterpolate * kTicsPerFrame - nDelay * 65536) / (nCharge - nDelay), 0, 65536);
+        pMoved = &pQAV->frames[v4 / pQAV->ticksPerFrame];
+        const FRAMEINFO *pStart = bTNT ? &pQAV->frames[ClipHigh(v4, nDelay) / pQAV->ticksPerFrame] : &pQAV->frames[0];
+        memcpy(tBackup, pMoved->tiles, sizeof(tBackup));
+
+        // annule le mouvement propre a l'animation apres la pose de depart
+        int nArm = -1, nBest = 0, nArmShift = 0;
+        for (int i = 0; i < 8; i++)
         {
-            pTile->y -= nArmShift; // bras gauche : mouvement d'origine
-            continue;
+            const int nTile = tBackup[i].picnum;
+            if (nTile > 0 && tilesiz[nTile].x * tilesiz[nTile].y > nBest)
+            {
+                nBest = tilesiz[nTile].x * tilesiz[nTile].y;
+                nArm = i;
+            }
         }
-        pTile->x += mulscale16(nProgress, 85); // vers la droite
-        pTile->y += mulscale16(nProgress, 62); // vers le bas
+        if (nArm >= 0 && pStart->tiles[nArm].picnum > 0)
+            nArmShift = pStart->tiles[nArm].y - tBackup[nArm].y;
+        pQAV->y += fix16_from_int(nArmShift);
+
+        for (int i = 0; i < 8; i++)
+        {
+            TILE_FRAME *pTile = &pMoved->tiles[i];
+            if (pTile->picnum <= 0)
+                continue;
+            const int nCenter = pTile->x + ((pTile->stat & 16) ? tilesiz[pTile->picnum].x / 2 : -picanm[pTile->picnum].xofs);
+            if (nCenter > 0) // bras droit
+            {
+                pTile->x += mulscale16(nProgress, 85);
+                pTile->y += mulscale16(nProgress, 62);
+            }
+            else if (bTNT && nProgress > 0) // main gauche : meme rythme
+            {
+                const TILE_FRAME *pFrom = &pStart->tiles[i];
+                if (pFrom != pTile && pFrom->picnum > 0)
+                {
+                    pTile->x = pFrom->x - mulscale16(nProgress, 40);
+                    pTile->y = pFrom->y - nArmShift + mulscale16(nProgress, 30);
+                }
+            }
+        }
     }
-}
-pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
-if (pMoved)
-    memcpy(pMoved->tiles, tBackup, sizeof(tBackup)); // remet l'animation intacte
+    pQAV->Draw(v4, flags, a2, a5, W_WEAPON_START);
+    if (pMoved)
+        memcpy(pMoved->tiles, tBackup, sizeof(tBackup)); // remet l'animation intacte
 }
 
 void WeaponPlay(PLAYER *pPlayer)
@@ -2211,7 +2223,7 @@ char processTNT(PLAYER *pPlayer)
         return 1;
     case 6:
     {
-        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,120), 65536);
+        pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime,kTNTChargeTime), 65536);
         if (!pPlayer->input.buttonFlags.shoot)
         {
             if (!pPlayer->fuseTime)
@@ -2262,7 +2274,7 @@ void processPitchfork(PLAYER *pPlayer)
 {
     if (pPlayer->weaponState < 3)
         return;
-    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 120; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
+    const int chargeSpeed = powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup ? 230 : 100; /// 240 : 210 // charge slower when quad damage is active (fireball alt fire attack)
     pPlayer->throwPower = ClipHigh(divscale16((int)gFrameClock-pPlayer->throwTime, chargeSpeed), 65536);
     if ((pPlayer->weaponState == 3) && (pPlayer->throwPower == 65536) && powerupCheck(pPlayer, kPwUpTwoGuns) && gGameOptions.bQuadDamagePowerup) // if maxed throwing power and quad damage is active
     {
