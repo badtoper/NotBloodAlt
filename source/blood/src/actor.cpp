@@ -7711,22 +7711,24 @@ void actFireVector(spritetype *pShooter, int a2, int a3, int a4, int a5, int a6,
                 if (nDiff < 256) // if attacker is within 45 degrees behind victim, apply double damage
                     shift++;
             }
-            int nVectorDmg = pVectorData->dmg<<shift;
-            const bool bFork = (vectorType == kVectorTine) && IsPlayerSprite(pShooter) && !VanillaMode();
-            const bool bCharged = bFork && (gPlayer[pShooter->type - kDudePlayer1].weaponState >= 3); // tir secondaire
-            if (bCharged)
-                nVectorDmg = nVectorDmg * 82 / 100;
-            const int nDealt = actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg);
-            // tir principal : +20 % retires directement de la sante, sans compter pour faire chanceler l'ennemi
-            if (bFork && !bCharged && nDealt > 0 && pSprite->statnum == kStatDude && !IsPlayerSprite(pSprite) && pSprite->extra > 0)
-            {
-                const int nExtra = (nDealt << 4) / 5;
-                XSPRITE *pXVictim = &xsprite[pSprite->extra];
-                if ((int)pXVictim->health > nExtra)
-                    pXVictim->health -= nExtra;
-                else if (pXVictim->health > 0)
-                    actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg / 5); // coup fatal
-            }
+			const int kForkDamagePercent = 130; /// force de la fourche (100 = origine)
+			int nVectorDmg = pVectorData->dmg<<shift;
+			const bool bFork = (vectorType == kVectorTine) && IsPlayerSprite(pShooter) && !VanillaMode();
+			const bool bCharged = bFork && (gPlayer[pShooter->type - kDudePlayer1].weaponState >= 3) // tir secondaire
+                      && (gPlayer[pShooter->type - kDudePlayer1].throwPower >= 0x8000); // à partir de x2
+			if (bCharged)
+			    nVectorDmg = nVectorDmg * kForkDamagePercent / 100;
+			const int nDealt = actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg);
+			// tir principal : le bonus est retiré de la santé sans compter pour faire chanceler
+			if (bFork && !bCharged && nDealt > 0 && pSprite->statnum == kStatDude && !IsPlayerSprite(pSprite) && pSprite->extra > 0)
+			{
+			    const int nExtra = (nDealt << 4) * (kForkDamagePercent - 100) / 100;
+			    XSPRITE *pXVictim = &xsprite[pSprite->extra];
+			    if ((int)pXVictim->health > nExtra)
+			        pXVictim->health -= nExtra;
+			    else if (pXVictim->health > 0)
+			        actDamageSprite(nShooter, pSprite, dmgType, nVectorDmg * (kForkDamagePercent - 100) / 100); // coup fatal
+			}
             int nXSprite = pSprite->extra;
             if (nXSprite > 0)
             {
