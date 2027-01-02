@@ -406,7 +406,7 @@ void WeaponDraw(PLAYER *pPlayer, int a2, int x, int y, int a5)
                 if (bRightHand && pRightNow && pRightStart)
                 {
                     pTile->x = pRightStart->x + (tBackup[i].x - pRightNow->x) + mulscale16(nProgress, 85);
-                    pTile->y = pRightStart->y + (tBackup[i].y - pRightNow->y) + mulscale16(nProgress, 62);
+                    pTile->y = pRightStart->y + (tBackup[i].y - pRightNow->y) + mulscale16(nProgress, 60);
                 }
                 else if (bLeftHand && pLeftNow && pLeftStart)
                 {
